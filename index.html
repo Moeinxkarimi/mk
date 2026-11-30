@@ -3,135 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="وب‌سایت رسمی Royal Craft؛ رنک‌ها، شاپ، اطلاعات سرور و راه‌های ارتباطی">
-  <title>Royal Craft | سرور ماینکرافت</title>
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="وب‌سایت رسمی کانال ماینکرفت Moein">
+  <title>Moein | Minecraft</title>
   <style>
-    :root{--bg:#080d18;--panel:#101a2b;--blue:#38bdf8;--cyan:#67e8f9;--white:#f0f9ff;--muted:#9bb0c9;--border:rgba(56,189,248,.2)}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{width:100%;min-width:0;scroll-behavior:smooth;scroll-padding-top:90px}
-    body{width:100%;min-width:0;margin:0;background:radial-gradient(ellipse at 50% 0%,#102b4a 0%,transparent 55%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8;min-height:100vh;overflow-x:hidden}
-    a{color:inherit;text-decoration:none}button{font:inherit}
-    #nano-particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-    header,main,footer,#toast{position:relative;z-index:1;min-width:0}
-    .wrap{width:92%;max-width:1100px;min-width:0;margin-left:auto;margin-right:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(8,13,24,.88);border-bottom:1px solid var(--border);backdrop-filter:blur(14px)}
-    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 0}
-    .logo{font-size:24px;font-weight:900;letter-spacing:1px;color:var(--cyan);text-shadow:0 0 12px #38bdf8,0 0 30px #0284c7}
-    .logo span{color:white}
-    .nav-links{display:flex;align-items:center;gap:20px;color:var(--muted);font-size:14px;flex-wrap:wrap}
-    .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--cyan)}
-    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid rgba(103,232,249,.5);border-radius:12px;padding:11px 18px;background:linear-gradient(135deg,#0284c7,#2563eb);color:white;font-weight:bold;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 0 14px rgba(56,189,248,.15)}
-    .btn:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(56,189,248,.4);border-color:var(--cyan)}
-    .btn.secondary{background:rgba(56,189,248,.08)}
-    .hero{text-align:center;padding:85px 0 65px}
-    .tag{display:inline-block;color:var(--cyan);border:1px solid var(--border);background:rgba(56,189,248,.08);padding:5px 14px;border-radius:30px;font-size:13px;margin-bottom:18px}
-    .hero h1{font-size:clamp(32px,6vw,58px);line-height:1.4;font-weight:900;margin-bottom:15px}
-    .hero h1 span{color:var(--cyan);text-shadow:0 0 25px rgba(56,189,248,.5)}
-    .hero p{color:var(--muted);max-width:650px;margin:0 auto 25px}
-    .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    .section{padding:42px 0}.section-heading{text-align:center;margin-bottom:28px}
-    .section-heading h2{font-size:clamp(25px,4vw,34px);margin-bottom:7px}
-    .section-heading h2 span{color:var(--cyan)}.section-heading p{color:var(--muted);font-size:14px}
-    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .card{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(18,35,57,.96),rgba(10,17,30,.97));border:1px solid var(--border);border-radius:18px;padding:23px 18px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
-    .card::before{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:var(--cyan);box-shadow:0 0 15px var(--blue);opacity:.7}
-    .card:hover{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 0 25px rgba(56,189,248,.17)}
-    .card-icon{font-size:38px;margin-bottom:8px;filter:drop-shadow(0 0 10px rgba(56,189,248,.45))}
-    .card h3{font-size:21px;margin-bottom:7px}.card p{color:var(--muted);font-size:13px;margin-bottom:12px}
-    .rank-price{font-size:22px!important;font-weight:900;color:var(--cyan)!important;margin:14px 0!important;direction:rtl}
-    .rank-label{display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;color:var(--cyan);font-size:12px;margin-bottom:10px}
-    .shop-note{max-width:760px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:13px}
-    .server-box,.contact-box{max-width:800px;margin:0 auto;padding:28px;border:1px solid var(--border);border-radius:20px;background:rgba(16,26,43,.86);text-align:center;box-shadow:0 0 30px rgba(56,189,248,.06)}
-    .server-box h2,.contact-box h2{font-size:27px;margin-bottom:8px}.server-box p,.contact-box p{color:var(--muted);margin-bottom:18px}
-    .ip{direction:ltr;display:inline-block;color:var(--cyan);font-size:clamp(17px,4vw,25px);font-weight:bold;margin-bottom:20px;text-shadow:0 0 15px rgba(56,189,248,.3);overflow-wrap:anywhere}
-    .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    footer{border-top:1px solid var(--border);text-align:center;color:var(--muted);padding:25px 12px;font-size:13px;margin-top:35px}
-    #toast{position:fixed;z-index:30;bottom:22px;left:50%;transform:translate(-50%,20px);background:#13243a;border:1px solid var(--blue);color:white;border-radius:12px;padding:12px 20px;box-shadow:0 0 25px rgba(56,189,248,.22);opacity:0;visibility:hidden;transition:.25s;width:max-content;max-width:90%;text-align:center;font-size:14px}
-    #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-    .support-float{position:fixed;right:16px;bottom:20px;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;color:#f0f9ff;background:linear-gradient(135deg,#101a2b,#080d18);border:1px solid #38bdf8;border-radius:16px;box-shadow:0 0 16px rgba(56,189,248,.35);font-weight:bold;transition:transform .2s,box-shadow .2s}
-    .support-float:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(56,189,248,.55)}.support-float span:last-child{color:var(--cyan);font-size:14px}
-    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:520px){.nav{justify-content:center}.nav-links{justify-content:center;gap:14px}.hero{padding:58px 0 40px}.grid{grid-template-columns:1fr}.card{padding:22px}.server-box,.contact-box{padding:22px 14px}.support-float{right:12px;bottom:16px;padding:11px 14px}}
-    @media(max-width:520px){html,body{width:100%;min-width:0}.wrap{width:92%;max-width:100%}.nav{width:92%;gap:10px}.nav-links{width:100%;font-size:13px}.hero h1{overflow-wrap:anywhere}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    :root {
+      --bg: #09090d;
+      --panel: #121219;
+      --red: #ff304f;
+      --text: #f4f4f6;
+      --muted: #a4a4b0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #271018 0, var(--bg) 42%);
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 92%); margin: auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; gap: 18px; flex-wrap: wrap;
+    }
+    .logo { font-size: 1.35rem; font-weight: 900; letter-spacing: 1px; }
+    .logo span { color: var(--red); }
+    nav { display: flex; gap: 20px; color: var(--muted); font-size: .95rem; }
+    nav a:hover { color: var(--red); }
+    .hero {
+      min-height: 490px; display: grid; place-items: center; text-align: center;
+      padding: 70px 16px 90px;
+    }
+    .tag {
+      display: inline-block; border: 1px solid #6c2635; color: #ff8194;
+      background: #281019; border-radius: 999px; padding: 5px 14px; font-size: .85rem;
+    }
+    h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: 1.15; margin: 22px 0 12px; }
+    h1 span { color: var(--red); text-shadow: 0 0 28px #ff304f55; }
+    .intro { max-width: 620px; color: var(--muted); margin: 0 auto 28px; }
+    .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 10px;
+      background: var(--red); color: white; font-weight: bold;
+      border: 1px solid var(--red); transition: .2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px #ff304f44; }
+    .btn.secondary { background: transparent; border-color: #454550; }
+    section { padding: 45px 0; }
+    .section-title { font-size: 1.8rem; margin: 0 0 8px; }
+    .section-sub { color: var(--muted); margin: 0 0 22px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: linear-gradient(145deg, #171720, #101016);
+      border: 1px solid #292933; border-radius: 16px; padding: 22px;
+      min-height: 150px;
+    }
+    .card .symbol { font-size: 1.8rem; }
+    .card h3 { margin: 8px 0 4px; }
+    .card p { color: var(--muted); margin: 0; font-size: .93rem; }
+    .price { color: var(--red) !important; font-weight: 900; font-size: 1.15rem !important; }
+    .featured { border-color: var(--red); box-shadow: 0 0 24px #ff304f22; }
+    .featured .tag { margin-bottom: 8px; }
+    .extra-price { margin-top: 16px; min-height: auto; }
+    .join {
+      background: linear-gradient(110deg, #241019, #15121b);
+      border: 1px solid #512332; border-radius: 18px; padding: 30px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    footer { border-top: 1px solid #24242d; color: var(--muted); padding: 22px 0; text-align: center; font-size: .85rem; }
+    @media (max-width: 700px) {
+      header { justify-content: center; }
+      nav { justify-content: center; flex-wrap: wrap; gap: 13px; }
+      .cards { grid-template-columns: 1fr; }
+      .hero { min-height: 420px; }
+      .join { text-align: center; justify-content: center; }
+    }
   </style>
 </head>
 <body>
-  <canvas id="nano-particles" aria-hidden="true"></canvas>
-  <header>
-    <div class="wrap nav">
-      <a class="logo" href="#home">ROYAL<span>CRAFT</span></a>
-      <nav class="nav-links" aria-label="منوی اصلی">
-        <a href="#home">خانه</a><a href="#server">سرور</a><a href="#features">ویژگی‌ها</a><a href="#ranks">رنک و شاپ</a><a href="#contact">ارتباط با ما</a>
-      </nav>
-      <a class="btn" href="#server">ورود به سرور</a>
-    </div>
+  <header class="wrap">
+    <a class="logo" href="#">MOEIN<span>.</span></a>
+    <nav>
+      <a href="#about">درباره من</a>
+      <a href="#content">محتوا</a>
+      <a href="#advertising">تبلیغات</a>
+      <a href="#community">ارتباط با من</a>
+    </nav>
   </header>
+
   <main>
-    <section class="hero wrap" id="home">
-      <span class="tag">✦ دنیای Royal Craft ✦</span>
-      <h1>به <span>Royal Craft</span> خوش آمدی!</h1>
-      <p>ماجراجویی خودت را شروع کن و وارد دنیای ماینکرافت شو. برای اطلاعات و اخبار سرور، شبکه‌های اجتماعی ما را دنبال کن.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#server">⚡ آدرس سرور</a>
-        <a class="btn secondary" href="#contact">💬 ارتباط با ما</a>
-      </div>
-    </section>
-    <section class="section wrap" id="features">
-      <div class="section-heading"><h2>ویژگی‌های <span>Royal Craft</span></h2><p>ماجراجویی، رقابت و تجربه‌ای متفاوت در ماینکرافت</p></div>
-      <div class="grid">
-        <article class="card"><div class="card-icon">⚔️</div><h3>گیم‌مودهای متنوع</h3><p>برای رقابت و بازی با دوستان آماده شو.</p></article>
-        <article class="card"><div class="card-icon">👑</div><h3>جامعه بازیکنان</h3><p>با بازیکنان دیگر همراه شو و پیشرفت کن.</p></article>
-        <article class="card"><div class="card-icon">✨</div><h3>تجربه Royal</h3><p>اخبار و اطلاعیه‌ها را از راه‌های رسمی دنبال کن.</p></article>
-      </div>
-    </section>
-    <section class="section wrap" id="ranks">
-      <div class="section-heading"><h2>👑 رنک‌های <span>Royal Craft</span></h2><p>رنک موردنظرت را انتخاب کن و تجربه‌ات را ارتقا بده.</p></div>
-      <div class="grid">
-        <article class="card"><div class="card-icon">💎</div><span class="rank-label">VIP</span><h3>VIP</h3><p>شروع تجربه ویژه در Royal Craft</p><div class="rank-price">۱۰۰٬۰۰۰ تومان</div><a class="btn secondary" href="#contact">خرید / پشتیبانی</a></article>
-        <article class="card"><div class="card-icon">⚔️</div><span class="rank-label">MVP</span><h3>MVP</h3><p>برای بازیکنانی که بیشتر می‌خواهند</p><div class="rank-price">۲۱۰٬۰۰۰ تومان</div><a class="btn secondary" href="#contact">خرید / پشتیبانی</a></article>
-        <article class="card"><div class="card-icon">🌟</div><span class="rank-label">PLUS</span><h3>PLUS</h3><p>یک انتخاب ویژه برای ماجراجویی</p><div class="rank-price">۳۰۰٬۰۰۰ تومان</div><a class="btn secondary" href="#contact">خرید / پشتیبانی</a></article>
-        <article class="card"><div class="card-icon">👑</div><span class="rank-label">SPONSOR</span><h3>SPONSOR</h3><p>رده ویژه حامیان سرور</p><div class="rank-price">۱٬۰۰۰٬۰۰۰ تومان</div><a class="btn secondary" href="#contact">خرید / پشتیبانی</a></article>
-        <article class="card"><div class="card-icon">🗝️</div><span class="rank-label">KEY SHOP</span><h3>شاپ کی (Key)</h3><p>برای اطلاع از قیمت و موجودی کی‌ها با پشتیبانی تماس بگیر.</p><a class="btn secondary" href="#contact">مشاهده راه‌های خرید</a></article>
-        <article class="card"><div class="card-icon">🛒</div><span class="rank-label">RANK SHOP</span><h3>شاپ رنک</h3><p>برای خرید رنک و هماهنگی سفارش از پشتیبانی کمک بگیر.</p><a class="btn secondary" href="#contact">ورود به شاپ</a></article>
-      </div>
-      <p class="shop-note">برای خرید و تأیید قیمت‌ها، قبل از پرداخت با پشتیبانی Royal Craft هماهنگ کن.</p>
-    </section>
-    <section class="section wrap" id="server">
-      <div class="section-heading"><h2>🌐 ورود به <span>سرور</span></h2><p>آدرس سرور Minecraft Java</p></div>
-      <div class="server-box">
-        <h2>🎮 اتصال به سرور</h2>
-        <p>آدرس زیر را کپی کن و در بخش Multiplayer ماینکرافت وارد کن.</p>
-        <div class="ip" id="server-ip">mc.hypixel.net</div><br>
-        <button class="btn" id="copy-ip">📋 کپی آدرس سرور</button>
-        <p style="font-size:12px;margin:16px 0 0">توجه: این آدرس مربوط به سرور رسمی Hypixel است و آدرس اختصاصی Royal Craft نیست.</p>
-      </div>
-    </section>
-    <section class="section wrap" id="contact">
-      <div class="section-heading"><h2>ارتباط با <span>ما</span></h2><p>برای دنبال‌کردن اخبار و اطلاعیه‌های Royal Craft از لینک‌های زیر استفاده کن.</p></div>
-      <div class="contact-box">
-        <h2>💠 شبکه‌های اجتماعی Royal Craft</h2>
-        <p>از طریق شبکه اجتماعی دلخواهت با ما همراه باش.</p>
-        <div class="contact-links">
-          <a class="btn" href="https://t.me/royalcraft_ir" target="_blank" rel="noopener noreferrer">✈️ تلگرام</a>
-          <a class="btn" href="https://instagram.com/royalcraft.ir" target="_blank" rel="noopener noreferrer">📸 اینستاگرام</a>
-          <a class="btn" href="https://rubika.ir/royalcraft_ir" target="_blank" rel="noopener noreferrer">💠 روبیکا</a>
+    <section class="hero">
+      <div>
+        <span class="tag">وب‌سایت رسمی کانال ماینکرفت</span>
+        <h1>سلام، من <span>معین</span> هستم</h1>
+        <p class="intro">
+          به دنیای ماینکرفت من خوش اومدی! اینجا قراره ویدیوها، لحظه‌های جذاب
+          و اتفاقات مربوط به کانالم رو دنبال کنی.
+        </p>
+        <div class="buttons">
+          <a class="btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener">ورود به کانال روبیکا</a>
+          <a class="btn secondary" href="#content">مشاهده بخش‌ها</a>
         </div>
       </div>
     </section>
+
+    <section class="wrap" id="about">
+      <h2 class="section-title">درباره کانال</h2>
+      <p class="section-sub">اینجا می‌تونیم معرفی کوتاه و سبک فعالیت کانالت رو بنویسیم.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="symbol">⛏️</div>
+          <h3>Minecraft</h3>
+          <p>محتوای ماینکرفت، ماجراجویی و لحظه‌های سرگرم‌کننده.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">⚔️</div>
+          <h3>PvP و BedWars</h3>
+          <p>نبردها، تمرین‌ها و بهترین لحظه‌های رقابتی.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">🎬</div>
+          <h3>ویدیوها</h3>
+          <p>ویدیوهای جدید و محتوای ویژه کانال.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="content">
+      <h2 class="section-title">آخرین محتوا</h2>
+      <p class="section-sub">این بخش رو بعداً با ویدیوها و پست‌های واقعی کانالت کامل می‌کنیم.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="symbol">▶️</div>
+          <h3>ویدیوی اول</h3>
+          <p>لینک و توضیحات ویدیوی موردنظرت رو اینجا قرار بده.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">🏆</div>
+          <h3>بهترین لحظه‌ها</h3>
+          <p>کلیپ‌ها و لحظه‌های برتر گیم‌پلی.</p>
+        </article>
+        <article class="card">
+          <div class="symbol">📰</div>
+          <h3>اخبار کانال</h3>
+          <p>اطلاعیه‌ها و برنامه‌های جدید کانال.</p>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="wrap" id="advertising">
+      <h2 class="section-title">تبلیغات در کانال 🔔</h2>
+      <p class="section-sub">برای معرفی کانال، محصول یا خدماتت، یکی از پلن‌های تبلیغاتی زیر رو انتخاب کن.</p>
+
+      <div class="cards">
+        <article class="card">
+          <h3>۳ ساعت</h3>
+          <p class="price">۲۰٬۰۰۰ تومان</p>
+        </article>
+        <article class="card">
+          <h3>۶ ساعت</h3>
+          <p class="price">۳۰٬۰۰۰ تومان</p>
+        </article>
+        <article class="card">
+          <h3>۱۰ ساعت</h3>
+          <p class="price">۶۰٬۰۰۰ تومان</p>
+        </article>
+        <article class="card">
+          <h3>۲۴ ساعت</h3>
+          <p class="price">۱۰۰٬۰۰۰ تومان</p>
+        </article>
+        <article class="card">
+          <h3>۴۸ ساعت</h3>
+          <p class="price">۱۵۰٬۰۰۰ تومان</p>
+        </article>
+        <article class="card featured">
+          <span class="tag">پیشنهاد ویژه</span>
+          <h3>۷ روز</h3>
+          <p class="price">۲۰۰٬۰۰۰ تومان</p>
+        </article>
+      </div>
+
+      <div class="card extra-price">
+        <h3>افزودن لینک به بنر</h3>
+        <p>به‌ازای هر لینک اضافه‌شده به بنر تبلیغاتی: <strong class="price">۲۰٬۰۰۰ تومان</strong></p>
+      </div>
+
+      <div class="join" style="margin-top:18px">
+        <div>
+          <h2 style="margin:0 0 5px">ثبت سفارش تبلیغات</h2>
+          <p style="margin:0;color:var(--muted)">
+            برای هماهنگی و دریافت روش پرداخت، به آیدی مدیریت پیام بده.
+            بعد از پرداخت، فیش و بنر تبلیغاتی‌ات رو برای مدیر ارسال کن.
+          </p>
+          <p style="margin:10px 0 0;color:var(--muted)">پیشنهاد می‌شه همراه فیش، مدت تبلیغ و تعداد لینک‌های اضافه رو هم بنویسی.</p>
+        </div>
+        <a class="btn" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener">سفارش و ارسال فیش</a>
+      </div>
+      <p class="section-sub" style="margin-top:14px">کانال: <a href="https://rubika.ir/Moein_x_karimi" target="_blank" style="color:var(--red)">Rubika.ir/Moein_x_karimi</a></p>
+    </section>
+
+    <section class="wrap" id="community">
+      <div class="join">
+        <div>
+          <h2 style="margin:0 0 5px">عضو کامیونیتی شو!</h2>
+          <p style="margin:0;color:var(--muted)">برای دیدن پست‌ها و خبرهای جدید به کانال روبیکا سر بزن.</p>
+        </div>
+        <a class="btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener">رفتن به کانال</a>
+      </div>
+    </section>
   </main>
-  <a class="support-float" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener noreferrer" aria-label="پشتیبانی Royal Craft در روبیکا" title="پشتیبانی Royal Craft"><span aria-hidden="true">🎧</span><span>پشتیبانی</span></a>
-  <footer><p>© Royal Craft — تمامی حقوق محفوظ است.</p><p>برای اخبار و اطلاعیه‌ها شبکه‌های اجتماعی رسمی را دنبال کنید.</p></footer>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <script>
-    const toast=document.getElementById("toast");let toastTimer;
-    function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);}
-    document.getElementById("copy-ip").addEventListener("click",async()=>{const ip=document.getElementById("server-ip").textContent.trim();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(ip);}else{const field=document.createElement("textarea");field.value=ip;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error("Copy failed");}showToast("آدرس سرور کپی شد: "+ip);}catch{showToast("آدرس سرور: "+ip);}});
-    (()=>{const canvas=document.getElementById("nano-particles"),ctx=canvas.getContext("2d");if(!ctx||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;let width=0,height=0,particles=[],frame;
-    function resize(){const ratio=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;canvas.width=width*ratio;canvas.height=height*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);const count=Math.min(65,Math.floor(width/18));particles=Array.from({length:count},()=>({x:Math.random()*width,y:Math.random()*height,r:Math.random()*2+.5,speed:Math.random()*.45+.12,drift:(Math.random()-.5)*.35,alpha:Math.random()*.5+.2}));}
-    function draw(){ctx.clearRect(0,0,width,height);for(const p of particles){p.y-=p.speed;p.x+=p.drift;if(p.y< -5){p.y=height+5;p.x=Math.random()*width;}if(p.x< -5)p.x=width+5;if(p.x>width+5)p.x=-5;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle="rgba(56,189,248,"+p.alpha+")";ctx.shadowBlur=10;ctx.shadowColor="#38bdf8";ctx.fill();}ctx.shadowBlur=0;frame=requestAnimationFrame(draw);}
-    resize();draw();window.addEventListener("resize",resize);document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(frame);else{cancelAnimationFrame(frame);draw();}});})();
-  </script>
+
+  <footer>
+    © 2026 Moein Minecraft — ساخته‌شده برای کامیونیتی
+  </footer>
 </body>
 </html>
