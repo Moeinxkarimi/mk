@@ -2,223 +2,160 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="وب‌سایت رسمی کانال ماینکرفت Moein">
-  <title>Moein | Minecraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <!-- SEO & Meta Tags -->
+  <title>MOEIN | مرجع تخصصی ماینکرفت، PvP و BedWars</title>
+  <meta name="description" content="کامیونیتی حرفه‌ای MOEIN؛ مرجع تخصصی ماینکرفت، تکنیک‌های PvP، آموزش‌های BedWars، کلیپ‌های گیمینگ و خدمات تبلیغات هدفمند در روبیکا.">
+  <meta name="keywords" content="ماینکرفت, Minecraft, PvP, BedWars, بدوارز, معین, MOEIN, روبیکا, گیمینگ, تبلیغات روبیکا">
+  <meta name="author" content="MOEIN">
+  <meta name="theme-color" content="#08080a">
+  
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MOEIN | کامیونیتی حرفه‌ای ماینکرفت و BedWars">
+  <meta property="og:description" content="جدیدترین ویدیوهای PvP، ترفندهای BedWars، اخبار ماینکرفت و تعرفه‌های تبلیغات در کانال رسمی MOEIN.">
+  <meta property="og:url" content="https://moeinxkarimi.github.io/mk">
+
+  <!-- Vazirmatn Persian Font (Lightweight & Fast) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
   <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
     :root {
-      --bg: #09090d;
-      --panel: #121219;
-      --red: #ff304f;
-      --text: #f4f4f6;
-      --muted: #a4a4b0;
+      --bg-primary: #070709;
+      --bg-secondary: #0e0e13;
+      --bg-card: #13131a;
+      --bg-card-hover: #181822;
+      --neon-red: #ff1e42;
+      --neon-red-dark: #b80d29;
+      --neon-glow: rgba(255, 30, 66, 0.35);
+      --neon-glow-subtle: rgba(255, 30, 66, 0.12);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #6b6b76;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-neon: rgba(255, 30, 66, 0.45);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --font-main: 'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
-      background: radial-gradient(circle at 50% 0%, #271018 0, var(--bg) 42%);
-      color: var(--text);
-      font-family: Tahoma, Arial, sans-serif;
-      line-height: 1.8;
+      padding: 0;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, 92%); margin: auto; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 22px 0; gap: 18px; flex-wrap: wrap;
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
     }
-    .logo { font-size: 1.35rem; font-weight: 900; letter-spacing: 1px; }
-    .logo span { color: var(--red); }
-    nav { display: flex; gap: 20px; color: var(--muted); font-size: .95rem; }
-    nav a:hover { color: var(--red); }
-    .hero {
-      min-height: 490px; display: grid; place-items: center; text-align: center;
-      padding: 70px 16px 90px;
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(255, 30, 66, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(255, 30, 66, 0.05) 0%, transparent 45%);
     }
-    .tag {
-      display: inline-block; border: 1px solid #6c2635; color: #ff8194;
-      background: #281019; border-radius: 999px; padding: 5px 14px; font-size: .85rem;
+
+    a {
+      text-decoration: none;
+      color: inherit;
     }
-    h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: 1.15; margin: 22px 0 12px; }
-    h1 span { color: var(--red); text-shadow: 0 0 28px #ff304f55; }
-    .intro { max-width: 620px; color: var(--muted); margin: 0 auto 28px; }
-    .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    ul {
+      list-style: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272732;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-red);
+    }
+
+    /* ==========================================================================
+       2. LAYOUT UTILITIES & BUTTONS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 90px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      background: var(--neon-glow-subtle);
+      border: 1px solid var(--border-neon);
+      color: var(--neon-red);
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: var(--neon-red);
+      text-shadow: 0 0 20px var(--neon-glow);
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
     .btn {
-      display: inline-block; padding: 11px 22px; border-radius: 10px;
-      background: var(--red); color: white; font-weight: bold;
-      border: 1px solid var(--red); transition: .2s;
-    }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px #ff304f44; }
-    .btn.secondary { background: transparent; border-color: #454550; }
-    section { padding: 45px 0; }
-    .section-title { font-size: 1.8rem; margin: 0 0 8px; }
-    .section-sub { color: var(--muted); margin: 0 0 22px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card {
-      background: linear-gradient(145deg, #171720, #101016);
-      border: 1px solid #292933; border-radius: 16px; padding: 22px;
-      min-height: 150px;
-    }
-    .card .symbol { font-size: 1.8rem; }
-    .card h3 { margin: 8px 0 4px; }
-    .card p { color: var(--muted); margin: 0; font-size: .93rem; }
-    .price { color: var(--red) !important; font-weight: 900; font-size: 1.15rem !important; }
-    .featured { border-color: var(--red); box-shadow: 0 0 24px #ff304f22; }
-    .featured .tag { margin-bottom: 8px; }
-    .extra-price { margin-top: 16px; min-height: auto; }
-    .join {
-      background: linear-gradient(110deg, #241019, #15121b);
-      border: 1px solid #512332; border-radius: 18px; padding: 30px;
-      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
-    }
-    footer { border-top: 1px solid #24242d; color: var(--muted); padding: 22px 0; text-align: center; font-size: .85rem; }
-    @media (max-width: 700px) {
-      header { justify-content: center; }
-      nav { justify-content: center; flex-wrap: wrap; gap: 13px; }
-      .cards { grid-template-columns: 1fr; }
-      .hero { min-height: 420px; }
-      .join { text-align: center; justify-content: center; }
-    }
-  </style>
-</head>
-<body>
-  <header class="wrap">
-    <a class="logo" href="#">MOEIN<span>.</span></a>
-    <nav>
-      <a href="#about">درباره من</a>
-      <a href="#content">محتوا</a>
-      <a href="#advertising">تبلیغات</a>
-      <a href="#community">ارتباط با من</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div>
-        <span class="tag">وب‌سایت رسمی کانال ماینکرفت</span>
-        <h1>سلام، من <span>معین</span> هستم</h1>
-        <p class="intro">
-          به دنیای ماینکرفت من خوش اومدی! اینجا قراره ویدیوها، لحظه‌های جذاب
-          و اتفاقات مربوط به کانالم رو دنبال کنی.
-        </p>
-        <div class="buttons">
-          <a class="btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener">ورود به کانال روبیکا</a>
-          <a class="btn secondary" href="#content">مشاهده بخش‌ها</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="wrap" id="about">
-      <h2 class="section-title">درباره کانال</h2>
-      <p class="section-sub">اینجا می‌تونیم معرفی کوتاه و سبک فعالیت کانالت رو بنویسیم.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">⛏️</div>
-          <h3>Minecraft</h3>
-          <p>محتوای ماینکرفت، ماجراجویی و لحظه‌های سرگرم‌کننده.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">⚔️</div>
-          <h3>PvP و BedWars</h3>
-          <p>نبردها، تمرین‌ها و بهترین لحظه‌های رقابتی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">🎬</div>
-          <h3>ویدیوها</h3>
-          <p>ویدیوهای جدید و محتوای ویژه کانال.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="wrap" id="content">
-      <h2 class="section-title">آخرین محتوا</h2>
-      <p class="section-sub">این بخش رو بعداً با ویدیوها و پست‌های واقعی کانالت کامل می‌کنیم.</p>
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">▶️</div>
-          <h3>ویدیوی اول</h3>
-          <p>لینک و توضیحات ویدیوی موردنظرت رو اینجا قرار بده.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">🏆</div>
-          <h3>بهترین لحظه‌ها</h3>
-          <p>کلیپ‌ها و لحظه‌های برتر گیم‌پلی.</p>
-        </article>
-        <article class="card">
-          <div class="symbol">📰</div>
-          <h3>اخبار کانال</h3>
-          <p>اطلاعیه‌ها و برنامه‌های جدید کانال.</p>
-        </article>
-      </div>
-    </section>
-
-
-    <section class="wrap" id="advertising">
-      <h2 class="section-title">تبلیغات در کانال 🔔</h2>
-      <p class="section-sub">برای معرفی کانال، محصول یا خدماتت، یکی از پلن‌های تبلیغاتی زیر رو انتخاب کن.</p>
-
-      <div class="cards">
-        <article class="card">
-          <h3>۳ ساعت</h3>
-          <p class="price">۲۰٬۰۰۰ تومان</p>
-        </article>
-        <article class="card">
-          <h3>۶ ساعت</h3>
-          <p class="price">۳۰٬۰۰۰ تومان</p>
-        </article>
-        <article class="card">
-          <h3>۱۰ ساعت</h3>
-          <p class="price">۶۰٬۰۰۰ تومان</p>
-        </article>
-        <article class="card">
-          <h3>۲۴ ساعت</h3>
-          <p class="price">۱۰۰٬۰۰۰ تومان</p>
-        </article>
-        <article class="card">
-          <h3>۴۸ ساعت</h3>
-          <p class="price">۱۵۰٬۰۰۰ تومان</p>
-        </article>
-        <article class="card featured">
-          <span class="tag">پیشنهاد ویژه</span>
-          <h3>۷ روز</h3>
-          <p class="price">۲۰۰٬۰۰۰ تومان</p>
-        </article>
-      </div>
-
-      <div class="card extra-price">
-        <h3>افزودن لینک به بنر</h3>
-        <p>به‌ازای هر لینک اضافه‌شده به بنر تبلیغاتی: <strong class="price">۲۰٬۰۰۰ تومان</strong></p>
-      </div>
-
-      <div class="join" style="margin-top:18px">
-        <div>
-          <h2 style="margin:0 0 5px">ثبت سفارش تبلیغات</h2>
-          <p style="margin:0;color:var(--muted)">
-            برای هماهنگی و دریافت روش پرداخت، به آیدی مدیریت پیام بده.
-            بعد از پرداخت، فیش و بنر تبلیغاتی‌ات رو برای مدیر ارسال کن.
-          </p>
-          <p style="margin:10px 0 0;color:var(--muted)">پیشنهاد می‌شه همراه فیش، مدت تبلیغ و تعداد لینک‌های اضافه رو هم بنویسی.</p>
-        </div>
-        <a class="btn" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener">سفارش و ارسال فیش</a>
-      </div>
-      <p class="section-sub" style="margin-top:14px">کانال: <a href="https://rubika.ir/Moein_x_karimi" target="_blank" style="color:var(--red)">Rubika.ir/Moein_x_karimi</a></p>
-    </section>
-
-    <section class="wrap" id="community">
-      <div class="join">
-        <div>
-          <h2 style="margin:0 0 5px">عضو کامیونیتی شو!</h2>
-          <p style="margin:0;color:var(--muted)">برای دیدن پست‌ها و خبرهای جدید به کانال روبیکا سر بزن.</p>
-        </div>
-        <a class="btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener">رفتن به کانال</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    © 2026 Moein Minecraft — ساخته‌شده برای کامیونیتی
-  </footer>
-</body>
-</html>
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size:
