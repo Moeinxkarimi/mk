@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  
+
   <!-- SEO & Meta Tags -->
   <title>MOEIN | مرجع تخصصی ماینکرفت، PvP و BedWars</title>
   <meta name="description" content="کامیونیتی حرفه‌ای MOEIN؛ مرجع تخصصی ماینکرفت، تکنیک‌های PvP، آموزش‌های BedWars، کلیپ‌های گیمینگ و خدمات تبلیغات هدفمند در روبیکا.">
   <meta name="keywords" content="ماینکرفت, Minecraft, PvP, BedWars, بدوارز, معین, MOEIN, روبیکا, گیمینگ, تبلیغات روبیکا">
   <meta name="author" content="MOEIN">
   <meta name="theme-color" content="#08080a">
-  
+
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="MOEIN | کامیونیتی حرفه‌ای ماینکرفت و BedWars">
   <meta property="og:description" content="جدیدترین ویدیوهای PvP، ترفندهای BedWars، اخبار ماینکرفت و تعرفه‌های تبلیغات در کانال رسمی MOEIN.">
   <meta property="og:url" content="https://moeinxkarimi.github.io/mk">
 
-  <!-- Vazirmatn Persian Font (Lightweight & Fast) -->
+  <!-- Vazirmatn Persian Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -63,11 +63,11 @@
       font-family: var(--font-main);
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 15% 10%, rgba(255, 30, 66, 0.07) 0%, transparent 40%),
-        radial-gradient(circle at 85% 60%, rgba(255, 30, 66, 0.05) 0%, transparent 45%);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 30, 66, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 65%, rgba(255, 30, 66, 0.06) 0%, transparent 45%);
     }
 
     a {
@@ -109,13 +109,13 @@
     }
 
     .section {
-      padding: 90px 0;
+      padding: 92px 0;
       position: relative;
     }
 
     .section-header {
       text-align: center;
-      margin-bottom: 55px;
+      margin-bottom: 56px;
     }
 
     .section-badge {
@@ -127,7 +127,7 @@
       border-radius: 50px;
       font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       margin-bottom: 12px;
     }
 
@@ -145,7 +145,7 @@
 
     .section-desc {
       color: var(--text-secondary);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
       font-size: 1rem;
     }
@@ -168,12 +168,12 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--neon-red), var(--neon-red-dark));
       color: #fff;
-      box-shadow: 0 4px 20px var(--neon-glow);
+      box-shadow: 0 4px 22px var(--neon-glow);
     }
 
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(255, 30, 66, 0.55);
+      box-shadow: 0 8px 30px rgba(255, 30, 66, 0.58);
     }
 
     .btn-outline {
@@ -199,7 +199,7 @@
       right: 0;
       left: 0;
       z-index: 1000;
-      background: rgba(7, 7, 9, 0.82);
+      background: rgba(7, 7, 9, 0.84);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-color);
@@ -290,24 +290,23 @@
     }
 
     /* ==========================================================================
-       4. HERO SECTION
+       4. HERO SECTION & QUICK AD BAR
        ========================================================================== */
     .hero {
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding-top: 110px;
-      padding-bottom: 70px;
+      padding-top: 112px;
+      padding-bottom: 72px;
       position: relative;
       overflow: hidden;
     }
 
-    /* Subtle Minecraft Grid Pattern */
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background-image: 
+      background-image:
         linear-gradient(to right, rgba(255, 30, 66, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 30, 66, 0.04) 1px, transparent 1px);
       background-size: 48px 48px;
@@ -317,7 +316,7 @@
     }
 
     .hero-content {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
       text-align: center;
       position: relative;
@@ -369,8 +368,8 @@
     .hero-subtitle {
       font-size: clamp(1rem, 2vw, 1.18rem);
       color: var(--text-secondary);
-      max-width: 660px;
-      margin: 0 auto 36px;
+      max-width: 670px;
+      margin: 0 auto 34px;
       font-weight: 400;
     }
 
@@ -380,14 +379,54 @@
       justify-content: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 50px;
+      margin-bottom: 18px;
+    }
+
+    /* Compact Ad Rates Strip directly below Hero CTA buttons */
+    .hero-ads-strip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(19, 19, 26, 0.85);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 44px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-ads-strip strong {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hero-ads-link {
+      color: var(--neon-red);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--neon-glow-subtle);
+      border: 1px solid rgba(255, 30, 66, 0.3);
+      transition: var(--transition);
+    }
+
+    .hero-ads-link:hover {
+      background: var(--neon-red);
+      color: #fff;
     }
 
     /* ==========================================================================
        5. RUBIKA LIVE MEMBER COUNTER (API READY)
        ========================================================================== */
     .counter-card {
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.9), rgba(12, 12, 16, 0.95));
+      background: linear-gradient(145deg, rgba(20, 20, 28, 0.92), rgba(12, 12, 16, 0.96));
       border: 1px solid var(--border-neon);
       border-radius: var(--radius-lg);
       padding: 24px 32px;
@@ -446,7 +485,7 @@
     }
 
     /* ==========================================================================
-       6. CONTENT CATEGORIES (MINECRAFT, PVP, BEDWARS, VIDEOS, NEWS)
+       6. CONTENT CATEGORIES
        ========================================================================== */
     .categories-grid {
       display: grid;
@@ -553,7 +592,7 @@
       border: 1px solid var(--border-neon);
       border-radius: var(--radius-md);
       padding: 16px 24px;
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto 45px;
       display: flex;
       align-items: center;
@@ -562,6 +601,28 @@
       text-align: center;
       font-size: 0.95rem;
       color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .platform-rates-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .platform-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .platform-pill strong {
+      color: var(--neon-red);
     }
 
     .pricing-grid {
@@ -585,8 +646,8 @@
 
     .price-card.featured {
       border-color: var(--neon-red);
-      background: linear-gradient(180deg, rgba(255, 30, 66, 0.08) 0%, var(--bg-card) 100%);
-      box-shadow: 0 0 30px rgba(255, 30, 66, 0.15);
+      background: linear-gradient(180deg, rgba(255, 30, 66, 0.1) 0%, var(--bg-card) 100%);
+      box-shadow: 0 0 32px rgba(255, 30, 66, 0.18);
     }
 
     .featured-badge {
@@ -664,13 +725,14 @@
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       padding: 36px;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     }
 
     .payment-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 28px;
       align-items: center;
     }
@@ -703,7 +765,7 @@
       background: var(--bg-card);
       border: 1px dashed var(--border-neon);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 26px 22px;
       text-align: center;
     }
 
@@ -716,6 +778,7 @@
       color: #ffc107;
       border: 1px solid rgba(255, 193, 7, 0.35);
       margin-bottom: 12px;
+      font-weight: 700;
     }
 
     .vault-status-badge.verified {
@@ -739,8 +802,24 @@
       margin-bottom: 14px;
     }
 
+    .inactive-notice-box {
+      margin-top: 14px;
+      background: rgba(255, 30, 66, 0.1);
+      border: 1px solid rgba(255, 30, 66, 0.45);
+      color: #ffd6dd;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .inactive-notice-box.show {
+      display: block;
+    }
+
     /* ==========================================================================
-       9. ORDER MODAL
+       9. ORDER MODAL & PLATFORM LINK BUILDER
        ========================================================================== */
     .modal-overlay {
       position: fixed;
@@ -766,7 +845,7 @@
       border: 1px solid var(--border-neon);
       border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 92vh;
       overflow-y: auto;
       padding: 30px;
@@ -842,38 +921,61 @@
       box-shadow: 0 0 12px var(--neon-glow-subtle);
     }
 
-    .extra-links-control {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .platform-builder {
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
-      padding: 8px 14px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .qty-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      border: 1px solid var(--border-neon);
-      background: var(--neon-glow-subtle);
+    .added-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .added-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+
+    .added-link-meta {
       color: #fff;
-      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .added-link-price {
+      color: var(--neon-red);
       font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .remove-link-btn {
+      background: rgba(255, 30, 66, 0.15);
+      border: 1px solid rgba(255, 30, 66, 0.4);
+      color: #ff758c;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
       cursor: pointer;
       transition: var(--transition);
     }
 
-    .qty-btn:hover {
+    .remove-link-btn:hover {
       background: var(--neon-red);
-    }
-
-    .qty-value {
-      font-size: 1.1rem;
-      font-weight: 800;
-      min-width: 30px;
-      text-align: center;
+      color: #fff;
     }
 
     .order-summary-box {
@@ -916,7 +1018,7 @@
       color: var(--text-secondary);
       white-space: pre-line;
       margin-bottom: 18px;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .modal-actions {
@@ -926,7 +1028,7 @@
     }
 
     /* ==========================================================================
-       10. FOOTER
+       10. FOOTER & TOAST
        ========================================================================== */
     .footer {
       background: var(--bg-secondary);
@@ -978,7 +1080,6 @@
       padding-top: 20px;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1040,6 +1141,9 @@
       .counter-info, .counter-display {
         text-align: center;
         width: 100%;
+      }
+      .platform-builder {
+        grid-template-columns: 1fr;
       }
       .modal-actions {
         grid-template-columns: 1fr;
@@ -1104,6 +1208,14 @@
             </a>
           </div>
 
+          <!-- Compact Ad Rates Box directly under Hero CTA buttons -->
+          <div class="hero-ads-strip" aria-label="خلاصه تعرفه تبلیغات">
+            <span>📣 <strong>تعرفه تبلیغات:</strong> از ۲۰٬۰۰۰ تا ۲۰۰٬۰۰۰ تومان</span>
+            <span>•</span>
+            <span>لینک اضافه بر اساس پلتفرم</span>
+            <a href="#ads" class="hero-ads-link">مشاهده پلن‌ها ←</a>
+          </div>
+
           <!-- Rubika Member Counter (Live API Ready - No Fake Numbers) -->
           <div class="counter-card" id="rubikaCounterCard">
             <div class="counter-info">
@@ -1136,7 +1248,6 @@
         </div>
 
         <div class="categories-grid">
-          <!-- 1. Minecraft -->
           <article class="cat-card">
             <div>
               <div class="cat-icon">
@@ -1157,7 +1268,6 @@
             </a>
           </article>
 
-          <!-- 2. PvP -->
           <article class="cat-card">
             <div>
               <div class="cat-icon">
@@ -1178,7 +1288,6 @@
             </a>
           </article>
 
-          <!-- 3. BedWars -->
           <article class="cat-card">
             <div>
               <div class="cat-icon">
@@ -1199,7 +1308,6 @@
             </a>
           </article>
 
-          <!-- 4. Videos & Clips -->
           <article class="cat-card">
             <div>
               <div class="cat-icon">
@@ -1220,7 +1328,6 @@
             </a>
           </article>
 
-          <!-- 5. News & Announcements -->
           <article class="cat-card">
             <div>
               <div class="cat-icon">
@@ -1251,18 +1358,18 @@
           <span class="section-badge">فروشگاه و تبلیغات</span>
           <h2 class="section-title">تعرفه تبلیغات در کانال <span>MOEIN</span></h2>
           <p class="section-desc">
-            کانال، سرور یا کسب‌وکار گیمینگ خود را در معرض دید مخاطبان هدف قرار دهید. پلن مورد نظر را انتخاب کرده و سفارش خود را ثبت کنید.
+            کانال، سرور یا کسب‌وکار گیمینگ خود را در معرض دید مخاطبان هدف قرار دهید. پلن مورد نظر را انتخاب کرده و پلتفرم هر لینک اضافه را مشخص کنید.
           </p>
         </div>
 
         <div class="pricing-notice">
           <span>⚡</span>
-          <span>هزینه هر لینک اضافه به بنر تبلیغاتی در تمام پلن‌ها: <strong>۲۰٬۰۰۰ تومان</strong> (قابل انتخاب در فرم سفارش)</span>
+          <span>هزینه لینک اضافه بر اساس پلتفرم مقصد در فرم سفارش محاسبه می‌شود (پیش‌فرض هر لینک اضافه ۲۰٬۰۰۰ تومان و قابل تنظیم برای هر پلتفرم)</span>
         </div>
 
-        <div class="pricing-grid" id="pricingGrid">
-          <!-- Plans injected cleanly via JS for 100% calculation consistency -->
-        </div>
+        <div class="platform-rates-bar" id="platformRatesBar"></div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
       </div>
     </section>
 
@@ -1280,27 +1387,25 @@
         <div class="payment-box">
           <div class="payment-grid">
             <div>
-              <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 16px;">مراحل ثبت و تایید سفارش</h3>
+              <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 16px; color: #fff;">مراحل ثبت و تایید سفارش</h3>
               <ul class="payment-steps">
                 <li>
                   <span class="step-num">۱</span>
-                  <span>پلن تبلیغاتی و تعداد لینک‌های اضافه را انتخاب کنید تا مبلغ نهایی به صورت خودکار محاسبه شود.</span>
+                  <span>پلن تبلیغاتی و لینک‌های اضافه (همراه با پلتفرم هر لینک) را انتخاب کنید تا مبلغ نهایی به‌صورت خودکار محاسبه شود.</span>
                 </li>
                 <li>
                   <span class="step-num">۲</span>
-                  <span>متن سفارش آماده شده را کپی کرده یا مستقیم به پیوی مدیریت در روبیکا ارسال کنید.</span>
+                  <span>متن آماده سفارش را کپی کرده و همراه با بنر یا لینک خود برای مدیریت در روبیکا ارسال کنید.</span>
                 </li>
                 <li>
                   <span class="step-num">۳</span>
-                  <span>مبلغ سفارش را به شماره کارت تایید شده واریز کرده و تصویر فیش را برای مدیریت بفرستید.</span>
+                  <span>پس از تأیید نهایی مدیریت، واریز کارت‌به‌کارت را انجام دهید و رسید پرداخت را ارسال کنید.</span>
                 </li>
               </ul>
             </div>
 
             <!-- Safe Payment Info Container (Hidden until admin verified) -->
-            <div class="card-vault" id="paymentVault">
-              <!-- Populated dynamically based on ADMIN_PAYMENT_CONFIG -->
-            </div>
+            <div class="card-vault" id="paymentVault"></div>
           </div>
         </div>
       </div>
@@ -1332,42 +1437,40 @@
     <div class="modal-box">
       <button class="modal-close" id="closeModalBtn" aria-label="بستن پنجره">✕</button>
       <h3 class="modal-title" id="modalTitle">ثبت سفارش تبلیغات</h3>
-      <p class="modal-subtitle">جزئیات تبلیغ خود را تنظیم کنید تا متن سفارش برای مدیریت آماده شود.</p>
+      <p class="modal-subtitle">جزئیات تبلیغ و پلتفرم لینک‌های اضافه را تنظیم کنید تا متن سفارش برای مدیریت آماده شود.</p>
 
       <form id="orderForm">
-        <!-- Plan Duration -->
         <div class="form-group">
           <label class="form-label" for="planSelect">مدت زمان تبلیغ:</label>
-          <select class="form-control" id="planSelect">
-            <!-- Options populated from JS -->
-          </select>
+          <select class="form-control" id="planSelect"></select>
         </div>
 
-        <!-- Extra Links -->
+        <!-- Per-Platform Extra Links Builder -->
         <div class="form-group">
-          <label class="form-label">تعداد لینک‌های اضافه به بنر (هر لینک ۲۰٬۰۰۰ تومان):</label>
-          <div class="extra-links-control">
-            <button type="button" class="qty-btn" id="decreaseLinks" aria-label="کاهش لینک">-</button>
-            <span class="qty-value" id="extraLinksCount">0</span>
-            <button type="button" class="qty-btn" id="increaseLinks" aria-label="افزایش لینک">+</button>
-            <span style="font-size: 0.85rem; color: var(--text-secondary); margin-right: auto;" id="extraLinksCostText">۰ تومان</span>
+          <label class="form-label">افزودن لینک اضافه بر اساس پلتفرم:</label>
+          <div class="platform-builder">
+            <select class="form-control" id="platformSelect" aria-label="انتخاب پلتفرم لینک اضافه"></select>
+            <button type="button" class="btn btn-outline" id="addPlatformLinkBtn" style="padding: 10px 16px; font-size: 0.88rem;">
+              + افزودن لینک
+            </button>
           </div>
+          <div style="font-size: 0.82rem; color: var(--text-secondary);" id="selectedPlatformRateHint"></div>
+
+          <div class="added-links-list" id="addedLinksList"></div>
         </div>
 
-        <!-- Order Notes -->
         <div class="form-group">
           <label class="form-label" for="orderNotes">توضیحات سفارش / آیدی کانال یا بنر:</label>
           <textarea class="form-control" id="orderNotes" rows="3" placeholder="مثال: آیدی کانال جهت تبلیغ یا زمان پیشنهادی انتشار..."></textarea>
         </div>
 
-        <!-- Price Summary -->
         <div class="order-summary-box">
           <div class="summary-row">
             <span>تعرفه پایه پلن:</span>
             <span id="basePriceDisplay">۰ تومان</span>
           </div>
           <div class="summary-row">
-            <span>هزینه لینک‌های اضافه:</span>
+            <span>تعداد و هزینه لینک‌های اضافه (<span id="extraLinksCountText">۰</span> عدد):</span>
             <span id="linksPriceDisplay">۰ تومان</span>
           </div>
           <div class="summary-total">
@@ -1376,7 +1479,6 @@
           </div>
         </div>
 
-        <!-- Auto-generated Order Text -->
         <div class="form-group">
           <label class="form-label">متن آماده ارسال به مدیریت:</label>
           <div class="generated-preview" id="orderTextPreview"></div>
@@ -1402,30 +1504,35 @@
     (function () {
       'use strict';
 
-      /* ----------------------------------------------------------------------
-         1. CONFIGURATION (SAFE & CENTRALIZED)
-         ---------------------------------------------------------------------- */
       const SITE_CONFIG = {
         brand: 'MOEIN',
         rubikaChannelUrl: 'https://rubika.ir/Moein_x_karimi',
         rubikaAdminUrl: 'https://rubika.ir/Moein_x_karimi1',
-        extraLinkPrice: 20000,
+        defaultExtraLinkPrice: 20000,
+
+        // تعرفه هر لینک اضافه بر اساس پلتفرم (قابل تنظیم به دلخواه مدیر)
+        platformLinkPrices: [
+          { id: 'rubika',    label: 'روبیکا (Rubika)',       price: 20000 },
+          { id: 'telegram',  label: 'تلگرام (Telegram)',     price: 20000 },
+          { id: 'instagram', label: 'اینستاگرام (Instagram)', price: 25000 },
+          { id: 'youtube',   label: 'یوتیوب (YouTube)',      price: 25000 },
+          { id: 'discord',   label: 'دیسکورد (Discord)',      price: 20000 },
+          { id: 'site_ip',   label: 'سایت / IP سرور',       price: 30000 }
+        ],
 
         // Rubika Live Member Counter API Hook
-        // در صورت داشتن Endpoint معتبر، آدرس را قرار دهید و enabled را true کنید.
         rubikaStatsApi: {
           enabled: false,
-          endpointUrl: '', // مثال: 'https://your-worker.workers.dev/rubika-stats'
+          endpointUrl: '',
           channelUsername: 'Moein_x_karimi'
         },
 
         // Secure Payment Configuration
-        // تا زمانی که isVerified برابر false باشد، هیچ اطلاعات کارتی نمایش داده نمی‌شود.
         paymentConfig: {
           isVerified: false,
-          cardNumber: '',     // فقط پس از تایید مدیر مقداردهی شود
-          cardHolder: '',     // نام صاحب حساب
-          bankName: ''        // نام بانک
+          cardNumber: '',
+          cardHolder: '',
+          bankName: ''
         }
       };
 
@@ -1433,14 +1540,11 @@
         { id: '3h',  duration: '۳ ساعت',  price: 20000,  featured: false, desc: 'مناسب برای تست بازدهی و تبلیغات سریع' },
         { id: '6h',  duration: '۶ ساعت',  price: 30000,  featured: false, desc: 'نمایش مستمر در ساعات پربازدید کانال' },
         { id: '10h', duration: '۱۰ ساعت', price: 60000,  featured: false, desc: 'پوشش گسترده مخاطبان فعال ماینکرفت' },
-        { id: '24h', duration: '۲۴ ساعت', price: 100000, featured: true,  desc: 'پرفروش‌ترین پلن؛ یک شبانه‌روز کامل در کانال' },
-        { id: '48h', duration: '۴۸ ساعت', price: 150000, featured: false, desc: 'دو روز کامل دیده‌شدن حداکثری بنر شما' },
-        { id: '7d',  duration: '۷ روز',   price: 200000, featured: false, desc: 'کمپین هفتگی ویژه سرورها و کانال‌های بزرگ' }
+        { id: '24h', duration: '۲۴ ساعت', price: 100000, featured: false, desc: 'یک شبانه‌روز کامل نمایش بنر در کانال' },
+        { id: '48h', duration: '۴۸ ساعت', price: 150000, featured: false, desc: 'دو روز کامل دیده‌شدن مستمر تبلیغ شما' },
+        { id: '7d',  duration: '۷ روز',   price: 200000, featured: true,  desc: 'ویژه؛ کمپین هفتگی با بیشترین بازدهی' }
       ];
 
-      /* ----------------------------------------------------------------------
-         2. HELPER FUNCTIONS
-         ---------------------------------------------------------------------- */
       const toPersianDigits = (num) => {
         const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
         return num.toString().replace(/\d/g, (x) => persianDigits[x]);
@@ -1457,12 +1561,9 @@
         toastEl.classList.add('show');
         setTimeout(() => {
           toastEl.classList.remove('show');
-        }, 3200);
+        }, 3400);
       };
 
-      /* ----------------------------------------------------------------------
-         3. RUBIKA LIVE MEMBER COUNTER (NO FAKE NUMBERS)
-         ---------------------------------------------------------------------- */
       async function initRubikaCounter() {
         const valueEl = document.getElementById('memberCountValue');
         const statusEl = document.getElementById('memberCountStatus');
@@ -1495,9 +1596,26 @@
         }
       }
 
-      /* ----------------------------------------------------------------------
-         4. RENDER ADVERTISING PLANS
-         ---------------------------------------------------------------------- */
+      function renderPlatformRatesBar() {
+        const bar = document.getElementById('platformRatesBar');
+        const select = document.getElementById('platformSelect');
+
+        bar.innerHTML = '';
+        select.innerHTML = '';
+
+        SITE_CONFIG.platformLinkPrices.forEach((plat) => {
+          const pill = document.createElement('span');
+          pill.className = 'platform-pill';
+          pill.innerHTML = `${plat.label}: <strong>${formatPrice(plat.price)}</strong>`;
+          bar.appendChild(pill);
+
+          const opt = document.createElement('option');
+          opt.value = plat.id;
+          opt.textContent = `${plat.label} (${formatPrice(plat.price)})`;
+          select.appendChild(opt);
+        });
+      }
+
       function renderPricingCards() {
         const grid = document.getElementById('pricingGrid');
         const select = document.getElementById('planSelect');
@@ -1506,7 +1624,6 @@
         select.innerHTML = '';
 
         AD_PLANS.forEach((plan) => {
-          // Create Card
           const card = document.createElement('div');
           card.className = `price-card${plan.featured ? ' featured' : ''}`;
           card.innerHTML = `
@@ -1517,7 +1634,7 @@
               <ul class="plan-features">
                 <li>${plan.desc}</li>
                 <li>انتشار در کانال رسمی MOEIN</li>
-                <li>امکان افزودن لینک اضافه (هر لینک ۲۰٬۰۰۰ تومان)</li>
+                <li>لینک اضافه با نرخ اختصاصی هر پلتفرم</li>
               </ul>
             </div>
             <button type="button" class="btn ${plan.featured ? 'btn-primary' : 'btn-outline'}" data-plan-id="${plan.id}">
@@ -1526,14 +1643,12 @@
           `;
           grid.appendChild(card);
 
-          // Create Select Option
           const option = document.createElement('option');
           option.value = plan.id;
           option.textContent = `${plan.duration} — ${formatPrice(plan.price)}`;
           select.appendChild(option);
         });
 
-        // Attach Order Button Events
         grid.querySelectorAll('button[data-plan-id]').forEach((btn) => {
           btn.addEventListener('click', () => {
             openOrderModal(btn.getAttribute('data-plan-id'));
@@ -1541,9 +1656,6 @@
         });
       }
 
-      /* ----------------------------------------------------------------------
-         5. SECURE PAYMENT VAULT RENDERER
-         ---------------------------------------------------------------------- */
       function renderPaymentVault() {
         const vault = document.getElementById('paymentVault');
         const cfg = SITE_CONFIG.paymentConfig;
@@ -1571,51 +1683,98 @@
               دریافت شماره کارت از مدیریت
             </h4>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
-              جهت امنیت تراکنش‌ها، شماره کارت پس از ارسال فرم سفارش در پیوی مدیریت روبیکا ارائه می‌شود.
+              شماره کارت پس از ثبت سفارش و تأیید مدیریت در اختیار شما قرار می‌گیرد.
             </p>
-            <a href="${SITE_CONFIG.rubikaAdminUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 9px 20px; font-size: 0.88rem;">
-              ارتباط با مدیریت در روبیکا
-            </a>
+            <button type="button" class="btn btn-primary" id="inactiveContactBtn" style="padding: 9px 20px; font-size: 0.88rem;">
+              ارتباط و دریافت شماره کارت
+            </button>
+            <div class="inactive-notice-box" id="inactiveNoticeBox">
+              این گزینه فعال نیست.
+            </div>
           `;
+
+          document.getElementById('inactiveContactBtn').addEventListener('click', () => {
+            const noticeBox = document.getElementById('inactiveNoticeBox');
+            noticeBox.textContent = 'این گزینه فعال نیست.';
+            noticeBox.classList.add('show');
+            showToast('این گزینه فعال نیست.');
+          });
         }
       }
 
-      /* ----------------------------------------------------------------------
-         6. ORDER MODAL & LIVE CALCULATOR
-         ---------------------------------------------------------------------- */
-      let extraLinks = 0;
+      let selectedExtraLinks = [];
 
       const modal = document.getElementById('orderModal');
       const planSelect = document.getElementById('planSelect');
-      const extraLinksCountEl = document.getElementById('extraLinksCount');
-      const extraLinksCostText = document.getElementById('extraLinksCostText');
+      const platformSelect = document.getElementById('platformSelect');
+      const selectedPlatformRateHint = document.getElementById('selectedPlatformRateHint');
+      const addedLinksList = document.getElementById('addedLinksList');
+      const extraLinksCountText = document.getElementById('extraLinksCountText');
       const orderNotesEl = document.getElementById('orderNotes');
       const basePriceDisplay = document.getElementById('basePriceDisplay');
       const linksPriceDisplay = document.getElementById('linksPriceDisplay');
       const totalPriceDisplay = document.getElementById('totalPriceDisplay');
       const orderTextPreview = document.getElementById('orderTextPreview');
 
+      function updatePlatformHint() {
+        const plat = SITE_CONFIG.platformLinkPrices.find((p) => p.id === platformSelect.value) || SITE_CONFIG.platformLinkPrices[0];
+        selectedPlatformRateHint.textContent = `نرخ هر لینک اضافه برای ${plat.label}: ${formatPrice(plat.price)}`;
+      }
+
+      function renderAddedLinks() {
+        addedLinksList.innerHTML = '';
+        if (selectedExtraLinks.length === 0) {
+          addedLinksList.innerHTML = `<div style="font-size: 0.82rem; color: var(--text-muted);">هنوز لینک اضافه‌ای انتخاب نشده است.</div>`;
+          return;
+        }
+
+        selectedExtraLinks.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'added-link-item';
+          row.innerHTML = `
+            <span class="added-link-meta">لینک ${toPersianDigits(index + 1)}: ${item.label}</span>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="added-link-price">${formatPrice(item.price)}</span>
+              <button type="button" class="remove-link-btn" data-index="${index}">حذف</button>
+            </div>
+          `;
+          addedLinksList.appendChild(row);
+        });
+
+        addedLinksList.querySelectorAll('.remove-link-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-index'));
+            selectedExtraLinks.splice(idx, 1);
+            renderAddedLinks();
+            updateOrderCalculation();
+          });
+        });
+      }
+
       function updateOrderCalculation() {
         const selectedPlan = AD_PLANS.find((p) => p.id === planSelect.value) || AD_PLANS[0];
         const basePrice = selectedPlan.price;
-        const linksPrice = extraLinks * SITE_CONFIG.extraLinkPrice;
+        const linksPrice = selectedExtraLinks.reduce((sum, item) => sum + item.price, 0);
         const totalPrice = basePrice + linksPrice;
         const notes = orderNotesEl.value.trim();
 
-        extraLinksCountEl.textContent = toPersianDigits(extraLinks);
-        extraLinksCostText.textContent = formatPrice(linksPrice);
+        extraLinksCountText.textContent = toPersianDigits(selectedExtraLinks.length);
         basePriceDisplay.textContent = formatPrice(basePrice);
         linksPriceDisplay.textContent = formatPrice(linksPrice);
         totalPriceDisplay.textContent = formatPrice(totalPrice);
+
+        const linksSummaryText = selectedExtraLinks.length > 0
+          ? selectedExtraLinks.map((l, i) => `   • لینک ${toPersianDigits(i + 1)} (${l.label}): ${formatPrice(l.price)}`).join('\n')
+          : '   ندارد';
 
         const messageLines = [
           `سلام مدیریت محترم کانال MOEIN 👋`,
           `درخواست ثبت سفارش تبلیغات دارم:`,
           `▫️ مدت تبلیغ: ${selectedPlan.duration}`,
-          `▫️ تعداد لینک اضافه: ${toPersianDigits(extraLinks)} عدد`,
+          `▫️ لینک‌های اضافه (${toPersianDigits(selectedExtraLinks.length)} عدد):\n${linksSummaryText}`,
           `▫️ مبلغ نهایی: ${formatPrice(totalPrice)}`,
           notes ? `▫️ توضیحات: ${notes}` : null,
-          `لطفاً شماره کارت جهت واریز را ارسال فرمایید.`
+          `لطفاً شرایط و شماره کارت جهت واریز را ارسال فرمایید.`
         ].filter(Boolean);
 
         orderTextPreview.textContent = messageLines.join('\n');
@@ -1625,8 +1784,10 @@
         if (planId) {
           planSelect.value = planId;
         }
-        extraLinks = 0;
+        selectedExtraLinks = [];
         orderNotesEl.value = '';
+        updatePlatformHint();
+        renderAddedLinks();
         updateOrderCalculation();
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -1637,6 +1798,20 @@
         document.body.style.overflow = '';
       }
 
+      document.getElementById('addPlatformLinkBtn').addEventListener('click', () => {
+        if (selectedExtraLinks.length >= 10) {
+          showToast('حداکثر ۱۰ لینک اضافه در هر سفارش مجاز است.');
+          return;
+        }
+        const plat = SITE_CONFIG.platformLinkPrices.find((p) => p.id === platformSelect.value);
+        if (plat) {
+          selectedExtraLinks.push({ id: plat.id, label: plat.label, price: plat.price });
+          renderAddedLinks();
+          updateOrderCalculation();
+        }
+      });
+
+      platformSelect.addEventListener('change', updatePlatformHint);
       document.getElementById('closeModalBtn').addEventListener('click', closeOrderModal);
 
       modal.addEventListener('click', (e) => {
@@ -1651,20 +1826,6 @@
 
       planSelect.addEventListener('change', updateOrderCalculation);
       orderNotesEl.addEventListener('input', updateOrderCalculation);
-
-      document.getElementById('increaseLinks').addEventListener('click', () => {
-        if (extraLinks < 10) {
-          extraLinks += 1;
-          updateOrderCalculation();
-        }
-      });
-
-      document.getElementById('decreaseLinks').addEventListener('click', () => {
-        if (extraLinks > 0) {
-          extraLinks -= 1;
-          updateOrderCalculation();
-        }
-      });
 
       document.getElementById('copyOrderBtn').addEventListener('click', () => {
         const text = orderTextPreview.textContent;
@@ -1683,9 +1844,6 @@
         showToast('متن سفارش کپی شد؛ در حال انتقال به پیوی مدیریت...');
       });
 
-      /* ----------------------------------------------------------------------
-         7. MOBILE NAVIGATION TOGGLE
-         ---------------------------------------------------------------------- */
       const mobileToggle = document.getElementById('mobileToggle');
       const navLinks = document.getElementById('navLinks');
 
@@ -1699,9 +1857,7 @@
         });
       });
 
-      /* ----------------------------------------------------------------------
-         8. INITIALIZE APP
-         ---------------------------------------------------------------------- */
+      renderPlatformRatesBar();
       renderPricingCards();
       renderPaymentVault();
       initRubikaCounter();
