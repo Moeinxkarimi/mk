@@ -2,1894 +2,1932 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
-  <!-- SEO & Meta Tags -->
-  <title>MOEIN | مرجع مود، Add-on و بهینه‌سازی ماینکرفت موبایل (Bedrock)</title>
-  <meta name="description" content="کامیونیتی حرفه‌ای MOEIN؛ مرجع تخصصی مودها و Add-onهای ماینکرفت موبایل بدراک، بهینه‌سازی FPS، کلیپ‌های گیمینگ و خدمات تبلیغات هدفمند در روبیکا.">
-  <meta name="keywords" content="ماینکرفت موبایل, Bedrock Mods, Add-on, مود ماینکرفت, معین, MOEIN, روبیکا, گیمینگ, تبلیغات روبیکا">
-  <meta name="author" content="MOEIN">
-  <meta name="theme-color" content="#08080a">
-
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MOEIN | مرجع مود و Add-on ماینکرفت موبایل بدراک">
-  <meta property="og:description" content="جدیدترین مودهای Bedrock، پک‌های کاهش لگ موبایل، کلیپ‌های تست مود و تعرفه‌های تبلیغات در کانال رسمی MOEIN.">
-  <meta property="og:url" content="https://moeinxkarimi.github.io/mk">
-
-  <!-- Vazirmatn Persian Font -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="pageTitle">MOEIN | مرجع مود، Add-on و بهینه‌سازی ماینکرفت موبایل (Bedrock)</title>
+  <meta name="description" content="کامیونیتی حرفه‌ای MOEIN؛ مرجع تخصصی مودها و Add-onهای ماینکرفت موبایل بدراک، بهینه‌سازی FPS، کلیپ‌های گیمینگ و خدمات تبلیغات در روبیکا.">
+  <meta name="theme-color" content="#0b0708">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       1. CSS VARIABLES & RESET
-       ========================================================================== */
     :root {
-      --bg-primary: #070709;
-      --bg-secondary: #0e0e13;
-      --bg-card: #13131a;
-      --bg-card-hover: #181822;
-      --neon-red: #ff1e42;
-      --neon-red-dark: #b80d29;
-      --neon-glow: rgba(255, 30, 66, 0.35);
-      --neon-glow-subtle: rgba(255, 30, 66, 0.12);
-      --text-primary: #f5f5f7;
-      --text-secondary: #a1a1aa;
-      --text-muted: #6b6b76;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --border-neon: rgba(255, 30, 66, 0.45);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --font-main: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      --bg-page: #0b0708;
+      --panel-bg: rgba(24, 12, 13, .78);
+      --panel-border: rgba(255, 90, 90, .2);
+      --panel-shadow: 0 22px 65px -20px rgba(180, 15, 25, .6), 0 4px 20px rgba(0, 0, 0, .6);
+      --red-1: #8c0f18;
+      --red-2: #c4141f;
+      --red-3: #e2222b;
+      --red-glow: #ff3b45;
+      --text-hi: #f7ecec;
+      --text-mid: #cfa9ab;
+      --text-dim: #8c6668;
+      --divider: rgba(255, 255, 255, .08);
+      --pill-hover: rgba(255, 60, 65, .15);
+      font-family: 'Vazirmatn', sans-serif;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    html, body {
       margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: var(--font-main);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      min-height: 100%;
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-page);
+      background-image:
+        radial-gradient(ellipse 900px 500px at 50% -10%, rgba(196, 20, 31, .28), transparent 60%),
+        radial-gradient(ellipse 600px 400px at 85% 40%, rgba(140, 15, 24, .15), transparent 60%);
+      font-family: 'Vazirmatn', sans-serif;
+      color: var(--text-hi);
       line-height: 1.75;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(255, 30, 66, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 85% 65%, rgba(255, 30, 66, 0.06) 0%, transparent 45%);
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; }
 
-    ul {
-      list-style: none;
-    }
-
-    button, input, textarea, select {
-      font-family: inherit;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #272732;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--neon-red);
-    }
-
-    /* ==========================================================================
-       2. LAYOUT UTILITIES & BUTTONS
-       ========================================================================== */
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .section {
-      padding: 92px 0;
-      position: relative;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 56px;
-    }
-
-    .section-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      background: var(--neon-glow-subtle);
-      border: 1px solid var(--border-neon);
-      color: var(--neon-red);
-      border-radius: 50px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 900;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-    }
-
-    .section-title span {
-      color: var(--neon-red);
-      text-shadow: 0 0 20px var(--neon-glow);
-    }
-
-    .section-desc {
-      color: var(--text-secondary);
-      max-width: 650px;
-      margin: 0 auto;
-      font-size: 1rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 28px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: var(--transition);
-      border: none;
-      outline: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--neon-red), var(--neon-red-dark));
-      color: #fff;
-      box-shadow: 0 4px 22px var(--neon-glow);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(255, 30, 66, 0.58);
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--neon-red);
-      background: var(--neon-glow-subtle);
-      color: #fff;
-      transform: translateY(-3px);
-    }
-
-    /* ==========================================================================
-       3. NAVBAR
-       ========================================================================== */
-    .navbar {
+    /* Grid Background */
+    .bgfx {
       position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 1000;
-      background: rgba(7, 7, 9, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-color);
-      transition: var(--transition);
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .026) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .026) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse at 50% 20%, #000, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000, transparent 78%);
     }
 
-    .nav-container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-    }
-
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.65rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #fff;
-    }
-
-    .brand-logo .logo-box {
-      width: 36px;
-      height: 36px;
-      background: var(--neon-red);
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 18px var(--neon-glow);
-      font-size: 1.2rem;
-    }
-
-    .brand-logo span {
-      color: var(--neon-red);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: var(--transition);
-      position: relative;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: #fff;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      right: 0;
-      width: 0;
-      height: 2px;
-      background: var(--neon-red);
-      box-shadow: 0 0 8px var(--neon-red);
-      transition: var(--transition);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .nav-cta {
-      padding: 9px 20px;
-      font-size: 0.88rem;
-    }
-
-    .mobile-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border-color);
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 1.2rem;
-    }
-
-    /* ==========================================================================
-       4. HERO SECTION & QUICK AD BAR
-       ========================================================================== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 112px;
-      padding-bottom: 72px;
-      position: relative;
+    /* Enhanced Floating Elements Layer */
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
       overflow: hidden;
     }
 
-    .hero::before {
-      content: '';
+    .float-orb {
       position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 30, 66, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 30, 66, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
-      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 70, 80, .92), rgba(226, 34, 43, 0));
+      box-shadow: 0 0 18px rgba(255, 59, 69, .75);
+      animation: orbFloat 12s ease-in-out infinite;
     }
 
-    .hero-content {
-      max-width: 840px;
+    .fo-1 { width: 10px; height: 10px; top: 14%; inset-inline-end: 10%; animation-duration: 9.5s; }
+    .fo-2 { width: 14px; height: 14px; top: 42%; inset-inline-start: 8%; animation-duration: 13.5s; animation-delay: -3s; }
+    .fo-3 { width: 8px; height: 8px; top: 68%; inset-inline-end: 15%; animation-duration: 11s; animation-delay: -5s; }
+    .fo-4 { width: 12px; height: 12px; top: 25%; inset-inline-start: 21%; animation-duration: 14.5s; animation-delay: -2s; }
+    .fo-5 { width: 9px; height: 9px; top: 82%; inset-inline-start: 13%; animation-duration: 12.5s; animation-delay: -4s; }
+    .fo-6 { width: 11px; height: 11px; top: 56%; inset-inline-end: 6%; animation-duration: 10.5s; animation-delay: -6s; }
+
+    .float-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 75, 85, .28);
+      box-shadow: inset 0 0 16px rgba(255, 59, 69, .14), 0 0 24px rgba(255, 59, 69, .14);
+      animation: ringSpinFloat 18s linear infinite;
+    }
+
+    .fr-1 { width: 92px; height: 92px; top: 20%; inset-inline-start: 6%; animation-duration: 20s; }
+    .fr-2 { width: 64px; height: 64px; bottom: 22%; inset-inline-end: 7%; animation-duration: 15s; animation-direction: reverse; }
+
+    .float-streak {
+      position: absolute;
+      width: 140px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 95, 105, .65), transparent);
+      transform: rotate(-32deg);
+      animation: streakGlide 8s ease-in-out infinite;
+    }
+
+    .fs-1 { top: 30%; inset-inline-end: 18%; animation-delay: -1s; }
+    .fs-2 { top: 64%; inset-inline-start: 16%; animation-delay: -4.5s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: .45; }
+      35% { transform: translate(-18px, -28px) scale(1.28); opacity: .95; }
+      70% { transform: translate(15px, -12px) scale(.85); opacity: .65; }
+    }
+
+    @keyframes ringSpinFloat {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: .35; }
+      50% { transform: translateY(-18px) rotate(180deg) scale(1.08); opacity: .65; }
+      100% { transform: translateY(0) rotate(360deg) scale(1); opacity: .35; }
+    }
+
+    @keyframes streakGlide {
+      0%, 65% { transform: translate(35px, -25px) rotate(-32deg); opacity: 0; }
+      75% { opacity: .85; }
+      100% { transform: translate(-65px, 45px) rotate(-32deg); opacity: 0; }
+    }
+
+    /* Sticky Glass Navbar - Bounded & Clean */
+    .navwrap {
+      position: sticky;
+      top: 14px;
+      z-index: 60;
+      width: 100%;
+      max-width: 1240px;
+      padding: 0 16px;
+      margin: 16px auto 0;
+    }
+
+    .navbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      padding: 8px 14px;
+      background: var(--panel-bg);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      box-shadow: var(--panel-shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: .5px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 59, 69, .7);
+      background: linear-gradient(145deg, rgba(255, 59, 69, .45), rgba(90, 8, 15, .35));
+      box-shadow: 0 0 16px rgba(226, 34, 43, .5);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .brand-name span { color: var(--red-glow); }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-width: 0;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-mid);
+      font: 500 13px 'Vazirmatn', sans-serif;
+      white-space: nowrap;
+      transition: .22s ease;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text-hi);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 90, 100, .42);
+      background: rgba(255, 59, 69, .14);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: .22s ease;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 59, 69, .28);
+      border-color: var(--red-glow);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, .03);
+      color: var(--text-mid);
+      display: none;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .signin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--red-3), var(--red-2));
+      color: #fff;
+      font: 600 12.5px 'Vazirmatn', sans-serif;
+      box-shadow: 0 6px 18px -6px rgba(226, 34, 43, .8);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: .22s ease;
+    }
+
+    .signin-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -6px rgba(255, 59, 69, .9);
+    }
+
+    .mobile-menu {
+      display: none;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 22px;
+      background: rgba(20, 10, 12, .96);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--panel-border);
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    /* Page Container */
+    .page {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1240px;
       margin: 0 auto;
-      text-align: center;
+      padding: 0 16px;
+    }
+
+    /* Hero with Hexpack Orbs & Electric Glint */
+    .hero {
+      position: relative;
+      margin: 22px 0 0;
+      border-radius: 40px;
+      overflow: hidden;
+      isolation: isolate;
+      padding: 64px 20px;
+      background: #14060a;
+      border: 1px solid rgba(255, 90, 100, .22);
+      box-shadow: 0 40px 100px -40px rgba(226, 34, 43, .68);
+    }
+
+    .bgc { position: absolute; inset: 0; z-index: -1; }
+    .bgc i { position: absolute; border-radius: 50%; will-change: transform; }
+
+    .c1 {
+      width: 760px;
+      height: 760px;
+      left: -260px;
+      top: -470px;
+      background: radial-gradient(circle at 70% 75%, #32050a, #000 72%);
+      animation: cdrift 14s ease-in-out infinite alternate;
+    }
+
+    .c2 {
+      width: 1200px;
+      height: 1200px;
+      left: 50%;
+      top: 230px;
+      margin-left: -600px;
+      background: radial-gradient(circle at 50% 8%, #ff2f3c, #c0121e 38%, #5a070d 80%, #2a0306);
+      animation: cdrift 18s ease-in-out -6s infinite alternate-reverse;
+    }
+
+    .c3 {
+      width: 620px;
+      height: 620px;
+      right: -240px;
+      top: -330px;
+      background: radial-gradient(circle, #8a0b15, #2a0306 70%);
+      animation: cdrift 16s ease-in-out -3s infinite alternate;
+    }
+
+    @keyframes cdrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, 14px) scale(1.03); }
+      100% { transform: translate(-16px, 24px) scale(1.05); }
+    }
+
+    .hero-float-pill {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(22, 9, 12, .8);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 90, 100, .34);
+      color: #ffd8db;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .55), 0 0 18px rgba(255, 59, 69, .18);
+      animation: floatBadge 5.2s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .hf-1 { top: 24px; inset-inline-end: 26px; }
+    .hf-2 { bottom: 24px; inset-inline-start: 26px; animation-delay: -2.4s; }
+    .hf-3 { top: 32px; inset-inline-start: 30px; animation-delay: -1.2s; }
+    .hf-4 { bottom: 28px; inset-inline-end: 30px; animation-delay: -3.5s; }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.2deg); }
+    }
+
+    .glass {
       position: relative;
       z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 28px 38px;
+      border-radius: 36px;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(26, 26, 28, .85), rgba(70, 10, 18, .6) 48%, rgba(236, 40, 52, .56));
+      backdrop-filter: blur(26px) saturate(1.35);
+      -webkit-backdrop-filter: blur(26px) saturate(1.35);
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-top-color: rgba(255, 255, 255, .36);
+      box-shadow:
+        0 36px 80px -24px rgba(0, 0, 0, .8),
+        inset 0 1px 0 rgba(255, 255, 255, .32),
+        inset 0 -40px 80px -50px rgba(255, 59, 69, .58);
     }
 
-    .hero-tag {
+    /* Electric Glint across Center Glass */
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .18) 47%, rgba(255, 105, 115, .38) 50%, transparent 74%);
+      transform: translateX(125%);
+      animation: electricSweep 5.4s cubic-bezier(.4, 0, .2, 1) infinite;
+    }
+
+    @keyframes electricSweep {
+      0%, 60% { transform: translateX(125%); opacity: 0; }
+      68% { opacity: 1; }
+      100% { transform: translateX(-125%); opacity: 0; }
+    }
+
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 30, 66, 0.1);
-      border: 1px solid var(--border-neon);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--neon-red);
-      margin-bottom: 24px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      background: rgba(255, 59, 69, .16);
+      border: 1px solid rgba(255, 90, 100, .38);
+      color: #ffd8db;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
     .pulse-dot {
       width: 8px;
       height: 8px;
-      background: var(--neon-red);
       border-radius: 50%;
-      box-shadow: 0 0 10px var(--neon-red);
-      animation: pulse 1.8s infinite;
+      background: var(--red-glow);
+      box-shadow: 0 0 12px var(--red-glow);
+      animation: pulseGlow 1.8s infinite;
     }
 
-    @keyframes pulse {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.3); opacity: 1; }
-      100% { transform: scale(0.95); opacity: 0.8; }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: .85; }
+      50% { transform: scale(1.35); opacity: 1; }
     }
 
     .hero-title {
-      font-size: clamp(2.1rem, 4.8vw, 3.65rem);
-      font-weight: 900;
-      line-height: 1.26;
-      margin-bottom: 22px;
-      letter-spacing: -0.5px;
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 4.2vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.25;
     }
 
-    .hero-title .highlight {
-      color: var(--neon-red);
-      text-shadow: 0 0 28px var(--neon-glow);
+    .hero-title span {
+      color: var(--red-glow);
+      text-shadow: 0 0 26px rgba(255, 59, 69, .65);
     }
 
-    .hero-subtitle {
-      font-size: clamp(1rem, 2vw, 1.15rem);
-      color: var(--text-secondary);
-      max-width: 680px;
-      margin: 0 auto 34px;
-      font-weight: 400;
+    .hero-sub {
+      margin: 0 auto 22px;
+      max-width: 600px;
+      color: var(--text-mid);
+      font-size: 0.96rem;
     }
 
-    .hero-actions {
+    .search {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .hero-ads-strip {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
       gap: 10px;
-      background: rgba(19, 19, 26, 0.85);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 10px 16px;
-      margin-bottom: 44px;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      backdrop-filter: blur(8px);
+      height: 56px;
+      padding-inline: 16px 8px;
+      max-width: 560px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      background: rgba(10, 4, 6, .62);
+      border: 1px solid rgba(255, 255, 255, .18);
     }
 
-    .hero-ads-strip strong {
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
       color: #fff;
-      font-weight: 700;
+      font-size: 0.9rem;
+      outline: none;
     }
 
-    .hero-ads-link {
-      color: var(--neon-red);
-      font-weight: 800;
+    .search input::placeholder { color: var(--text-dim); }
+
+    .sgo {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ff3b45, #c4141f);
+      box-shadow: 0 8px 20px -8px rgba(226, 34, 43, .9);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-ghost {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: var(--neon-glow-subtle);
-      border: 1px solid rgba(255, 30, 66, 0.3);
-      transition: var(--transition);
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: var(--text-hi);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s ease;
     }
 
-    .hero-ads-link:hover {
-      background: var(--neon-red);
-      color: #fff;
+    .btn-ghost:hover {
+      border-color: var(--red-glow);
+      background: var(--pill-hover);
+      transform: translateY(-2px);
     }
 
-    /* ==========================================================================
-       5. RUBIKA LIVE MEMBER COUNTER (API READY)
-       ========================================================================== */
-    .counter-card {
-      background: linear-gradient(145deg, rgba(20, 20, 28, 0.92), rgba(12, 12, 16, 0.96));
-      border: 1px solid var(--border-neon);
-      border-radius: var(--radius-lg);
-      padding: 24px 32px;
-      max-width: 540px;
-      margin: 0 auto;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 30, 66, 0.06);
+    /* Section Headings */
+    .sec-h {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
       flex-wrap: wrap;
+      gap: 12px;
+      margin: 50px 4px 20px;
     }
 
-    .counter-info {
-      text-align: right;
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.32rem, 2.4vw, 1.75rem);
+      font-weight: 800;
     }
 
-    .counter-label {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
+    .sec-title span { color: var(--red-glow); }
+
+    .sec-meta {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    /* Floating Rate Chips */
+    .rates-bar {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .rate-chip {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(26, 12, 14, .85);
+      border: 1px solid var(--panel-border);
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      animation: chipFloat 4.2s ease-in-out infinite;
     }
 
-    .counter-handle {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-      direction: ltr;
-      display: inline-block;
-      margin-top: 2px;
+    .rate-chip:nth-child(even) { animation-delay: 1.3s; }
+    .rate-chip strong { color: var(--red-glow); font-weight: 800; }
+
+    @keyframes chipFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
-    .counter-display {
-      text-align: left;
-      background: rgba(255, 30, 66, 0.08);
-      border: 1px solid rgba(255, 30, 66, 0.25);
-      padding: 10px 20px;
-      border-radius: var(--radius-md);
-      min-width: 175px;
-    }
-
-    .counter-value {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--neon-red);
-      text-shadow: 0 0 14px var(--neon-glow);
-      display: block;
-    }
-
-    .counter-status {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      display: block;
-    }
-
-    /* ==========================================================================
-       6. CONTENT CATEGORIES
-       ========================================================================== */
-    .categories-grid {
+    /* Cards Grid */
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
     }
 
-    .cat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 30px 26px;
-      transition: var(--transition);
+    .card {
       position: relative;
+      border-radius: 22px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(30, 14, 16, .92), rgba(14, 8, 9, .96));
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--panel-shadow);
+      transition: transform .35s ease, border-color .3s ease;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      animation: cardGentleFloat 6.5s ease-in-out infinite;
     }
 
-    .cat-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
-      opacity: 0;
-      transition: var(--transition);
+    .card:nth-child(2n) { animation-delay: -2s; }
+    .card:nth-child(3n) { animation-delay: -4s; }
+
+    @keyframes cardGentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
-    .cat-card:hover {
-      transform: translateY(-6px);
-      background: var(--bg-card-hover);
-      border-color: var(--border-neon);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 20px var(--neon-glow-subtle);
+    .card:hover {
+      border-color: rgba(255, 80, 90, .62);
+      transform: translateY(-7px);
     }
 
-    .cat-card:hover::before {
-      opacity: 1;
+    .card.vip-card {
+      border-color: rgba(255, 59, 69, .62);
+      box-shadow: 0 24px 68px -18px rgba(226, 34, 43, .72);
     }
 
-    .cat-icon {
-      width: 52px;
-      height: 52px;
-      background: var(--neon-glow-subtle);
-      border: 1px solid var(--border-neon);
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      color: var(--neon-red);
-      margin-bottom: 20px;
-    }
-
-    .cat-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: #fff;
-    }
-
-    .cat-desc {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 20px;
-    }
-
-    .cat-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .cat-tag {
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 6px;
-      color: var(--text-secondary);
-    }
-
-    .cat-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--neon-red);
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: var(--transition);
-    }
-
-    .cat-link:hover {
-      gap: 10px;
-      text-shadow: 0 0 10px var(--neon-glow);
-    }
-
-    /* ==========================================================================
-       7. ADVERTISING & STORE PRICING
-       ========================================================================== */
-    .pricing-notice {
-      background: rgba(255, 30, 66, 0.08);
-      border: 1px solid var(--border-neon);
-      border-radius: var(--radius-md);
-      padding: 16px 24px;
-      max-width: 820px;
-      margin: 0 auto 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-align: center;
-      font-size: 0.95rem;
-      color: #fff;
-      flex-wrap: wrap;
-    }
-
-    /* Compact Horizontal Floating Chips for Per-Platform Link Prices */
-    .platform-rates-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      max-width: 900px;
-      margin: 0 auto 38px;
-    }
-
-    .platform-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 50px;
-      padding: 5px 12px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: var(--transition);
-      animation: floatChip 4.2s ease-in-out infinite;
-    }
-
-    .platform-pill:nth-child(even) {
-      animation-delay: 1.2s;
-    }
-
-    .platform-pill:hover {
-      border-color: var(--border-neon);
-      color: #fff;
-      transform: translateY(-2px);
-    }
-
-    .platform-pill strong {
-      color: var(--neon-red);
-      font-weight: 800;
-    }
-
-    @keyframes floatChip {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 24px;
-    }
-
-    .price-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 32px 24px;
-      text-align: center;
-      transition: var(--transition);
+    .card-media {
+      height: 132px;
+      border-radius: 15px;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(255, 59, 69, .28), transparent 65%),
+        linear-gradient(145deg, #211014, #10090b);
+      border: 1px solid rgba(255, 255, 255, .065);
       position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 14px;
     }
 
-    .price-card.featured {
-      border-color: var(--neon-red);
-      background: linear-gradient(180deg, rgba(255, 30, 66, 0.1) 0%, var(--bg-card) 100%);
-      box-shadow: 0 0 32px rgba(255, 30, 66, 0.18);
-    }
-
-    .featured-badge {
+    .card-media::before {
+      content: "";
       position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--neon-red);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 3px 14px;
-      border-radius: 50px;
-      box-shadow: 0 0 12px var(--neon-glow);
+      width: 55%;
+      height: 140%;
+      top: -20%;
+      left: 22%;
+      transform: rotate(35deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent);
+      transition: transform .6s ease;
     }
 
-    .price-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--neon-red);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+    .card:hover .card-media::before {
+      transform: rotate(35deg) translateX(65%);
+      background: linear-gradient(90deg, transparent, rgba(255, 90, 100, .25), transparent);
     }
 
-    .plan-duration {
-      font-size: 1.35rem;
+    .media-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      color: var(--red-glow);
+      font-weight: 700;
+    }
+
+    .media-main {
+      font-size: 1.15rem;
       font-weight: 800;
       color: #fff;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mini-tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--text-mid);
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 59, 69, .15);
+      border: 1px solid rgba(255, 59, 69, .28);
+      color: #ffc2c6;
+    }
+
+    .card-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 59, 69, .16);
+      border: 1px solid rgba(255, 59, 69, .38);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: .25s ease;
+    }
+
+    .card-link-btn:hover {
+      background: linear-gradient(180deg, var(--red-3), var(--red-2));
+    }
+
+    .price-val {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--red-glow);
+      text-shadow: 0 0 18px rgba(255, 59, 69, .45);
       margin-bottom: 12px;
     }
 
-    .plan-price {
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--neon-red);
-      margin-bottom: 6px;
-      text-shadow: 0 0 15px var(--neon-glow);
-    }
-
-    .plan-price small {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .plan-features {
-      margin: 22px 0 28px;
-      text-align: right;
-      border-top: 1px solid var(--border-color);
-      padding-top: 18px;
-    }
-
-    .plan-features li {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .plan-features li::before {
-      content: '✦';
-      color: var(--neon-red);
-      font-size: 0.85rem;
-    }
-
-    .price-card .btn {
+    .card-btn {
       width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 59, 69, .48);
+      background: linear-gradient(180deg, rgba(226, 34, 43, .28), rgba(140, 15, 24, .32));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: center;
+      transition: .25s ease;
     }
 
-    /* ==========================================================================
-       8. PAYMENT INFO SECTION (SECURE & CONFIGURABLE)
-       ========================================================================== */
-    .payment-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      max-width: 860px;
-      margin: 0 auto;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    .card-btn:hover {
+      background: linear-gradient(180deg, var(--red-3), var(--red-2));
+      box-shadow: 0 8px 22px -6px rgba(226, 34, 43, .85);
     }
 
-    .payment-grid {
+    /* Payment Panel */
+    .payment-panel {
+      border-radius: 26px;
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(28, 12, 15, .9), rgba(14, 7, 9, .95));
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--panel-shadow);
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
       align-items: center;
     }
 
-    .payment-steps li {
-      margin-bottom: 14px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-mid);
+    }
+
+    .steps-list li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
     }
 
-    .step-num {
-      background: var(--neon-glow-subtle);
-      border: 1px solid var(--border-neon);
-      color: var(--neon-red);
-      width: 26px;
-      height: 26px;
+    .step-badge {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
+      background: rgba(255, 59, 69, .18);
+      border: 1px solid rgba(255, 59, 69, .42);
+      color: var(--red-glow);
+      font-size: 0.78rem;
+      font-weight: 800;
       display: grid;
       place-items: center;
-      font-size: 0.8rem;
-      font-weight: 800;
       flex-shrink: 0;
       margin-top: 2px;
     }
 
-    .card-vault {
-      background: var(--bg-card);
-      border: 1px dashed var(--border-neon);
-      border-radius: var(--radius-md);
-      padding: 26px 22px;
+    .vault-box {
+      padding: 22px;
+      border-radius: 20px;
       text-align: center;
+      background: rgba(12, 5, 7, .75);
+      border: 1px dashed rgba(255, 75, 85, .45);
     }
 
-    .vault-status-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      padding: 4px 12px;
-      border-radius: 50px;
-      background: rgba(255, 193, 7, 0.12);
-      color: #ffc107;
-      border: 1px solid rgba(255, 193, 7, 0.35);
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-
-    .vault-status-badge.verified {
-      background: rgba(16, 185, 129, 0.12);
-      color: #10b981;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .card-number-display {
-      font-size: 1.25rem;
+    .vault-num {
+      font-size: 1.1rem;
       font-weight: 800;
-      letter-spacing: 2px;
-      direction: ltr;
-      margin: 10px 0;
+      margin: 10px 0 6px;
       color: #fff;
     }
 
-    .card-owner-display {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
+    .vault-owner {
+      font-size: 0.85rem;
+      color: var(--text-mid);
       margin-bottom: 14px;
     }
 
-    .inactive-notice-box {
-      margin-top: 14px;
-      background: rgba(255, 30, 66, 0.1);
-      border: 1px solid rgba(255, 30, 66, 0.45);
-      color: #ffd6dd;
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .inactive-notice-box.show {
-      display: block;
-    }
-
-    /* ==========================================================================
-       9. ORDER MODAL & COMPACT HORIZONTAL ADDED LINKS
-       ========================================================================== */
+    /* Order Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 2000;
+      z-index: 200;
+      background: rgba(5, 2, 3, .82);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      padding: 16px;
     }
 
-    .modal-overlay.active {
-      display: flex;
-      opacity: 1;
-    }
+    .modal-overlay.active { display: flex; }
 
     .modal-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-neon);
-      border-radius: var(--radius-lg);
       width: 100%;
-      max-width: 580px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 30px;
+      border-radius: 28px;
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(28, 13, 15, .98), rgba(14, 7, 9, .99));
+      border: 1px solid rgba(255, 75, 85, .42);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .85);
       position: relative;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px var(--neon-glow-subtle);
-      transform: translateY(15px);
-      transition: transform 0.25s ease;
-    }
-
-    .modal-overlay.active .modal-box {
-      transform: translateY(0);
     }
 
     .modal-close {
       position: absolute;
-      top: 20px;
-      left: 20px;
-      background: rgba(255, 255, 255, 0.06);
-      border: none;
-      color: var(--text-secondary);
-      width: 36px;
-      height: 36px;
+      top: 18px;
+      inset-inline-end: 18px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
+      border: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, .05);
+      color: #fff;
       cursor: pointer;
-      font-size: 1.2rem;
-      transition: var(--transition);
     }
 
-    .modal-close:hover {
-      background: var(--neon-red);
-      color: #fff;
-    }
+    .form-row { margin-bottom: 14px; }
 
-    .modal-title {
-      font-size: 1.45rem;
-      font-weight: 900;
-      margin-bottom: 6px;
-      color: #fff;
-    }
-
-    .modal-subtitle {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 22px;
-    }
-
-    .form-group {
-      margin-bottom: 18px;
-    }
-
-    .form-label {
+    .form-row label {
       display: block;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-primary);
+      margin-bottom: 6px;
     }
 
-    .form-control {
+    .f-input {
       width: 100%;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--panel-border);
+      background: rgba(10, 4, 6, .75);
       color: #fff;
-      font-size: 0.95rem;
-      transition: var(--transition);
-    }
-
-    .form-control:focus {
+      font-size: 0.9rem;
       outline: none;
-      border-color: var(--neon-red);
-      box-shadow: 0 0 12px var(--neon-glow-subtle);
     }
 
-    .platform-builder {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 12px;
+    .f-input:focus { border-color: var(--red-glow); }
+
+    .link-adder {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-bottom: 10px;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
     }
 
-    /* Compact Side-by-Side / Wrapping Pills instead of Vertical Stack */
-    .added-links-list {
+    .added-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 10px;
     }
 
-    .added-link-item {
+    .added-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-color);
-      border-radius: 50px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      animation: floatChip 4s ease-in-out infinite;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 59, 69, .14);
+      border: 1px solid rgba(255, 59, 69, .32);
+      font-size: 0.8rem;
     }
 
-    .added-link-meta {
+    .added-pill button {
+      border: 0;
+      background: rgba(255, 59, 69, .3);
       color: #fff;
-      font-weight: 600;
-    }
-
-    .added-link-price {
-      color: var(--neon-red);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .remove-link-btn {
-      background: rgba(255, 30, 66, 0.16);
-      border: 1px solid rgba(255, 30, 66, 0.4);
-      color: #ff8599;
-      border-radius: 50%;
       width: 18px;
       height: 18px;
-      line-height: 1;
-      font-size: 0.72rem;
+      border-radius: 50%;
       cursor: pointer;
-      transition: var(--transition);
+      line-height: 1;
     }
 
-    .remove-link-btn:hover {
-      background: var(--neon-red);
-      color: #fff;
+    .summary-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255, 59, 69, .09);
+      border: 1px solid rgba(255, 59, 69, .28);
+      margin: 14px 0;
+      font-size: 0.9rem;
     }
 
-    .order-summary-box {
-      background: rgba(255, 30, 66, 0.07);
-      border: 1px solid var(--border-neon);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      margin: 20px 0;
-    }
-
-    .summary-row {
+    .summary-line {
       display: flex;
       justify-content: space-between;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .summary-total {
       display: flex;
       justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 900;
-      color: #fff;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 10px;
-      margin-top: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding-top: 8px;
+      border-top: 1px solid var(--divider);
+      color: var(--red-glow);
     }
 
-    .summary-total span:last-child {
-      color: var(--neon-red);
-    }
-
-    .generated-preview {
-      background: #09090c;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
+    .order-preview {
       padding: 12px;
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      white-space: pre-line;
-      margin-bottom: 18px;
-      line-height: 1.65;
-    }
-
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 12px;
-    }
-
-    /* ==========================================================================
-       10. FOOTER & TOAST
-       ========================================================================== */
-    .footer {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      padding: 50px 0 30px;
-      text-align: center;
-    }
-
-    .footer-brand {
-      font-size: 1.6rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-
-    .footer-brand span {
-      color: var(--neon-red);
-    }
-
-    .footer-desc {
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-      max-width: 520px;
-      margin: 0 auto 24px;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-    }
-
-    .footer-links a {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      transition: var(--transition);
-    }
-
-    .footer-links a:hover {
-      color: var(--neon-red);
-    }
-
-    .footer-copy {
+      border-radius: 12px;
+      background: rgba(8, 3, 4, .85);
+      border: 1px solid var(--panel-border);
       font-size: 0.82rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border-color);
-      padding-top: 20px;
+      color: var(--text-mid);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      overflow: hidden;
+      margin: 64px 0 26px;
+      padding: 34px 38px 0;
+      text-align: start;
+      color: var(--text-mid);
+      font-size: 13.5px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(40, 10, 16, .55) 38%, rgba(150, 18, 30, .62) 100%);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-top-color: rgba(255, 255, 255, .28);
+      box-shadow: 0 40px 90px -40px rgba(226, 34, 43, .6), inset 0 1px 0 rgba(255, 255, 255, .18);
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -60%;
+      width: 90%;
+      height: 100%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(255, 59, 69, .5), transparent 65%);
+      pointer-events: none;
+    }
+
+    .foot-top {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.5fr .8fr .8fr;
+      gap: 30px;
+    }
+
+    .foot-brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .foot-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fff, rgba(255, 47, 59, .9));
+      color: #14060a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .foot-brand-box p {
+      margin: 12px 0 0;
+      max-width: 340px;
+      line-height: 1.9;
+      color: var(--text-mid);
+      font-size: 0.9rem;
+    }
+
+    .foot-col h4 {
+      margin: 4px 0 14px;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .foot-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .foot-col a:hover { color: #fff; }
+
+    .foot-bot {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      padding: 14px 0 18px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .watermark {
+      position: relative;
+      z-index: 0;
+      text-align: center;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: clamp(64px, 15.5vw, 190px);
+      line-height: .82;
+      color: transparent;
+      -webkit-text-stroke: 1.4px rgba(255, 255, 255, .14);
+      margin: 24px -10px -.1em;
+      height: .92em;
+      overflow: hidden;
+      user-select: none;
     }
 
     .toast {
       position: fixed;
-      bottom: 24px;
-      left: 24px;
-      background: var(--bg-card);
-      border: 1px solid var(--neon-red);
+      bottom: 22px;
+      inset-inline-start: 22px;
+      z-index: 300;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(24, 11, 13, .96);
+      border: 1px solid var(--red-glow);
       color: #fff;
-      padding: 14px 22px;
-      border-radius: var(--radius-sm);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-      z-index: 3000;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      transform: translateY(100px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .7);
+      transform: translateY(90px);
       opacity: 0;
-      transition: var(--transition);
+      transition: .25s ease;
     }
 
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    .toast.show { transform: translateY(0); opacity: 1; }
 
-    /* ==========================================================================
-       11. RESPONSIVE DESIGN
-       ========================================================================== */
     @media (max-width: 860px) {
-      .nav-links {
-        position: fixed;
-        top: 74px;
-        right: -100%;
-        width: 100%;
-        background: rgba(10, 10, 14, 0.98);
-        backdrop-filter: blur(16px);
-        flex-direction: column;
-        padding: 30px 20px;
-        border-bottom: 1px solid var(--border-neon);
-        transition: right 0.3s ease;
-      }
-
-      .nav-links.open {
-        right: 0;
-      }
-
-      .mobile-toggle {
-        display: block;
-      }
-
-      .payment-grid {
-        grid-template-columns: 1fr;
-      }
+      .nav-center { display: none; }
+      .icon-btn { display: grid; }
+      .signin-btn { padding: 0 11px; font-size: 0.78rem; }
+      .hero { padding: 42px 12px; border-radius: 30px; }
+      .glass { padding: 26px 16px 30px; border-radius: 28px; }
+      .hero-float-pill { display: none; }
+      .payment-panel { grid-template-columns: 1fr; }
+      .link-adder { grid-template-columns: 1fr; }
+      .modal-btns { grid-template-columns: 1fr; }
+      .foot-top { grid-template-columns: 1fr 1fr; }
+      .foot-brand-box { grid-column: 1 / -1; }
+      footer { padding: 26px 20px 0; border-radius: 28px; }
     }
 
-    @media (max-width: 540px) {
-      .counter-card {
-        flex-direction: column;
-        text-align: center;
-      }
-      .counter-info, .counter-display {
-        text-align: center;
-        width: 100%;
-      }
-      .platform-builder {
-        grid-template-columns: 1fr;
-      }
-      .modal-actions {
-        grid-template-columns: 1fr;
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .foot-top { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
+  <div class="bgfx"></div>
 
-  <!-- ==================== NAVIGATION ==================== -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="#home" class="brand-logo" aria-label="MOEIN Home">
-        <div class="logo-box">M</div>
-        MOE<span>IN</span>
+  <!-- Enhanced Floating Neon Layer -->
+  <div class="floating-layer" aria-hidden="true">
+    <span class="float-orb fo-1"></span>
+    <span class="float-orb fo-2"></span>
+    <span class="float-orb fo-3"></span>
+    <span class="float-orb fo-4"></span>
+    <span class="float-orb fo-5"></span>
+    <span class="float-orb fo-6"></span>
+    <span class="float-ring fr-1"></span>
+    <span class="float-ring fr-2"></span>
+    <span class="float-streak fs-1"></span>
+    <span class="float-streak fs-2"></span>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navwrap">
+    <nav class="navbar">
+      <a href="#home" class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-name">MOE<span>IN</span></span>
       </a>
-
-      <nav>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#home">خانه</a></li>
-          <li><a href="#content">مودها و محتوا</a></li>
-          <li><a href="#ads">تعرفه تبلیغات</a></li>
-          <li><a href="#payment">راهنمای پرداخت</a></li>
-          <li>
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="btn btn-primary nav-cta">
-              ورود به روبیکا
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <button class="mobile-toggle" id="mobileToggle" aria-label="باز کردن منو">☰</button>
+      <div class="nav-center">
+        <a class="nav-btn active" href="#home" data-i18n="navHome">خانه</a>
+        <a class="nav-btn" href="#content" data-i18n="navContent">مودها و محتوا</a>
+        <a class="nav-btn" href="#ads" data-i18n="navAds">تعرفه تبلیغات</a>
+        <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="تغییر زبان">
+          🌐 <span id="langBtnLabel">EN</span>
+        </button>
+        <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="منو">☰</button>
+        <a class="signin-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">
+          کانال روبیکا
+        </a>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a class="nav-btn" href="#home" data-i18n="navHome">خانه</a>
+      <a class="nav-btn" href="#content" data-i18n="navContent">مودها و محتوا</a>
+      <a class="nav-btn" href="#ads" data-i18n="navAds">تعرفه تبلیغات</a>
+      <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <main>
+  <main class="page">
+    <!-- Hero Section -->
     <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-tag">
-            <span class="pulse-dot"></span>
-            کامیونیتی مود و Add-on ماینکرفت موبایل (Bedrock)
-          </div>
+      <div class="bgc"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
 
-          <h1 class="hero-title">
-            قلمرو مودهای <span class="highlight">MOEIN</span>؛<br>
-            تخصصی‌ترین <span class="highlight">Bedrock Mods</span> و موبایل
-          </h1>
+      <span class="hero-float-pill hf-1" data-i18n="fp1">⚡ Bedrock Mobile</span>
+      <span class="hero-float-pill hf-2" data-i18n="fp2">✦ FPS & Add-on</span>
+      <span class="hero-float-pill hf-3" data-i18n="fp3">🔥 ویژه ۷ روز</span>
+      <span class="hero-float-pill hf-4" data-i18n="fp4">🔗 لینک پلتفرمی</span>
 
-          <p class="hero-subtitle">
-            مرجع دانلود و معرفی مودهای کاربردی، Add-onهای اختصاصی، پک‌های کاهش لگ گوشی، کلیپ‌های تست مود و اخبار ماینکرفت بدراک موبایل در روبیکا.
-          </p>
+      <div class="glass">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">کامیونیتی مود و Add-on ماینکرفت موبایل (Bedrock)</span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">قلمرو مودهای <span>MOEIN</span></h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          مرجع دانلود و معرفی مودهای کاربردی، Add-onهای اختصاصی، پک‌های کاهش لگ گوشی، کلیپ‌های تست مود و اخبار ماینکرفت بدراک موبایل در روبیکا.
+        </p>
 
-          <div class="hero-actions">
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-              عضویت در کانال روبیکا
-            </a>
-            <a href="#content" class="btn btn-outline">
-              مشاهده بخش‌های محتوا
-            </a>
-          </div>
+        <div class="search">
+          <input id="quickSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="جستجو در مودها، PvP، BedWars یا تعرفه تبلیغات...">
+          <button id="searchBtn" class="sgo" type="button" aria-label="جستجو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </button>
+        </div>
 
-          <!-- Compact Ad Rates Box directly under Hero CTA buttons -->
-          <div class="hero-ads-strip" aria-label="خلاصه تعرفه تبلیغات">
-            <span>📣 <strong>تعرفه تبلیغات:</strong> از ۲۰٬۰۰۰ تا ۲۰۰٬۰۰۰ تومان</span>
-            <span>•</span>
-            <span>لینک اضافه بر اساس پلتفرم</span>
-            <a href="#ads" class="hero-ads-link">مشاهده پلن‌ها ←</a>
-          </div>
-
-          <!-- Rubika Member Counter (Live API Ready - No Fake Numbers) -->
-          <div class="counter-card" id="rubikaCounterCard">
-            <div class="counter-info">
-              <span class="counter-label">
-                <span class="pulse-dot"></span>
-                آمار زنده اعضای کانال رسمی
-              </span>
-              <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="counter-handle">
-                @Moein_x_karimi
-              </a>
-            </div>
-            <div class="counter-display">
-              <span class="counter-value" id="memberCountValue">—</span>
-              <span class="counter-status" id="memberCountStatus">در انتظار اتصال سرویس آمار</span>
-            </div>
-          </div>
+        <div class="hero-cta-row">
+          <a class="btn-ghost" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="joinChannel">
+            عضویت در کانال رسمی روبیکا
+          </a>
+          <button class="btn-ghost" type="button" onclick="openOrderModal(20000)" data-i18n="orderAdBtn">
+            ثبت سفارش تبلیغ
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTENT CATEGORIES (BEDROCK MOBILE MODS) ==================== -->
-    <section id="content" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">محتوای تخصصی موبایل</span>
-          <h2 class="section-title">دنیای مودهای <span>MOEIN</span></h2>
-          <p class="section-desc">
-            جدیدترین مودها و Add-onهای تست‌شده برای ماینکرفت موبایل بدراک، پک‌های افزایش FPS و آموزش‌های نصب سریع.
-          </p>
-        </div>
-
-        <div class="categories-grid">
-          <article class="cat-card">
-            <div>
-              <div class="cat-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-              </div>
-              <h3 class="cat-title">مود و Add-on بدراک</h3>
-              <p class="cat-desc">
-                معرفی و بررسی مودهای کاربردی، ماب‌ها و قابلیت‌های جدید، پک‌های بقا (Survival) و Add-onهای اختصاصی نسخه Bedrock موبایل.
-              </p>
-              <div class="cat-tags">
-                <span class="cat-tag">.mcaddon</span>
-                <span class="cat-tag">Bedrock Mods</span>
-                <span class="cat-tag">Survival</span>
-              </div>
-            </div>
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="cat-link">
-              مشاهده مودهای بدراک ←
-            </a>
-          </article>
-
-          <article class="cat-card">
-            <div>
-              <div class="cat-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>
-              </div>
-              <h3 class="cat-title">PvP موبایل و بدراک</h3>
-              <p class="cat-desc">
-                پک‌های سبک مبارزه، HUD و UI بهینه برای صفحه‌نمایش لمسی، ترفندهای کمبو و تمرین دوئل در نسخه بدراک موبایل.
-              </p>
-              <div class="cat-tags">
-                <span class="cat-tag">Mobile PvP</span>
-                <span class="cat-tag">Custom UI</span>
-                <span class="cat-tag">Bedrock</span>
-              </div>
-            </div>
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="cat-link">
-              مشاهده محتوای PvP ←
-            </a>
-          </article>
-
-          <article class="cat-card">
-            <div>
-              <div class="cat-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
-              </div>
-              <h3 class="cat-title">BedWars و مینی‌گیم</h3>
-              <p class="cat-desc">
-                استراتژی‌های بدوارز، بریج زدن سریع در موبایل، دفاع از تخت و پک‌های کاربردی برای رقابت در مینی‌گیم‌ها.
-              </p>
-              <div class="cat-tags">
-                <span class="cat-tag">BedWars</span>
-                <span class="cat-tag">Bridging</span>
-                <span class="cat-tag">Mini-Games</span>
-              </div>
-            </div>
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="cat-link">
-              مشاهده استراتژی‌های BedWars ←
-            </a>
-          </article>
-
-          <article class="cat-card">
-            <div>
-              <div class="cat-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-              <h3 class="cat-title">ویدیوها و تست مود</h3>
-              <p class="cat-desc">
-                ویدیوهای بررسی عملکرد مودها روی گوشی، گیم‌پلی عملی، کلیپ‌های کوتاه و آموزش نصب بدون خطای فایل‌ها.
-              </p>
-              <div class="cat-tags">
-                <span class="cat-tag">Mod Showcase</span>
-                <span class="cat-tag">Gameplay</span>
-                <span class="cat-tag">Tutorial</span>
-              </div>
-            </div>
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="cat-link">
-              تماشای ویدیوها در کانال ←
-            </a>
-          </article>
-
-          <article class="cat-card">
-            <div>
-              <div class="cat-icon">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              </div>
-              <h3 class="cat-title">اخبار و اطلاعیه‌ها</h3>
-              <p class="cat-desc">
-                اطلاع‌رسانی آپدیت‌های جدید Minecraft Bedrock، سازگاری مودها با نسخه‌ها، رویدادها و اطلاعیه‌های مهم کامیونیتی.
-              </p>
-              <div class="cat-tags">
-                <span class="cat-tag">Updates</span>
-                <span class="cat-tag">Events</span>
-                <span class="cat-tag">اطلاعیه</span>
-              </div>
-            </div>
-            <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" class="cat-link">
-              مشاهده آخرین اطلاعیه‌ها ←
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== ADVERTISING STORE ==================== -->
-    <section id="ads" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">فروشگاه و تبلیغات</span>
-          <h2 class="section-title">تعرفه تبلیغات در کانال <span>MOEIN</span></h2>
-          <p class="section-desc">
-            کانال، سرور یا پروژه ماینکرفت موبایل خود را به مخاطبان علاقه‌مند به مود و بدراک معرفی کنید. پلن خود را انتخاب کرده و پلتفرم لینک اضافه را مشخص کنید.
-          </p>
-        </div>
-
-        <div class="pricing-notice">
-          <span>⚡</span>
-          <span>تعرفه هر لینک اضافه بر اساس پلتفرم مقصد محاسبه می‌شود (پیش‌فرض هر لینک اضافه ۲۰٬۰۰۰ تومان و قابل تنظیم برای هر پلتفرم)</span>
-        </div>
-
-        <!-- Small Floating Horizontal Chips for Platform Link Prices -->
-        <div class="platform-rates-bar" id="platformRatesBar" aria-label="تعرفه لینک اضافه بر اساس پلتفرم"></div>
-
-        <div class="pricing-grid" id="pricingGrid"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SECURE PAYMENT SECTION ==================== -->
-    <section id="payment" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">تسویه و تایید</span>
-          <h2 class="section-title">نحوه <span>پرداخت</span> و ثبت نهایی</h2>
-          <p class="section-desc">
-            فرآیند پرداخت به صورت کارت‌به‌کارت انجام شده و پس از تایید مدیریت، تبلیغ شما در زمان مقرر منتشر می‌شود.
-          </p>
-        </div>
-
-        <div class="payment-box">
-          <div class="payment-grid">
-            <div>
-              <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 16px; color: #fff;">مراحل ثبت و تایید سفارش</h3>
-              <ul class="payment-steps">
-                <li>
-                  <span class="step-num">۱</span>
-                  <span>پلن تبلیغاتی و لینک‌های اضافه (همراه با پلتفرم هر لینک) را انتخاب کنید تا مبلغ نهایی به‌صورت خودکار محاسبه شود.</span>
-                </li>
-                <li>
-                  <span class="step-num">۲</span>
-                  <span>متن آماده سفارش را کپی کرده و همراه با بنر یا لینک خود برای مدیریت در روبیکا ارسال کنید.</span>
-                </li>
-                <li>
-                  <span class="step-num">۳</span>
-                  <span>پس از تأیید نهایی مدیریت، واریز کارت‌به‌کارت را انجام دهید و رسید پرداخت را ارسال کنید.</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Safe Payment Info Container (Hidden until admin verified) -->
-            <div class="card-vault" id="paymentVault"></div>
+    <!-- Content Categories -->
+    <div id="content" class="sec-h">
+      <h2 class="sec-title" data-i18n="contentSecTitle">دنیای <span>مودهای MOEIN</span></h2>
+      <span class="sec-meta" data-i18n="contentSecMeta">محتوای تخصصی موبایل (Bedrock)</span>
+    </div>
+    <section class="grid">
+      <article class="card searchable-card" data-search="مود add-on بدراک survival bedrock">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">BEDROCK ADD-ONS</span>
+            <span class="media-main" data-i18n="c1Media">مود و Add-on بدراک</span>
+          </div>
+          <h3 data-i18n="c1Title">مود و Add-on بدراک</h3>
+          <p data-i18n="c1Desc">معرفی و بررسی مودهای کاربردی، ماب‌ها و قابلیت‌های جدید، پک‌های بقا (Survival) و Add-onهای اختصاصی نسخه Bedrock موبایل.</p>
+          <div class="tags-row">
+            <span class="mini-tag">.mcaddon</span>
+            <span class="mini-tag">Bedrock Mods</span>
+            <span class="mini-tag">Survival</span>
           </div>
         </div>
+        <div class="card-bottom">
+          <span class="chip">Bedrock</span>
+          <a class="card-link-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="enterChannelBtn">ورود به کانال ←</a>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="pvp موبایل بدراک custom ui">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">MOBILE PVP</span>
+            <span class="media-main" data-i18n="c2Media">PvP موبایل و بدراک</span>
+          </div>
+          <h3 data-i18n="c2Title">PvP موبایل و بدراک</h3>
+          <p data-i18n="c2Desc">پک‌های سبک مبارزه، HUD و UI بهینه برای صفحه‌نمایش لمسی، ترفندهای کمبو و تمرین دوئل در نسخه بدراک موبایل.</p>
+          <div class="tags-row">
+            <span class="mini-tag">Mobile PvP</span>
+            <span class="mini-tag">Custom UI</span>
+            <span class="mini-tag">Bedrock</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span class="chip">PvP</span>
+          <a class="card-link-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="enterChannelBtn">ورود به کانال ←</a>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="bedwars مینی گیم bridging">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">BEDWARS & MINI-GAMES</span>
+            <span class="media-main" data-i18n="c3Media">BedWars و مینی‌گیم</span>
+          </div>
+          <h3 data-i18n="c3Title">BedWars و مینی‌گیم</h3>
+          <p data-i18n="c3Desc">استراتژی‌های بدوارز، بریج زدن سریع در موبایل، دفاع از تخت و پک‌های کاربردی برای رقابت در مینی‌گیم‌ها.</p>
+          <div class="tags-row">
+            <span class="mini-tag">BedWars</span>
+            <span class="mini-tag">Bridging</span>
+            <span class="mini-tag">Mini-Games</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span class="chip">Mini-Games</span>
+          <a class="card-link-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="enterChannelBtn">ورود به کانال ←</a>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="ویدیوها تست مود گیم پلی آموزش">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">MOD SHOWCASE</span>
+            <span class="media-main" data-i18n="c4Media">ویدیوها و تست مود</span>
+          </div>
+          <h3 data-i18n="c4Title">ویدیوها و تست مود</h3>
+          <p data-i18n="c4Desc">ویدیوهای بررسی عملکرد مودها روی گوشی، گیم‌پلی عملی، کلیپ‌های کوتاه و آموزش نصب بدون خطای فایل‌ها.</p>
+          <div class="tags-row">
+            <span class="mini-tag">Mod Showcase</span>
+            <span class="mini-tag">Gameplay</span>
+            <span class="mini-tag">Tutorial</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span class="chip" data-i18n="chipVideo">ویدیو</span>
+          <a class="card-link-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="enterChannelBtn">ورود به کانال ←</a>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="اخبار اطلاعیه آپدیت رویداد">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">UPDATES & EVENTS</span>
+            <span class="media-main" data-i18n="c5Media">اخبار و اطلاعیه‌ها</span>
+          </div>
+          <h3 data-i18n="c5Title">اخبار و اطلاعیه‌ها</h3>
+          <p data-i18n="c5Desc">اطلاع‌رسانی آپدیت‌های جدید Minecraft Bedrock، سازگاری مودها با نسخه‌ها، رویدادها و اطلاعیه‌های مهم کامیونیتی.</p>
+          <div class="tags-row">
+            <span class="mini-tag">Updates</span>
+            <span class="mini-tag">Events</span>
+            <span class="mini-tag" data-i18n="tagNotice">اطلاعیه</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span class="chip" data-i18n="tagNotice">اطلاعیه</span>
+          <a class="card-link-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="enterChannelBtn">ورود به کانال ←</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Advertising Price List -->
+    <div id="ads" class="sec-h">
+      <h2 class="sec-title" data-i18n="adsSecTitle">لیست قیمت <span>تبلیغات</span></h2>
+      <span class="sec-meta" data-i18n="adsSecMeta">لینک اضافه بر اساس پلتفرم</span>
+    </div>
+
+    <div class="rates-bar">
+      <span class="rate-chip" data-i18n="extraLinkNote">⚡ لینک اضافه بر اساس پلتفرم (پیش‌فرض هر لینک اضافه: <strong>۲۰٬۰۰۰ تومان</strong>)</span>
+      <span class="rate-chip" data-i18n="vipNote">👇🏻 ویژه: <strong>۷ روز — ۲۰۰٬۰۰۰ تومان</strong></span>
+    </div>
+
+    <section class="grid">
+      <article class="card searchable-card" data-search="۳ ساعت ۲۰ هزار تومان تبلیغات">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">DURATION</span>
+            <span class="media-main" data-i18n="p1Duration">۳ ساعت</span>
+          </div>
+          <h3 data-i18n="p1Duration">۳ ساعت</h3>
+          <p data-i18n="planDesc">انتشار تبلیغ در کانال MOEIN با امکان افزودن لینک اضافه بر اساس پلتفرم.</p>
+        </div>
+        <div>
+          <div class="price-val" data-i18n="p1Price">۲۰٬۰۰۰ تومان</div>
+          <button class="card-btn" type="button" onclick="openOrderModal(20000)" data-i18n="selectPlanBtn">انتخاب و محاسبه</button>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="۶ ساعت ۳۰ هزار تومان تبلیغات">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">DURATION</span>
+            <span class="media-main" data-i18n="p2Duration">۶ ساعت</span>
+          </div>
+          <h3 data-i18n="p2Duration">۶ ساعت</h3>
+          <p data-i18n="planDesc">انتشار تبلیغ در کانال MOEIN با امکان افزودن لینک اضافه بر اساس پلتفرم.</p>
+        </div>
+        <div>
+          <div class="price-val" data-i18n="p2Price">۳۰٬۰۰۰ تومان</div>
+          <button class="card-btn" type="button" onclick="openOrderModal(30000)" data-i18n="selectPlanBtn">انتخاب و محاسبه</button>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="۱۰ ساعت ۶۰ هزار تومان تبلیغات">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">DURATION</span>
+            <span class="media-main" data-i18n="p3Duration">۱۰ ساعت</span>
+          </div>
+          <h3 data-i18n="p3Duration">۱۰ ساعت</h3>
+          <p data-i18n="planDesc">انتشار تبلیغ در کانال MOEIN با امکان افزودن لینک اضافه بر اساس پلتفرم.</p>
+        </div>
+        <div>
+          <div class="price-val" data-i18n="p3Price">۶۰٬۰۰۰ تومان</div>
+          <button class="card-btn" type="button" onclick="openOrderModal(60000)" data-i18n="selectPlanBtn">انتخاب و محاسبه</button>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="۲۴ ساعت ۱۰۰ هزار تومان تبلیغات">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">DURATION</span>
+            <span class="media-main" data-i18n="p4Duration">۲۴ ساعت</span>
+          </div>
+          <h3 data-i18n="p4Duration">۲۴ ساعت</h3>
+          <p data-i18n="planDesc">انتشار تبلیغ در کانال MOEIN با امکان افزودن لینک اضافه بر اساس پلتفرم.</p>
+        </div>
+        <div>
+          <div class="price-val" data-i18n="p4Price">۱۰۰٬۰۰۰ تومان</div>
+          <button class="card-btn" type="button" onclick="openOrderModal(100000)" data-i18n="selectPlanBtn">انتخاب و محاسبه</button>
+        </div>
+      </article>
+
+      <article class="card searchable-card" data-search="۴۸ ساعت ۱۵۰ هزار تومان تبلیغات">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker">DURATION</span>
+            <span class="media-main" data-i18n="p5Duration">۴۸ ساعت</span>
+          </div>
+          <h3 data-i18n="p5Duration">۴۸ ساعت</h3>
+          <p data-i18n="planDesc">انتشار تبلیغ در کانال MOEIN با امکان افزودن لینک اضافه بر اساس پلتفرم.</p>
+        </div>
+        <div>
+          <div class="price-val" data-i18n="p5Price">۱۵۰٬۰۰۰ تومان</div>
+          <button class="card-btn" type="button" onclick="openOrderModal(150000)" data-i18n="selectPlanBtn">انتخاب و محاسبه</button>
+        </div>
+      </article>
+
+      <article class="card vip-card searchable-card" data-search="ویژه ۷ روز ۲۰۰ هزار تومان تبلیغات">
+        <div>
+          <div class="card-media">
+            <span class="media-kicker" data-i18n="vipBadge">ویژه 👇🏻</span>
+            <span class="media-main" data-i18n="p6Duration">۷ روز</span>
+          </div>
+          <h3 data-i18n="p6Title">ویژه • ۷ روز</h3>
+          <p data-i18n="vipDesc">پلن ویژه ۷ روزه با امکان افزودن لینک اضافه بر اساس پلتفرم و هماهنگی کامل.</p>
+        </div>
+        <div>
+          <div class="price-val" data-i18n="p6Price">۲۰۰٬۰۰۰ تومان</div>
+          <button class="card-btn" type="button" onclick="openOrderModal(200000)" data-i18n="selectPlanBtn">انتخاب و محاسبه</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Payment Guide -->
+    <div id="payment" class="sec-h">
+      <h2 class="sec-title" data-i18n="paymentSecTitle">نحوه پرداخت و <span>ثبت نهایی</span></h2>
+      <span class="sec-meta" data-i18n="paymentSecMeta">کارت‌به‌کارت با تایید مدیریت</span>
+    </div>
+    <section class="payment-panel">
+      <ul class="steps-list">
+        <li>
+          <span class="step-badge">۱</span>
+          <span data-i18n="step1">مدت زمان تبلیغ و لینک‌های اضافه (همراه با پلتفرم هر لینک) را انتخاب کنید تا مبلغ نهایی محاسبه شود.</span>
+        </li>
+        <li>
+          <span class="step-badge">۲</span>
+          <span data-i18n="step2">متن آماده سفارش را کپی کرده و همراه با بنر یا لینک خود برای مدیریت در روبیکا ارسال کنید.</span>
+        </li>
+        <li>
+          <span class="step-badge">۳</span>
+          <span data-i18n="step3">پس از تأیید نهایی مدیریت، واریز کارت‌به‌کارت را انجام دهید و رسید پرداخت را ارسال کنید.</span>
+        </li>
+      </ul>
+      <div class="vault-box">
+        <span class="chip" data-i18n="vaultBadge">تسویه کارت‌به‌کارت</span>
+        <div class="vault-num" data-i18n="vaultTitle">تایید و هماهنگی با مدیریت</div>
+        <div class="vault-owner" data-i18n="vaultDesc">پس از ثبت سفارش و تایید بنر، اطلاعات واریز به شما اعلام می‌شود</div>
+        <a class="card-btn" style="display:inline-block" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">
+          ورود به بخش تبلیغات روبیکا
+        </a>
       </div>
     </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="foot-top">
+        <div class="foot-brand-box">
+          <div class="foot-brand">
+            <span class="foot-logo">M</span>
+            <span>MOEIN</span>
+          </div>
+          <p data-i18n="footDesc">کامیونیتی تخصصی مود و Add-on ماینکرفت موبایل (Bedrock). همراه ما در روبیکا باشید.</p>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="quickAccess">دسترسی سریع</h4>
+          <ul>
+            <li><a href="#home" data-i18n="navHome">خانه</a></li>
+            <li><a href="#content" data-i18n="navContent">مودها و محتوا</a></li>
+            <li><a href="#ads" data-i18n="navAds">تعرفه تبلیغات</a></li>
+            <li><a href="#payment" data-i18n="navPayment">راهنمای پرداخت</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="communityLinks">مسیرهای ارتباطی</h4>
+          <ul>
+            <li><a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">کانال روبیکا</a></li>
+            <li><a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">ورود به بخش تبلیغات روبیکا</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span data-i18n="copyright">© تمامی حقوق برای برند MOEIN محفوظ است.</span>
+        <span>Minecraft Bedrock Mobile</span>
+      </div>
+      <div class="watermark">MOEIN</div>
+    </footer>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">MOE<span>IN</span></div>
-      <p class="footer-desc">
-        کامیونیتی تخصصی مود و Add-on ماینکرفت موبایل (Bedrock). همراه ما در روبیکا باشید.
-      </p>
-      <div class="footer-links">
-        <a href="#home">صفحه اصلی</a>
-        <a href="#content">مودها و محتوا</a>
-        <a href="#ads">تعرفه تبلیغات</a>
-        <a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer">کانال رسمی روبیکا</a>
-        <a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer">مدیریت تبلیغات روبیکا</a>
-      </div>
-      <p class="footer-copy">
-        © تمامی حقوق برای برند MOEIN محفوظ است.
-      </p>
-    </div>
-  </footer>
-
-  <!-- ==================== ORDER MODAL ==================== -->
+  <!-- Order Modal -->
   <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
-      <button class="modal-close" id="closeModalBtn" aria-label="بستن پنجره">✕</button>
-      <h3 class="modal-title" id="modalTitle">ثبت سفارش تبلیغات</h3>
-      <p class="modal-subtitle">جزئیات تبلیغ و پلتفرم لینک‌های اضافه را تنظیم کنید تا متن سفارش برای مدیریت آماده شود.</p>
+      <button class="modal-close" type="button" onclick="closeOrderModal()" aria-label="Close">✕</button>
+      <h3 id="modalTitle" style="margin:0 0 4px;font-size:1.3rem" data-i18n="modalTitle">ثبت سفارش تبلیغات</h3>
+      <p style="margin:0 0 16px;font-size:0.86rem;color:var(--text-mid)" data-i18n="modalSub">مدت تبلیغ و لینک‌های اضافه بر اساس پلتفرم را انتخاب کنید.</p>
 
-      <form id="orderForm">
-        <div class="form-group">
-          <label class="form-label" for="planSelect">مدت زمان تبلیغ:</label>
-          <select class="form-control" id="planSelect"></select>
+      <div class="form-row">
+        <label for="planSelect" data-i18n="durationLabel">مدت زمان تبلیغ</label>
+        <select id="planSelect" class="f-input" onchange="updateOrderCalculation()"></select>
+      </div>
+
+      <div class="form-row">
+        <label for="adDescInput" data-i18n="descLabel">توضیحات سفارش / بنر یا کانال</label>
+        <input id="adDescInput" class="f-input" type="text" data-i18n-placeholder="descPlaceholder" placeholder="توضیح کوتاه درباره بنر یا تبلیغ..." oninput="updateOrderCalculation()">
+      </div>
+
+      <div class="form-row">
+        <label data-i18n="extraLinkLabel">افزودن لینک اضافه بر اساس پلتفرم (پیش‌فرض ۲۰٬۰۰۰ تومان)</label>
+        <div class="link-adder">
+          <select id="platformSelect" class="f-input"></select>
+          <input id="extraLinkInput" class="f-input" type="text" data-i18n-placeholder="linkPlaceholder" placeholder="لینک یا آیدی مقصد...">
+          <button class="signin-btn" type="button" onclick="addExtraLink()" data-i18n="addLinkBtn">+ افزودن لینک</button>
         </div>
+        <div class="added-pills" id="addedLinksList"></div>
+      </div>
 
-        <!-- Per-Platform Extra Links Builder -->
-        <div class="form-group">
-          <label class="form-label">افزودن لینک اضافه بر اساس پلتفرم:</label>
-          <div class="platform-builder">
-            <select class="form-control" id="platformSelect" aria-label="انتخاب پلتفرم لینک اضافه"></select>
-            <button type="button" class="btn btn-outline" id="addPlatformLinkBtn" style="padding: 10px 16px; font-size: 0.88rem;">
-              + افزودن لینک
-            </button>
-          </div>
-          <div style="font-size: 0.82rem; color: var(--text-secondary);" id="selectedPlatformRateHint"></div>
-
-          <!-- Compact Side-by-Side Added Platform Pills -->
-          <div class="added-links-list" id="addedLinksList"></div>
+      <div class="summary-card">
+        <div class="summary-line">
+          <span data-i18n="baseCostLabel">تعرفه پایه پلن:</span>
+          <strong id="basePriceDisplay">۲۰٬۰۰۰ تومان</strong>
         </div>
-
-        <div class="form-group">
-          <label class="form-label" for="orderNotes">توضیحات سفارش / آیدی کانال یا بنر:</label>
-          <textarea class="form-control" id="orderNotes" rows="3" placeholder="مثال: آیدی کانال جهت تبلیغ یا زمان پیشنهادی انتشار..."></textarea>
+        <div class="summary-line">
+          <span><span data-i18n="extraCostLabel">هزینه لینک‌های اضافه</span> (<span id="linksCountDisplay">0</span>):</span>
+          <strong id="linksPriceDisplay">۰ تومان</strong>
         </div>
-
-        <div class="order-summary-box">
-          <div class="summary-row">
-            <span>تعرفه پایه پلن:</span>
-            <span id="basePriceDisplay">۰ تومان</span>
-          </div>
-          <div class="summary-row">
-            <span>تعداد و هزینه لینک‌های اضافه (<span id="extraLinksCountText">۰</span> عدد):</span>
-            <span id="linksPriceDisplay">۰ تومان</span>
-          </div>
-          <div class="summary-total">
-            <span>مبلغ قابل پرداخت:</span>
-            <span id="totalPriceDisplay">۰ تومان</span>
-          </div>
+        <div class="summary-total">
+          <span data-i18n="totalCostLabel">مبلغ قابل پرداخت:</span>
+          <span id="totalPriceDisplay">۲۰٬۰۰۰ تومان</span>
         </div>
+      </div>
 
-        <div class="form-group">
-          <label class="form-label">متن آماده ارسال به مدیریت:</label>
-          <div class="generated-preview" id="orderTextPreview"></div>
-        </div>
+      <div class="order-preview" id="orderPreviewText"></div>
 
-        <div class="modal-actions">
-          <button type="button" class="btn btn-outline" id="copyOrderBtn">
-            کپی متن سفارش
-          </button>
-          <a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="sendToAdminBtn">
-            ارسال به مدیریت روبیکا
-          </a>
-        </div>
-      </form>
+      <div class="modal-btns">
+        <button class="btn-ghost" style="justify-content:center" type="button" onclick="copyOrderText()" data-i18n="copyOrderBtn">کپی متن سفارش</button>
+        <a class="signin-btn" style="justify-content:center" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" onclick="copyOrderText()" data-i18n="sendOrderBtn">
+          ارسال به مدیریت روبیکا
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- Toast Message -->
   <div class="toast" id="toast"></div>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    (function () {
-      'use strict';
+    const plansData = [
+      { value: 20000, fa: '۳ ساعت — ۲۰٬۰۰۰ تومان', en: '3 Hours — 20,000 Toman', nameFa: '۳ ساعت', nameEn: '3 Hours' },
+      { value: 30000, fa: '۶ ساعت — ۳۰٬۰۰۰ تومان', en: '6 Hours — 30,000 Toman', nameFa: '۶ ساعت', nameEn: '6 Hours' },
+      { value: 60000, fa: '۱۰ ساعت — ۶۰٬۰۰۰ تومان', en: '10 Hours — 60,000 Toman', nameFa: '۱۰ ساعت', nameEn: '10 Hours' },
+      { value: 100000, fa: '۲۴ ساعت — ۱۰۰٬۰۰۰ تومان', en: '24 Hours — 100,000 Toman', nameFa: '۲۴ ساعت', nameEn: '24 Hours' },
+      { value: 150000, fa: '۴۸ ساعت — ۱۵۰٬۰۰۰ تومان', en: '48 Hours — 150,000 Toman', nameFa: '۴۸ ساعت', nameEn: '48 Hours' },
+      { value: 200000, fa: 'ویژه (۷ روز) — ۲۰۰٬۰۰۰ تومان', en: 'VIP (7 Days) — 200,000 Toman', nameFa: 'ویژه • ۷ روز', nameEn: 'VIP • 7 Days' }
+    ];
 
-      const SITE_CONFIG = {
-        brand: 'MOEIN',
-        rubikaChannelUrl: 'https://rubika.ir/Moein_x_karimi',
-        rubikaAdminUrl: 'https://rubika.ir/Moeinx_ads',
-        defaultExtraLinkPrice: 20000,
+    const platformData = [
+      { id: 'rubika', price: 20000, fa: 'روبیکا (۲۰٬۰۰۰)', en: 'Rubika (20,000)', nameFa: 'روبیکا', nameEn: 'Rubika' },
+      { id: 'telegram', price: 20000, fa: 'تلگرام (۲۰٬۰۰۰)', en: 'Telegram (20,000)', nameFa: 'تلگرام', nameEn: 'Telegram' },
+      { id: 'instagram', price: 20000, fa: 'اینستاگرام (۲۰٬۰۰۰)', en: 'Instagram (20,000)', nameFa: 'اینستاگرام', nameEn: 'Instagram' },
+      { id: 'video', price: 20000, fa: 'یوتیوب / آپارات (۲۰٬۰۰۰)', en: 'YouTube / Aparat (20,000)', nameFa: 'یوتیوب / آپارات', nameEn: 'YouTube / Aparat' },
+      { id: 'other', price: 20000, fa: 'سایر پلتفرم‌ها (۲۰٬۰۰۰)', en: 'Other Platforms (20,000)', nameFa: 'سایر پلتفرم‌ها', nameEn: 'Other Platforms' }
+    ];
 
-        // تعرفه هر لینک اضافه بر اساس پلتفرم (قابل تنظیم به دلخواه مدیر)
-        platformLinkPrices: [
-          { id: 'rubika',    label: 'روبیکا',     price: 20000 },
-          { id: 'telegram',  label: 'تلگرام',     price: 20000 },
-          { id: 'instagram', label: 'اینستاگرام', price: 25000 },
-          { id: 'youtube',   label: 'یوتیوب',    price: 25000 },
-          { id: 'discord',   label: 'دیسکورد',    price: 20000 },
-          { id: 'site_ip',   label: 'سایت / سرور', price: 30000 }
-        ],
-
-        // Rubika Live Member Counter API Hook
-        rubikaStatsApi: {
-          enabled: false,
-          endpointUrl: '',
-          channelUsername: 'Moein_x_karimi'
-        },
-
-        // Secure Payment Configuration
-        paymentConfig: {
-          isVerified: false,
-          cardNumber: '',
-          cardHolder: '',
-          bankName: ''
-        }
-      };
-
-      const AD_PLANS = [
-        { id: '3h',  duration: '۳ ساعت',  price: 20000,  featured: false, desc: 'مناسب برای تست بازدهی و تبلیغات سریع' },
-        { id: '6h',  duration: '۶ ساعت',  price: 30000,  featured: false, desc: 'نمایش مستمر در ساعات پربازدید کانال' },
-        { id: '10h', duration: '۱۰ ساعت', price: 60000,  featured: false, desc: 'پوشش گسترده مخاطبان مود ماینکرفت' },
-        { id: '24h', duration: '۲۴ ساعت', price: 100000, featured: false, desc: 'یک شبانه‌روز کامل نمایش بنر در کانال' },
-        { id: '48h', duration: '۴۸ ساعت', price: 150000, featured: false, desc: 'دو روز کامل دیده‌شدن مستمر تبلیغ شما' },
-        { id: '7d',  duration: '۷ روز',   price: 200000, featured: true,  desc: 'ویژه؛ کمپین هفتگی با بیشترین بازدهی' }
-      ];
-
-      const toPersianDigits = (num) => {
-        const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-        return num.toString().replace(/\d/g, (x) => persianDigits[x]);
-      };
-
-      const formatPrice = (amount) => {
-        const formatted = amount.toLocaleString('en-US').replace(/,/g, '٬');
-        return toPersianDigits(formatted) + ' تومان';
-      };
-
-      const showToast = (message) => {
-        const toastEl = document.getElementById('toast');
-        toastEl.textContent = message;
-        toastEl.classList.add('show');
-        setTimeout(() => {
-          toastEl.classList.remove('show');
-        }, 3400);
-      };
-
-      async function initRubikaCounter() {
-        const valueEl = document.getElementById('memberCountValue');
-        const statusEl = document.getElementById('memberCountStatus');
-
-        if (!SITE_CONFIG.rubikaStatsApi.enabled || !SITE_CONFIG.rubikaStatsApi.endpointUrl) {
-          valueEl.textContent = 'در دسترس نیست';
-          statusEl.textContent = 'آمار زنده از طریق کانال روبیکا قابل مشاهده است';
-          return;
-        }
-
-        try {
-          statusEl.textContent = 'در حال دریافت آمار زنده...';
-          const response = await fetch(SITE_CONFIG.rubikaStatsApi.endpointUrl, {
-            method: 'GET',
-            headers: { 'Accept': 'application/json' }
-          });
-
-          if (!response.ok) throw new Error('API Error');
-          const data = await response.json();
-
-          if (data && typeof data.membersCount === 'number' && data.membersCount > 0) {
-            valueEl.textContent = toPersianDigits(data.membersCount.toLocaleString('en-US').replace(/,/g, '٬')) + ' عضو';
-            statusEl.textContent = 'به‌روزرسانی زنده از روبیکا';
-          } else {
-            throw new Error('Invalid payload');
-          }
-        } catch (err) {
-          valueEl.textContent = 'در دسترس نیست';
-          statusEl.textContent = 'اتصال به سرویس آمار برقرار نشد';
-        }
+    const i18n = {
+      fa: {
+        pageTitle: 'MOEIN | مرجع مود، Add-on و بهینه‌سازی ماینکرفت موبایل (Bedrock)',
+        navHome: 'خانه',
+        navContent: 'مود و محتوا',
+        navAds: 'تعرفه تبلیغات',
+        navPayment: 'پرداخت',
+        navChannel: 'کانال روبیکا',
+        fp1: '⚡ Bedrock Mobile',
+        fp2: '✦ FPS & Add-on',
+        fp3: '🔥 ویژه ۷ روز',
+        fp4: '🔗 لینک پلتفرمی',
+        heroBadge: 'کامیونیتی مود و Add-on ماینکرفت موبایل (Bedrock)',
+        heroTitle: 'قلمرو مودهای <span>MOEIN</span>',
+        heroSub: 'مرجع دانلود و معرفی مودهای کاربردی، Add-onهای اختصاصی، پک‌های کاهش لگ گوشی، کلیپ‌های تست مود و اخبار ماینکرفت بدراک موبایل در روبیکا.',
+        searchPlaceholder: 'جستجو در مودها، PvP، BedWars یا تعرفه تبلیغات...',
+        joinChannel: 'عضویت در کانال رسمی روبیکا',
+        orderAdBtn: 'ثبت سفارش تبلیغ',
+        contentSecTitle: 'دنیای <span>مودهای MOEIN</span>',
+        contentSecMeta: 'محتوای تخصصی موبایل (Bedrock)',
+        c1Media: 'مود و Add-on بدراک',
+        c1Title: 'مود و Add-on بدراک',
+        c1Desc: 'معرفی و بررسی مودهای کاربردی، ماب‌ها و قابلیت‌های جدید، پک‌های بقا (Survival) و Add-onهای اختصاصی نسخه Bedrock موبایل.',
+        c2Media: 'PvP موبایل و بدراک',
+        c2Title: 'PvP موبایل و بدراک',
+        c2Desc: 'پک‌های سبک مبارزه، HUD و UI بهینه برای صفحه‌نمایش لمسی، ترفندهای کمبو و تمرین دوئل در نسخه بدراک موبایل.',
+        c3Media: 'BedWars و مینی‌گیم',
+        c3Title: 'BedWars و مینی‌گیم',
+        c3Desc: 'استراتژی‌های بدوارز، بریج زدن سریع در موبایل، دفاع از تخت و پک‌های کاربردی برای رقابت در مینی‌گیم‌ها.',
+        c4Media: 'ویدیوها و تست مود',
+        c4Title: 'ویدیوها و تست مود',
+        c4Desc: 'ویدیوهای بررسی عملکرد مودها روی گوشی، گیم‌پلی عملی، کلیپ‌های کوتاه و آموزش نصب بدون خطای فایل‌ها.',
+        c5Media: 'اخبار و اطلاعیه‌ها',
+        c5Title: 'اخبار و اطلاعیه‌ها',
+        c5Desc: 'اطلاع‌رسانی آپدیت‌های جدید Minecraft Bedrock، سازگاری مودها با نسخه‌ها، رویدادها و اطلاعیه‌های مهم کامیونیتی.',
+        chipVideo: 'ویدیو',
+        tagNotice: 'اطلاعیه',
+        enterChannelBtn: 'ورود به کانال ←',
+        adsSecTitle: 'لیست قیمت <span>تبلیغات</span>',
+        adsSecMeta: 'لینک اضافه بر اساس پلتفرم',
+        extraLinkNote: '⚡ لینک اضافه بر اساس پلتفرم (پیش‌فرض هر لینک اضافه: <strong>۲۰٬۰۰۰ تومان</strong>)',
+        vipNote: '👇🏻 ویژه: <strong>۷ روز — ۲۰۰٬۰۰۰ تومان</strong>',
+        p1Duration: '۳ ساعت',
+        p1Price: '۲۰٬۰۰۰ تومان',
+        p2Duration: '۶ ساعت',
+        p2Price: '۳۰٬۰۰۰ تومان',
+        p3Duration: '۱۰ ساعت',
+        p3Price: '۶۰٬۰۰۰ تومان',
+        p4Duration: '۲۴ ساعت',
+        p4Price: '۱۰۰٬۰۰۰ تومان',
+        p5Duration: '۴۸ ساعت',
+        p5Price: '۱۵۰٬۰۰۰ تومان',
+        p6Duration: '۷ روز',
+        p6Title: 'ویژه • ۷ روز',
+        p6Price: '۲۰۰٬۰۰۰ تومان',
+        vipBadge: 'ویژه 👇🏻',
+        planDesc: 'انتشار تبلیغ در کانال MOEIN با امکان افزودن لینک اضافه بر اساس پلتفرم.',
+        vipDesc: 'پلن ویژه ۷ روزه با امکان افزودن لینک اضافه بر اساس پلتفرم و هماهنگی کامل.',
+        selectPlanBtn: 'انتخاب و محاسبه',
+        paymentSecTitle: 'نحوه پرداخت و <span>ثبت نهایی</span>',
+        paymentSecMeta: 'کارت‌به‌کارت با تایید مدیریت',
+        step1: 'مدت زمان تبلیغ و لینک‌های اضافه (همراه با پلتفرم هر لینک) را انتخاب کنید تا مبلغ نهایی محاسبه شود.',
+        step2: 'متن آماده سفارش را کپی کرده و همراه با بنر یا لینک خود برای مدیریت در روبیکا ارسال کنید.',
+        step3: 'پس از تأیید نهایی مدیریت، واریز کارت‌به‌کارت را انجام دهید و رسید پرداخت را ارسال کنید.',
+        vaultBadge: 'تسویه کارت‌به‌کارت',
+        vaultTitle: 'تایید و هماهنگی با مدیریت',
+        vaultDesc: 'پس از ثبت سفارش و تایید بنر، اطلاعات واریز به شما اعلام می‌شود',
+        openAdsSection: 'ورود به بخش تبلیغات روبیکا',
+        footDesc: 'کامیونیتی تخصصی مود و Add-on ماینکرفت موبایل (Bedrock). همراه ما در روبیکا باشید.',
+        quickAccess: 'دسترسی سریع',
+        communityLinks: 'مسیرهای ارتباطی',
+        copyright: '© تمامی حقوق برای برند MOEIN محفوظ است.',
+        modalTitle: 'ثبت سفارش تبلیغات',
+        modalSub: 'مدت تبلیغ و لینک‌های اضافه بر اساس پلتفرم را انتخاب کنید.',
+        durationLabel: 'مدت زمان تبلیغ',
+        descLabel: 'توضیحات سفارش / بنر یا کانال',
+        descPlaceholder: 'توضیح کوتاه درباره بنر یا تبلیغ...',
+        extraLinkLabel: 'افزودن لینک اضافه بر اساس پلتفرم (پیش‌فرض ۲۰٬۰۰۰ تومان)',
+        linkPlaceholder: 'لینک یا آیدی مقصد...',
+        addLinkBtn: '+ افزودن لینک',
+        baseCostLabel: 'تعرفه پایه پلن:',
+        extraCostLabel: 'هزینه لینک‌های اضافه',
+        totalCostLabel: 'مبلغ قابل پرداخت:',
+        copyOrderBtn: 'کپی متن سفارش',
+        sendOrderBtn: 'ارسال به مدیریت روبیکا',
+        unit: 'تومان',
+        copiedMsg: 'متن سفارش کپی شد!'
+      },
+      en: {
+        pageTitle: 'MOEIN | Minecraft Bedrock Mobile Mods, Add-ons & Ads',
+        navHome: 'Home',
+        navContent: 'Mods',
+        navAds: 'Pricing',
+        navPayment: 'Payment',
+        navChannel: 'Rubika',
+        fp1: '⚡ Bedrock Mobile',
+        fp2: '✦ FPS & Add-on',
+        fp3: '🔥 VIP 7 Days',
+        fp4: '🔗 Platform Links',
+        heroBadge: 'Minecraft Bedrock Mobile Mods & Add-ons Community',
+        heroTitle: '<span>MOEIN</span> Mod Realm',
+        heroSub: 'Dedicated hub for Minecraft Bedrock mobile mods, custom add-ons, lag-fix packs, mod showcases, and community updates on Rubika.',
+        searchPlaceholder: 'Search mods, PvP, BedWars, or ad durations...',
+        joinChannel: 'Join Official Rubika Channel',
+        orderAdBtn: 'Order an Ad',
+        contentSecTitle: '<span>MOEIN</span> Content Hub',
+        contentSecMeta: 'Bedrock Mobile Edition',
+        c1Media: 'Bedrock Add-ons',
+        c1Title: 'Bedrock Mods & Add-ons',
+        c1Desc: 'Curated Bedrock mobile add-ons, mobs, mechanics, survival packs, and custom enhancements.',
+        c2Media: 'Mobile PvP',
+        c2Title: 'Mobile & Bedrock PvP',
+        c2Desc: 'Lightweight combat packs, touch-friendly HUD/UI, combo tips, and duel practice for Bedrock mobile.',
+        c3Media: 'BedWars & Mini-Games',
+        c3Title: 'BedWars & Mini-Games',
+        c3Desc: 'BedWars strategies, fast mobile bridging, bed defense, and utility packs for mini-games.',
+        c4Media: 'Mod Showcases',
+        c4Title: 'Videos & Mod Tests',
+        c4Desc: 'Performance tests on mobile devices, real gameplay clips, and clean installation guides.',
+        c5Media: 'Updates & News',
+        c5Title: 'News & Announcements',
+        c5Desc: 'Minecraft Bedrock updates, mod compatibility notes, events, and community announcements.',
+        chipVideo: 'Video',
+        tagNotice: 'Notice',
+        enterChannelBtn: 'Go to Channel →',
+        adsSecTitle: 'Ad <span>Price List</span>',
+        adsSecMeta: 'Extra links priced by platform',
+        extraLinkNote: '⚡ Extra links by platform (default per extra link: <strong>20,000 Toman</strong>)',
+        vipNote: '👇🏻 VIP: <strong>7 Days — 200,000 Toman</strong>',
+        p1Duration: '3 Hours',
+        p1Price: '20,000 Toman',
+        p2Duration: '6 Hours',
+        p2Price: '30,000 Toman',
+        p3Duration: '10 Hours',
+        p3Price: '60,000 Toman',
+        p4Duration: '24 Hours',
+        p4Price: '100,000 Toman',
+        p5Duration: '48 Hours',
+        p5Price: '150,000 Toman',
+        p6Duration: '7 Days',
+        p6Title: 'VIP • 7 Days',
+        p6Price: '200,000 Toman',
+        vipBadge: 'VIP 👇🏻',
+        planDesc: 'Ad placement in MOEIN channel with optional platform-based extra links.',
+        vipDesc: '7-day VIP placement with optional platform-based extra links and direct coordination.',
+        selectPlanBtn: 'Select & Calculate',
+        paymentSecTitle: 'Payment & <span>Confirmation</span>',
+        paymentSecMeta: 'Card-to-card after admin approval',
+        step1: 'Choose ad duration and platform extra links to calculate the total amount.',
+        step2: 'Copy the generated order text and send it with your banner or link in Rubika.',
+        step3: 'After admin approval, complete card-to-card payment and send the transfer receipt.',
+        vaultBadge: 'Card-to-Card',
+        vaultTitle: 'Admin Approval Required',
+        vaultDesc: 'Payment details are provided once your order and banner are approved',
+        openAdsSection: 'Open Rubika Ads Desk',
+        footDesc: 'Specialized Minecraft Bedrock mobile mods & add-ons community on Rubika.',
+        quickAccess: 'Quick Links',
+        communityLinks: 'Channels',
+        copyright: '© All rights reserved for MOEIN.',
+        modalTitle: 'Order Advertising',
+        modalSub: 'Select ad duration and platform-based extra links.',
+        durationLabel: 'Ad Duration',
+        descLabel: 'Order Notes / Banner or Channel',
+        descPlaceholder: 'Short note about your banner or ad...',
+        extraLinkLabel: 'Add Extra Link by Platform (Default 20,000 Toman)',
+        linkPlaceholder: 'Target link or handle...',
+        addLinkBtn: '+ Add Link',
+        baseCostLabel: 'Base Plan Price:',
+        extraCostLabel: 'Extra Links Cost',
+        totalCostLabel: 'Total Payable:',
+        copyOrderBtn: 'Copy Order Text',
+        sendOrderBtn: 'Send via Rubika Ads',
+        unit: 'Toman',
+        copiedMsg: 'Order text copied!'
       }
+    };
 
-      function renderPlatformRatesBar() {
-        const bar = document.getElementById('platformRatesBar');
-        const select = document.getElementById('platformSelect');
+    let currentLang = 'fa';
+    let extraLinks = [];
 
-        bar.innerHTML = '';
-        select.innerHTML = '';
-
-        SITE_CONFIG.platformLinkPrices.forEach((plat) => {
-          const pill = document.createElement('span');
-          pill.className = 'platform-pill';
-          pill.innerHTML = `${plat.label}: <strong>${formatPrice(plat.price)}</strong>`;
-          bar.appendChild(pill);
-
-          const opt = document.createElement('option');
-          opt.value = plat.id;
-          opt.textContent = `${plat.label} (${formatPrice(plat.price)})`;
-          select.appendChild(opt);
-        });
-      }
-
-      function renderPricingCards() {
-        const grid = document.getElementById('pricingGrid');
-        const select = document.getElementById('planSelect');
-
-        grid.innerHTML = '';
-        select.innerHTML = '';
-
-        AD_PLANS.forEach((plan) => {
-          const card = document.createElement('div');
-          card.className = `price-card${plan.featured ? ' featured' : ''}`;
-          card.innerHTML = `
-            ${plan.featured ? '<span class="featured-badge">پیشنهاد ویژه</span>' : ''}
-            <div>
-              <div class="plan-duration">تبلیغ ${plan.duration}</div>
-              <div class="plan-price">${formatPrice(plan.price).replace(' تومان', '')} <small>تومان</small></div>
-              <ul class="plan-features">
-                <li>${plan.desc}</li>
-                <li>انتشار در کانال رسمی MOEIN</li>
-                <li>لینک اضافه با نرخ اختصاصی هر پلتفرم</li>
-              </ul>
-            </div>
-            <button type="button" class="btn ${plan.featured ? 'btn-primary' : 'btn-outline'}" data-plan-id="${plan.id}">
-              سفارش این پلن
-            </button>
-          `;
-          grid.appendChild(card);
-
-          const option = document.createElement('option');
-          option.value = plan.id;
-          option.textContent = `${plan.duration} — ${formatPrice(plan.price)}`;
-          select.appendChild(option);
-        });
-
-        grid.querySelectorAll('button[data-plan-id]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            openOrderModal(btn.getAttribute('data-plan-id'));
-          });
-        });
-      }
-
-      function renderPaymentVault() {
-        const vault = document.getElementById('paymentVault');
-        const cfg = SITE_CONFIG.paymentConfig;
-
-        if (cfg.isVerified && cfg.cardNumber) {
-          vault.innerHTML = `
-            <span class="vault-status-badge verified">✓ اطلاعات پرداخت تایید شده مدیریت</span>
-            <div style="font-size: 0.85rem; color: var(--text-secondary);">${cfg.bankName || 'کارت بانکی'}</div>
-            <div class="card-number-display">${cfg.cardNumber}</div>
-            <div class="card-owner-display">به نام: <strong>${cfg.cardHolder}</strong></div>
-            <button type="button" class="btn btn-outline" id="copyCardBtn" style="padding: 8px 18px; font-size: 0.85rem;">
-              کپی شماره کارت
-            </button>
-          `;
-
-          document.getElementById('copyCardBtn').addEventListener('click', () => {
-            navigator.clipboard.writeText(cfg.cardNumber.replace(/\s|-/g, '')).then(() => {
-              showToast('شماره کارت با موفقیت کپی شد.');
-            });
-          });
-        } else {
-          vault.innerHTML = `
-            <span class="vault-status-badge">🔒 محافظت‌شده تا تایید نهایی</span>
-            <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; color: #fff;">
-              دریافت شماره کارت از مدیریت
-            </h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;">
-              شماره کارت پس از ثبت سفارش و تأیید مدیریت در اختیار شما قرار می‌گیرد.
-            </p>
-            <button type="button" class="btn btn-primary" id="inactiveContactBtn" style="padding: 9px 20px; font-size: 0.88rem;">
-              ارتباط و دریافت شماره کارت
-            </button>
-            <div class="inactive-notice-box" id="inactiveNoticeBox">
-              این گزینه فعال نیست.
-            </div>
-          `;
-
-          document.getElementById('inactiveContactBtn').addEventListener('click', () => {
-            const noticeBox = document.getElementById('inactiveNoticeBox');
-            noticeBox.textContent = 'این گزینه فعال نیست.';
-            noticeBox.classList.add('show');
-            showToast('این گزینه فعال نیست.');
-          });
-        }
-      }
-
-      let selectedExtraLinks = [];
-
-      const modal = document.getElementById('orderModal');
+    function populateSelects(selectedPlanValue = null) {
       const planSelect = document.getElementById('planSelect');
+      const currentVal = selectedPlanValue || Number(planSelect.value) || 20000;
+      planSelect.innerHTML = '';
+      plansData.forEach((p) => {
+        const opt = document.createElement('option');
+        opt.value = p.value;
+        opt.textContent = currentLang === 'fa' ? p.fa : p.en;
+        opt.dataset.name = currentLang === 'fa' ? p.nameFa : p.nameEn;
+        if (p.value === currentVal) opt.selected = true;
+        planSelect.appendChild(opt);
+      });
+
       const platformSelect = document.getElementById('platformSelect');
-      const selectedPlatformRateHint = document.getElementById('selectedPlatformRateHint');
-      const addedLinksList = document.getElementById('addedLinksList');
-      const extraLinksCountText = document.getElementById('extraLinksCountText');
-      const orderNotesEl = document.getElementById('orderNotes');
-      const basePriceDisplay = document.getElementById('basePriceDisplay');
-      const linksPriceDisplay = document.getElementById('linksPriceDisplay');
-      const totalPriceDisplay = document.getElementById('totalPriceDisplay');
-      const orderTextPreview = document.getElementById('orderTextPreview');
+      const prevPlat = platformSelect.value;
+      platformSelect.innerHTML = '';
+      platformData.forEach((pl) => {
+        const opt = document.createElement('option');
+        opt.value = `${pl.id}|${pl.price}`;
+        opt.textContent = currentLang === 'fa' ? pl.fa : pl.en;
+        if (opt.value === prevPlat) opt.selected = true;
+        platformSelect.appendChild(opt);
+      });
+    }
 
-      function updatePlatformHint() {
-        const plat = SITE_CONFIG.platformLinkPrices.find((p) => p.id === platformSelect.value) || SITE_CONFIG.platformLinkPrices[0];
-        selectedPlatformRateHint.textContent = `نرخ هر لینک اضافه برای ${plat.label}: ${formatPrice(plat.price)}`;
-      }
+    function getPlatformLabel(platformId) {
+      const found = platformData.find((p) => p.id === platformId);
+      if (!found) return platformId;
+      return currentLang === 'fa' ? found.nameFa : found.nameEn;
+    }
 
-      function renderAddedLinks() {
-        addedLinksList.innerHTML = '';
-        if (selectedExtraLinks.length === 0) {
-          addedLinksList.innerHTML = `<div style="font-size: 0.82rem; color: var(--text-muted);">هنوز لینک اضافه‌ای انتخاب نشده است.</div>`;
-          return;
-        }
+    function formatMoney(num) {
+      const dict = i18n[currentLang];
+      const locale = currentLang === 'fa' ? 'fa-IR' : 'en-US';
+      return `${Number(num).toLocaleString(locale)} ${dict.unit}`;
+    }
 
-        selectedExtraLinks.forEach((item, index) => {
-          const pill = document.createElement('div');
-          pill.className = 'added-link-item';
-          pill.style.animationDelay = `${(index % 4) * 0.45}s`;
-          pill.innerHTML = `
-            <span class="added-link-meta">${item.label}</span>
-            <span class="added-link-price">${formatPrice(item.price)}</span>
-            <button type="button" class="remove-link-btn" data-index="${index}" aria-label="حذف لینک">✕</button>
-          `;
-          addedLinksList.appendChild(pill);
-        });
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      document.getElementById('langBtnLabel').textContent = lang === 'fa' ? 'EN' : 'FA';
 
-        addedLinksList.querySelectorAll('.remove-link-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const idx = Number(btn.getAttribute('data-index'));
-            selectedExtraLinks.splice(idx, 1);
-            renderAddedLinks();
-            updateOrderCalculation();
-          });
-        });
-      }
-
-      function updateOrderCalculation() {
-        const selectedPlan = AD_PLANS.find((p) => p.id === planSelect.value) || AD_PLANS[0];
-        const basePrice = selectedPlan.price;
-        const linksPrice = selectedExtraLinks.reduce((sum, item) => sum + item.price, 0);
-        const totalPrice = basePrice + linksPrice;
-        const notes = orderNotesEl.value.trim();
-
-        extraLinksCountText.textContent = toPersianDigits(selectedExtraLinks.length);
-        basePriceDisplay.textContent = formatPrice(basePrice);
-        linksPriceDisplay.textContent = formatPrice(linksPrice);
-        totalPriceDisplay.textContent = formatPrice(totalPrice);
-
-        const linksSummaryText = selectedExtraLinks.length > 0
-          ? selectedExtraLinks.map((l, i) => `   • لینک ${toPersianDigits(i + 1)} (${l.label}): ${formatPrice(l.price)}`).join('\n')
-          : '   ندارد';
-
-        const messageLines = [
-          `سلام مدیریت محترم کانال MOEIN 👋`,
-          `درخواست ثبت سفارش تبلیغات دارم:`,
-          `▫️ مدت تبلیغ: ${selectedPlan.duration}`,
-          `▫️ لینک‌های اضافه (${toPersianDigits(selectedExtraLinks.length)} عدد):\n${linksSummaryText}`,
-          `▫️ مبلغ نهایی: ${formatPrice(totalPrice)}`,
-          notes ? `▫️ توضیحات: ${notes}` : null,
-          `لطفاً شرایط و شماره کارت جهت واریز را ارسال فرمایید.`
-        ].filter(Boolean);
-
-        orderTextPreview.textContent = messageLines.join('\n');
-      }
-
-      function openOrderModal(planId) {
-        if (planId) {
-          planSelect.value = planId;
-        }
-        selectedExtraLinks = [];
-        orderNotesEl.value = '';
-        updatePlatformHint();
-        renderAddedLinks();
-        updateOrderCalculation();
-        modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeOrderModal() {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-
-      document.getElementById('addPlatformLinkBtn').addEventListener('click', () => {
-        if (selectedExtraLinks.length >= 10) {
-          showToast('حداکثر ۱۰ لینک اضافه در هر سفارش مجاز است.');
-          return;
-        }
-        const plat = SITE_CONFIG.platformLinkPrices.find((p) => p.id === platformSelect.value);
-        if (plat) {
-          selectedExtraLinks.push({ id: plat.id, label: plat.label, price: plat.price });
-          renderAddedLinks();
-          updateOrderCalculation();
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
         }
       });
 
-      platformSelect.addEventListener('change', updatePlatformHint);
-      document.getElementById('closeModalBtn').addEventListener('click', closeOrderModal);
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeOrderModal();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-          closeOrderModal();
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key] !== undefined) {
+          el.setAttribute('placeholder', dict[key]);
         }
       });
 
-      planSelect.addEventListener('change', updateOrderCalculation);
-      orderNotesEl.addEventListener('input', updateOrderCalculation);
+      populateSelects();
+      renderExtraLinks();
+      updateOrderCalculation();
+    }
 
-      document.getElementById('copyOrderBtn').addEventListener('click', () => {
-        const text = orderTextPreview.textContent;
+    function toggleLanguage() {
+      applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+    }
+
+    // Live Search
+    const searchInput = document.getElementById('quickSearch');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchableCards = Array.from(document.querySelectorAll('.searchable-card'));
+
+    function filterCards() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      searchableCards.forEach((card) => {
+        const text = ((card.dataset.search || '') + ' ' + card.textContent).toLowerCase();
+        card.style.display = !q || text.includes(q) ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterCards);
+    searchBtn.addEventListener('click', filterCards);
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Order Modal
+    function openOrderModal(planPrice) {
+      populateSelects(Number(planPrice));
+      document.getElementById('orderModal').classList.add('active');
+      updateOrderCalculation();
+    }
+
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('active');
+    }
+
+    document.getElementById('orderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'orderModal') closeOrderModal();
+    });
+
+    function addExtraLink() {
+      const platformVal = document.getElementById('platformSelect').value;
+      const urlInput = document.getElementById('extraLinkInput');
+      const url = urlInput.value.trim();
+      if (!url) {
+        showToast(currentLang === 'fa' ? 'لطفاً لینک یا آیدی را وارد کنید.' : 'Please enter a link or handle.');
+        return;
+      }
+      const [platformId, priceStr] = platformVal.split('|');
+      extraLinks.push({ platformId, price: Number(priceStr), url });
+      urlInput.value = '';
+      renderExtraLinks();
+      updateOrderCalculation();
+    }
+
+    function removeExtraLink(index) {
+      extraLinks.splice(index, 1);
+      renderExtraLinks();
+      updateOrderCalculation();
+    }
+
+    function renderExtraLinks() {
+      const container = document.getElementById('addedLinksList');
+      container.innerHTML = '';
+      const locale = currentLang === 'fa' ? 'fa-IR' : 'en-US';
+      extraLinks.forEach((item, idx) => {
+        const label = getPlatformLabel(item.platformId);
+        const pill = document.createElement('span');
+        pill.className = 'added-pill';
+        pill.innerHTML = `<span>${label}: ${item.url} (+${Number(item.price).toLocaleString(locale)})</span><button type="button" onclick="removeExtraLink(${idx})" aria-label="Remove">×</button>`;
+        container.appendChild(pill);
+      });
+    }
+
+    function updateOrderCalculation() {
+      const select = document.getElementById('planSelect');
+      if (!select.options.length) return;
+      const opt = select.options[select.selectedIndex];
+      const basePrice = Number(opt.value);
+      const planName = opt.dataset.name || opt.textContent;
+      const desc = document.getElementById('adDescInput').value.trim() || (currentLang === 'fa' ? 'ثبت در پیوی مدیریت' : 'Details in Rubika');
+      const linksPrice = extraLinks.reduce((sum, item) => sum + item.price, 0);
+      const total = basePrice + linksPrice;
+      const locale = currentLang === 'fa' ? 'fa-IR' : 'en-US';
+
+      document.getElementById('basePriceDisplay').textContent = formatMoney(basePrice);
+      document.getElementById('linksCountDisplay').textContent = extraLinks.length.toLocaleString(locale);
+      document.getElementById('linksPriceDisplay').textContent = formatMoney(linksPrice);
+      document.getElementById('totalPriceDisplay').textContent = formatMoney(total);
+
+      const linksSummary = extraLinks.length
+        ? extraLinks.map((l, i) => `${i + 1}. ${getPlatformLabel(l.platformId)}: ${l.url}`).join('\n')
+        : (currentLang === 'fa' ? 'بدون لینک اضافه' : 'No extra links');
+
+      document.getElementById('orderPreviewText').textContent = currentLang === 'fa'
+        ? `سفارش تبلیغ MOEIN:\n• مدت زمان: ${planName}\n• توضیحات: ${desc}\n• لینک‌های اضافه:\n${linksSummary}\n• مبلغ قابل پرداخت: ${formatMoney(total)}`
+        : `MOEIN Ad Order:\n• Duration: ${planName}\n• Notes: ${desc}\n• Extra Links:\n${linksSummary}\n• Total: ${formatMoney(total)}`;
+    }
+
+    function copyOrderText() {
+      const text = document.getElementById('orderPreviewText').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          showToast('متن سفارش کپی شد! اکنون در روبیکا برای مدیریت ارسال کنید.');
-        }).catch(() => {
-          showToast('خطا در کپی متن. لطفاً متن را دستی انتخاب و کپی کنید.');
+          showToast(i18n[currentLang].copiedMsg);
         });
-      });
+      } else {
+        showToast(i18n[currentLang].copiedMsg);
+      }
+    }
 
-      document.getElementById('sendToAdminBtn').addEventListener('click', () => {
-        const text = orderTextPreview.textContent;
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
-        showToast('متن سفارش کپی شد؛ در حال انتقال به مدیریت تبلیغات روبیکا...');
-      });
-
-      const mobileToggle = document.getElementById('mobileToggle');
-      const navLinks = document.getElementById('navLinks');
-
-      mobileToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
-      });
-
-      navLinks.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('open');
-        });
-      });
-
-      renderPlatformRatesBar();
-      renderPricingCards();
-      renderPaymentVault();
-      initRubikaCounter();
-    })();
+    applyLanguage('fa');
   </script>
 </body>
 </html>
