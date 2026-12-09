@@ -673,20 +673,33 @@
     }
 
     .card-media {
-      height: 132px;
-      border-radius: 15px;
+      height: 152px;
+      border-radius: 16px;
       background:
-        radial-gradient(ellipse at 50% 20%, rgba(255, 59, 69, .28), transparent 65%),
-        linear-gradient(145deg, #211014, #10090b);
-      border: 1px solid rgba(255, 255, 255, .065);
+        radial-gradient(circle at 50% 42%, rgba(255, 59, 69, .32), transparent 64%),
+        linear-gradient(145deg, #241015, #11080a);
+      border: 1px solid rgba(255, 95, 105, .22);
       position: relative;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       margin-bottom: 14px;
+    }
+
+    .card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
+      background-size: 16px 16px;
+      mask-image: radial-gradient(circle at center, #000 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at center, #000 35%, transparent 85%);
+      pointer-events: none;
     }
 
     .card-media::before {
@@ -699,6 +712,8 @@
       transform: rotate(35deg);
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .08), transparent);
       transition: transform .6s ease;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .card:hover .card-media::before {
@@ -706,15 +721,32 @@
       background: linear-gradient(90deg, transparent, rgba(255, 90, 100, .25), transparent);
     }
 
+    .media-svg {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      filter: drop-shadow(0 6px 14px rgba(255, 59, 69, .45));
+      transition: transform .35s ease;
+    }
+
+    .card:hover .media-svg {
+      transform: scale(1.08) translateY(-2px);
+    }
+
     .media-kicker {
-      font-size: 0.72rem;
+      position: relative;
+      z-index: 2;
+      font-size: 0.68rem;
       letter-spacing: 1px;
       color: var(--red-glow);
       font-weight: 700;
     }
 
     .media-main {
-      font-size: 1.15rem;
+      position: relative;
+      z-index: 2;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #fff;
     }
@@ -881,140 +913,41 @@
       gap: 8px;
     }
 
-    /* Support & Bot Panel */
-    .support-panel {
+    /* Support Banner on Home */
+    .support-banner {
       border-radius: 26px;
-      padding: 24px;
+      padding: 24px 26px;
       background: linear-gradient(180deg, rgba(28, 12, 15, .92), rgba(14, 7, 9, .96));
-      border: 1px solid var(--panel-border);
+      border: 1px solid rgba(255, 75, 85, .36);
       box-shadow: var(--panel-shadow);
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .bot-box {
-      border-radius: 20px;
-      padding: 16px;
-      background: rgba(11, 4, 6, .78);
-      border: 1px solid rgba(255, 75, 85, .28);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .bot-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--divider);
+      flex-wrap: wrap;
+      gap: 18px;
     }
 
-    .bot-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.9rem;
+    .support-banner-copy {
+      max-width: 660px;
+    }
+
+    .support-banner-copy h3 {
+      margin: 6px 0 6px;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #fff;
     }
 
-    .bot-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--red-glow);
-      box-shadow: 0 0 10px var(--red-glow);
-    }
-
-    .bot-messages {
-      max-height: 245px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding-inline-end: 4px;
-    }
-
-    .msg {
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 0.85rem;
-      line-height: 1.7;
-      max-width: 92%;
-      white-space: pre-line;
-    }
-
-    .msg-bot {
-      align-self: flex-start;
-      background: rgba(255, 59, 69, .14);
-      border: 1px solid rgba(255, 59, 69, .28);
-      color: var(--text-hi);
-    }
-
-    .msg-user {
-      align-self: flex-end;
-      background: linear-gradient(180deg, var(--red-3), var(--red-2));
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .bot-quick-prompts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .bot-chip {
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 85, 95, .32);
-      background: rgba(26, 11, 14, .85);
-      color: var(--text-mid);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .bot-chip:hover {
-      color: #fff;
-      border-color: var(--red-glow);
-      background: rgba(226, 34, 43, .25);
-    }
-
-    .bot-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .ticket-box {
-      border-radius: 20px;
-      padding: 18px;
-      background: rgba(12, 5, 7, .75);
-      border: 1px solid var(--panel-border);
-    }
-
-    .ticket-box h3 {
-      margin: 0 0 6px;
-      font-size: 1.04rem;
-      font-weight: 800;
-    }
-
-    .ticket-box p {
-      margin: 0 0 12px;
-      font-size: 0.84rem;
+    .support-banner-copy p {
+      margin: 0;
+      font-size: 0.88rem;
       color: var(--text-mid);
     }
 
-    .ticket-actions {
+    .support-banner-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
     }
 
     /* FAQ Accordion */
@@ -1388,7 +1321,7 @@
       .signin-btn { padding: 0 11px; font-size: 0.78rem; }
       .hero { padding: 34px 12px 32px; border-radius: 30px; }
       .glass { padding: 22px 16px 22px; border-radius: 26px; }
-      .payment-panel, .support-panel { grid-template-columns: 1fr; }
+      .payment-panel { grid-template-columns: 1fr; }
       .link-adder { grid-template-columns: 1fr; }
       .modal-btns { grid-template-columns: 1fr; }
       .foot-top { grid-template-columns: 1fr 1fr; }
@@ -1399,7 +1332,6 @@
     @media (max-width: 480px) {
       .grid { grid-template-columns: 1fr; }
       .foot-top { grid-template-columns: 1fr; }
-      .bot-input-row { flex-direction: column; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1434,17 +1366,17 @@
   <!-- Sticky Glass Navbar -->
   <header class="navwrap">
     <nav class="navbar">
-      <a href="#home" class="brand">
+      <a href="index.html#home" class="brand">
         <span class="brand-mark">M</span>
         <span class="brand-name" data-i18n="brandLogo">مع<span>ین</span></span>
       </a>
       <div class="nav-center">
-        <a class="nav-btn active" href="#home" data-i18n="navHome">خانه</a>
-        <a class="nav-btn" href="#content" data-i18n="navContent">مودها و محتوا</a>
-        <a class="nav-btn" href="#ads" data-i18n="navAds">تعرفه تبلیغات</a>
-        <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
-        <a class="nav-btn" href="#support" data-i18n="navSupport">پشتیبانی</a>
-        <a class="nav-btn" href="#faq" data-i18n="navFaq">سوالات متداول</a>
+        <a class="nav-btn active" href="index.html#home" data-i18n="navHome">خانه</a>
+        <a class="nav-btn" href="index.html#content" data-i18n="navContent">مودها و محتوا</a>
+        <a class="nav-btn" href="index.html#ads" data-i18n="navAds">تعرفه تبلیغات</a>
+        <a class="nav-btn" href="index.html#payment" data-i18n="navPayment">راهنمای پرداخت</a>
+        <a class="nav-btn" href="support.html" data-i18n="navSupport">پشتیبانی</a>
+        <a class="nav-btn" href="index.html#faq" data-i18n="navFaq">سوالات متداول</a>
       </div>
       <div class="nav-actions">
         <button class="lang-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="تغییر زبان">
@@ -1457,12 +1389,12 @@
       </div>
     </nav>
     <div class="mobile-menu" id="mobileMenu">
-      <a class="nav-btn" href="#home" data-i18n="navHome">خانه</a>
-      <a class="nav-btn" href="#content" data-i18n="navContent">مودها و محتوا</a>
-      <a class="nav-btn" href="#ads" data-i18n="navAds">تعرفه تبلیغات</a>
-      <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
-      <a class="nav-btn" href="#support" data-i18n="navSupport">پشتیبانی</a>
-      <a class="nav-btn" href="#faq" data-i18n="navFaq">سوالات متداول</a>
+      <a class="nav-btn" href="index.html#home" data-i18n="navHome">خانه</a>
+      <a class="nav-btn" href="index.html#content" data-i18n="navContent">مودها و محتوا</a>
+      <a class="nav-btn" href="index.html#ads" data-i18n="navAds">تعرفه تبلیغات</a>
+      <a class="nav-btn" href="index.html#payment" data-i18n="navPayment">راهنمای پرداخت</a>
+      <a class="nav-btn" href="support.html" data-i18n="navSupport">پشتیبانی</a>
+      <a class="nav-btn" href="index.html#faq" data-i18n="navFaq">سوالات متداول</a>
     </div>
   </header>
 
@@ -1497,8 +1429,8 @@
         <a class="btn-ghost" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="joinChannel">
           کانال روبیکا
         </a>
-        <a class="btn-ghost" href="#support" data-i18n="supportBtn">
-          ربات پشتیبانی
+        <a class="btn-ghost" href="support.html" data-i18n="supportBtn">
+          صفحه پشتیبانی و ربات
         </a>
       </div>
     </section>
@@ -1520,6 +1452,11 @@
       <article class="card searchable-card" data-category="mods" data-search="مود add-on بدراک survival bedrock">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <polygon points="32,8 54,20 32,32 10,20" fill="#ff3b45" stroke="#ffd2d5" stroke-width="1.8"/>
+              <polygon points="10,20 32,32 32,56 10,44" fill="#9e0f18" stroke="#ff7a82" stroke-width="1.8"/>
+              <polygon points="54,20 32,32 32,56 54,44" fill="#63070e" stroke="#ff5c66" stroke-width="1.8"/>
+            </svg>
             <span class="media-kicker">BEDROCK ADD-ONS</span>
             <span class="media-main" data-i18n="c1Media">مود و Add-on بدراک</span>
           </div>
@@ -1540,6 +1477,11 @@
       <article class="card searchable-card" data-category="gameplay" data-search="pvp موبایل بدراک custom ui">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <path d="M14 14L24 14L46 36L40 42L14 16V14Z" fill="#ff4d57" stroke="#ffe0e2" stroke-width="1.6"/>
+              <path d="M50 14L40 14L18 36L24 42L50 16V14Z" fill="#ff2a36" stroke="#ffe0e2" stroke-width="1.6"/>
+              <circle cx="32" cy="28" r="5" fill="#18080a" stroke="#ff7a82" stroke-width="1.6"/>
+            </svg>
             <span class="media-kicker">MOBILE PVP</span>
             <span class="media-main" data-i18n="c2Media">PvP موبایل و بدراک</span>
           </div>
@@ -1560,6 +1502,11 @@
       <article class="card searchable-card" data-category="gameplay" data-search="bedwars مینی گیم bridging">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <rect x="11" y="27" width="42" height="16" rx="4" fill="#d91c28" stroke="#ffd2d5" stroke-width="1.6"/>
+              <rect x="11" y="21" width="15" height="11" rx="3" fill="#fff" fill-opacity="0.9"/>
+              <path d="M32 9L41 13V20C41 26 32 30 32 30C32 30 23 26 23 20V13L32 9Z" fill="#ff3b45" stroke="#fff" stroke-width="1.5"/>
+            </svg>
             <span class="media-kicker">BEDWARS & MINI-GAMES</span>
             <span class="media-main" data-i18n="c3Media">BedWars و مینی‌گیم</span>
           </div>
@@ -1580,6 +1527,10 @@
       <article class="card searchable-card" data-category="media" data-search="ویدیوها تست مود گیم پلی آموزش">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <rect x="9" y="14" width="46" height="36" rx="9" fill="#2b0a0f" stroke="#ff5c66" stroke-width="1.8"/>
+              <polygon points="28,24 41,32 28,40" fill="#fff"/>
+            </svg>
             <span class="media-kicker">MOD SHOWCASE</span>
             <span class="media-main" data-i18n="c4Media">ویدیوها و تست مود</span>
           </div>
@@ -1600,6 +1551,11 @@
       <article class="card searchable-card" data-category="media" data-search="اخبار اطلاعیه آپدیت رویداد">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="21" stroke="#ff5c66" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <path d="M32 16C26 16 22 20 22 26V34L18 39H46L42 34V26C42 20 38 16 32 16Z" fill="#ff3b45" stroke="#ffe0e2" stroke-width="1.6"/>
+              <circle cx="32" cy="44" r="3.5" fill="#ffd2d5"/>
+            </svg>
             <span class="media-kicker">UPDATES & EVENTS</span>
             <span class="media-main" data-i18n="c5Media">اخبار و اطلاعیه‌ها</span>
           </div>
@@ -1633,6 +1589,10 @@
       <article class="card searchable-card" data-search="۳ ساعت ۲۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="34" r="18" fill="#290a0e" stroke="#ff5c66" stroke-width="2"/>
+              <path d="M32 23V34L39 38" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p1Duration">۳ ساعت</span>
           </div>
@@ -1648,6 +1608,11 @@
       <article class="card searchable-card" data-search="۶ ساعت ۳۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="34" r="18" fill="#290a0e" stroke="#ff5c66" stroke-width="2"/>
+              <path d="M32 22V34L41 34" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="32" cy="34" r="2.8" fill="#ff3b45"/>
+            </svg>
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p2Duration">۶ ساعت</span>
           </div>
@@ -1663,6 +1628,9 @@
       <article class="card searchable-card" data-search="۱۰ ساعت ۶۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <polygon points="35,10 18,35 31,35 28,54 46,28 33,28" fill="#ff3b45" stroke="#ffe0e2" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p3Duration">۱۰ ساعت</span>
           </div>
@@ -1678,6 +1646,9 @@
       <article class="card searchable-card" data-search="۲۴ ساعت ۱۰۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <path d="M32 11L38 24L52 26L42 36L44 50L32 43L20 50L22 36L12 26L26 24L32 11Z" fill="#ff3b45" fill-opacity="0.88" stroke="#ffe0e2" stroke-width="1.7"/>
+            </svg>
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p4Duration">۲۴ ساعت</span>
           </div>
@@ -1693,6 +1664,10 @@
       <article class="card searchable-card" data-search="۴۸ ساعت ۱۵۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <polygon points="32,10 52,30 32,54 12,30" fill="#ff3b45" stroke="#fff" stroke-width="1.8"/>
+              <polygon points="32,18 44,30 32,45 20,30" fill="#8c0f18" stroke="#ffb3b8" stroke-width="1.3"/>
+            </svg>
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p5Duration">۴۸ ساعت</span>
           </div>
@@ -1708,6 +1683,10 @@
       <article class="card vip-card searchable-card" data-search="ویژه ۷ روز ۲۰۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
+            <svg class="media-svg" viewBox="0 0 64 64" fill="none">
+              <path d="M12 44L16 21L27 31L32 15L37 31L48 21L52 44H12Z" fill="#ff3b45" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="12" y="47" width="40" height="5" rx="2.5" fill="#ffb3b8"/>
+            </svg>
             <span class="media-kicker" data-i18n="vipBadge">ویژه 👇🏻</span>
             <span class="media-main" data-i18n="p6Duration">۷ روز</span>
           </div>
@@ -1756,62 +1735,20 @@
       </div>
     </section>
 
-    <!-- Support & Smart Bot Section -->
-    <div id="support" class="sec-h">
-      <h2 class="sec-title" data-i18n="supportSecTitle">پشتیبانی و <span>ربات هوشمند</span></h2>
-      <span class="sec-meta" data-i18n="supportSecMeta">ربات سریع + ارتباط با مدیریت</span>
+    <!-- Support Page Shortcut Banner -->
+    <div class="sec-h">
+      <h2 class="sec-title" data-i18n="supportBannerSecTitle">مرکز <span>پشتیبانی و ربات</span></h2>
+      <span class="sec-meta" data-i18n="supportBannerMeta">صفحه اختصاصی support.html</span>
     </div>
-    <section class="support-panel">
-      <div class="bot-box">
-        <div class="bot-header">
-          <span class="bot-status">
-            <span class="bot-dot" aria-hidden="true"></span>
-            <span data-i18n="botTitle">ربات پشتیبانی معین</span>
-          </span>
-          <span class="chip" data-i18n="botBadge">آماده پاسخ‌گویی</span>
-        </div>
-
-        <div class="bot-messages" id="botMessages" aria-live="polite"></div>
-
-        <div class="bot-quick-prompts">
-          <button class="bot-chip" type="button" onclick="sendBotPrompt('mods')" data-i18n="qMods">نصب مود بدراک</button>
-          <button class="bot-chip" type="button" onclick="sendBotPrompt('ads')" data-i18n="qAds">تعرفه تبلیغات</button>
-          <button class="bot-chip" type="button" onclick="sendBotPrompt('payment')" data-i18n="qPayment">نحوه پرداخت</button>
-          <button class="bot-chip" type="button" onclick="sendBotPrompt('channels')" data-i18n="qChannels">لینک‌های روبیکا</button>
-        </div>
-
-        <div class="bot-input-row">
-          <input id="botUserInput" class="f-input" type="text" data-i18n-placeholder="botPlaceholder" placeholder="سوال خود را از ربات بپرسید..." onkeydown="if(event.key==='Enter') handleBotSubmit()">
-          <button class="signin-btn" type="button" onclick="handleBotSubmit()" data-i18n="botSendBtn">پرسش</button>
-        </div>
+    <section class="support-banner">
+      <div class="support-banner-copy">
+        <span class="chip" data-i18n="supportBannerChip">ربات پاسخ‌گو + تیکت آماده روبیکا</span>
+        <h3 data-i18n="supportBannerTitle">ربات پشتیبانی و فرم ارسال پیام مستقیم به صفحه مستقل منتقل شد</h3>
+        <p data-i18n="supportBannerDesc">برای پرسش سریع درباره مودهای بدراک، تعرفه تبلیغات یا ساخت پیام آماده جهت ارسال در روبیکا، وارد صفحه اختصاصی پشتیبانی شوید.</p>
       </div>
-
-      <div class="ticket-box">
-        <h3 data-i18n="ticketTitle">ارسال پیام مستقیم به مدیریت</h3>
-        <p data-i18n="ticketDesc">برای تایید بنر، پیگیری سفارش یا سوال اختصاصی، پیام خود را آماده کنید و در روبیکا ارسال نمایید.</p>
-
-        <div class="form-row">
-          <label for="ticketSubject" data-i18n="ticketSubjectLabel">موضوع پیام</label>
-          <select id="ticketSubject" class="f-input" onchange="updateTicketPreview()">
-            <option value="ads" data-i18n="subjAds">سفارش و تایید بنر تبلیغ</option>
-            <option value="mods" data-i18n="subjMods">پشتیبانی مود و Add-on بدراک</option>
-            <option value="collab" data-i18n="subjCollab">همکاری یا پیشنهاد</option>
-          </select>
-        </div>
-
-        <div class="form-row">
-          <label for="ticketBodyInput" data-i18n="ticketBodyLabel">متن پیام</label>
-          <input id="ticketBodyInput" class="f-input" type="text" data-i18n-placeholder="ticketBodyPlaceholder" placeholder="توضیح کوتاه خود را بنویسید..." oninput="updateTicketPreview()">
-        </div>
-
-        <div class="order-preview" id="ticketPreviewBox"></div>
-
-        <div class="ticket-actions">
-          <button class="btn-ghost" type="button" onclick="copyTicketText()" data-i18n="copyTicketBtn">کپی پیام</button>
-          <a class="signin-btn" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" onclick="copyTicketText()" data-i18n="sendTicketRubika">
-            ارسال در روبیکا
-          </a>
-        </div>
+      <div class="support-banner-actions">
+        <a class="btn-primary-soft" href="support.html" data-i18n="goSupportPageBtn">ورود به صفحه پشتیبانی</a>
+        <a class="btn-ghost" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">ورود به بخش تبلیغات روبیکا</a>
       </div>
     </section>
 
@@ -1843,11 +1780,11 @@
 
       <article class="faq-item">
         <button class="faq-trigger" type="button" onclick="toggleFaq(this)" aria-expanded="false">
-          <span data-i18n="faq3Q">هزینه لینک اضافه چطور حساب می‌شود؟</span>
+          <span data-i18n="faq3Q">بخش پشتیبانی و ربات هوشمند کجا قرار دارد؟</span>
           <span class="faq-icon">+</span>
         </button>
         <div class="faq-panel" data-i18n="faq3A">
-          هر لینک اضافه بر اساس پلتفرم در محاسبه‌گر سفارش اضافه می‌شود (پیش‌فرض هر لینک اضافه ۲۰٬۰۰۰ تومان است) و جمع کل به‌صورت لحظه‌ای نمایش داده می‌شود.
+          ربات پاسخ‌گوی سریع و فرم ساخت پیام مستقیم به مدیریت در صفحه مستقل support.html قرار گرفته‌اند تا دسترسی به آن‌ها سریع‌تر و منظم‌تر باشد.
         </div>
       </article>
     </section>
@@ -1865,12 +1802,12 @@
         <div class="foot-col">
           <h4 data-i18n="quickAccess">دسترسی سریع</h4>
           <ul>
-            <li><a href="#home" data-i18n="navHome">خانه</a></li>
-            <li><a href="#content" data-i18n="navContent">مودها و محتوا</a></li>
-            <li><a href="#ads" data-i18n="navAds">تعرفه تبلیغات</a></li>
-            <li><a href="#payment" data-i18n="navPayment">راهنمای پرداخت</a></li>
-            <li><a href="#support" data-i18n="navSupport">پشتیبانی</a></li>
-            <li><a href="#faq" data-i18n="navFaq">سوالات متداول</a></li>
+            <li><a href="index.html#home" data-i18n="navHome">خانه</a></li>
+            <li><a href="index.html#content" data-i18n="navContent">مودها و محتوا</a></li>
+            <li><a href="index.html#ads" data-i18n="navAds">تعرفه تبلیغات</a></li>
+            <li><a href="index.html#payment" data-i18n="navPayment">راهنمای پرداخت</a></li>
+            <li><a href="support.html" data-i18n="navSupport">پشتیبانی</a></li>
+            <li><a href="index.html#faq" data-i18n="navFaq">سوالات متداول</a></li>
           </ul>
         </div>
         <div class="foot-col">
@@ -1878,6 +1815,7 @@
           <ul>
             <li><a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">کانال روبیکا</a></li>
             <li><a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">ورود به بخش تبلیغات روبیکا</a></li>
+            <li><a href="support.html" data-i18n="goSupportPageBtn">ورود به صفحه پشتیبانی</a></li>
           </ul>
         </div>
       </div>
@@ -1983,7 +1921,7 @@
         searchPlaceholder: 'جستجو در مودها، PvP، BedWars یا تبلیغات...',
         orderAdBtn: 'ثبت سفارش تبلیغ',
         joinChannel: 'کانال روبیکا',
-        supportBtn: 'ربات پشتیبانی',
+        supportBtn: 'صفحه پشتیبانی و ربات',
         contentSecTitle: 'دنیای <span>مودهای معین</span>',
         contentSecMeta: 'محتوای تخصصی موبایل (Bedrock)',
         filterAll: 'همه موارد',
@@ -2039,41 +1977,20 @@
         vaultDesc: 'پس از ثبت سفارش و تایید بنر، اطلاعات واریز به شما اعلام می‌شود',
         copyHandleBtn: 'کپی آیدی تبلیغات',
         openAdsSection: 'ورود به بخش تبلیغات روبیکا',
-        supportSecTitle: 'پشتیبانی و <span>ربات هوشمند</span>',
-        supportSecMeta: 'ربات سریع + ارتباط با مدیریت',
-        botTitle: 'ربات پشتیبانی معین',
-        botBadge: 'آماده پاسخ‌گویی',
-        qMods: 'نصب مود بدراک',
-        qAds: 'تعرفه تبلیغات',
-        qPayment: 'نحوه پرداخت',
-        qChannels: 'لینک‌های روبیکا',
-        botPlaceholder: 'سوال خود را از ربات بپرسید...',
-        botSendBtn: 'پرسش',
-        botWelcome: 'سلام! من ربات پشتیبانی معین هستم. درباره مودهای بدراک، تعرفه تبلیغات یا پرداخت بپرس یا روی دکمه‌های پایین بزن.',
-        botAnsMods: 'مودها و Add-onهای ماینکرفت موبایل (Bedrock) در کانال rubika.ir/Moein_x_karimi منتشر می‌شوند؛ پیش از ورود به دنیا، تنظیمات Experimental لازم را فعال کن.',
-        botAnsAds: 'پلن‌های تبلیغات از ۳ ساعت (۲۰٬۰۰۰ تومان) تا ویژه ۷ روز (۲۰۰٬۰۰۰ تومان) هستند و هر لینک اضافه بر اساس پلتفرم با پیش‌فرض ۲۰٬۰۰۰ تومان محاسبه می‌شود.',
-        botAnsPayment: 'پرداخت پس از تایید بنر توسط مدیریت و به‌صورت کارت‌به‌کارت انجام می‌شود. بخش تبلیغات: rubika.ir/Moeinx_ads',
-        botAnsChannels: 'کانال مود و محتوا: rubika.ir/Moein_x_karimi\nبخش تبلیغات و سفارش: rubika.ir/Moeinx_ads',
-        botAnsFallback: 'برای پاسخ مستقیم در این مورد، پیامتان را در کادر کناری بنویسید و در روبیکا به rubika.ir/Moeinx_ads بفرستید.',
-        ticketTitle: 'ارسال پیام مستقیم به مدیریت',
-        ticketDesc: 'برای تایید بنر، پیگیری سفارش یا سوال اختصاصی، پیام خود را آماده کنید و در روبیکا ارسال نمایید.',
-        ticketSubjectLabel: 'موضوع پیام',
-        subjAds: 'سفارش و تایید بنر تبلیغ',
-        subjMods: 'پشتیبانی مود و Add-on بدراک',
-        subjCollab: 'همکاری یا پیشنهاد',
-        ticketBodyLabel: 'متن پیام',
-        ticketBodyPlaceholder: 'توضیح کوتاه خود را بنویسید...',
-        copyTicketBtn: 'کپی پیام',
-        sendTicketRubika: 'ارسال در روبیکا',
-        copiedTicketMsg: 'متن پیام پشتیبانی کپی شد!',
+        supportBannerSecTitle: 'مرکز <span>پشتیبانی و ربات</span>',
+        supportBannerMeta: 'صفحه اختصاصی support.html',
+        supportBannerChip: 'ربات پاسخ‌گو + تیکت آماده روبیکا',
+        supportBannerTitle: 'ربات پشتیبانی و فرم ارسال پیام مستقیم به صفحه مستقل منتقل شد',
+        supportBannerDesc: 'برای پرسش سریع درباره مودهای بدراک، تعرفه تبلیغات یا ساخت پیام آماده جهت ارسال در روبیکا، وارد صفحه اختصاصی پشتیبانی شوید.',
+        goSupportPageBtn: 'ورود به صفحه پشتیبانی',
         faqSecTitle: 'سوالات <span>متداول</span>',
         faqSecMeta: 'پاسخ به پرتکرارترین پرسش‌ها',
         faq1Q: 'مودها و Add-onها برای چه نسخه‌ای از ماینکرفت هستند؟',
         faq1A: 'تمامی مودها، پک‌ها و Add-onها مخصوص نسخه ماینکرفت موبایل (Bedrock Edition) بررسی و معرفی می‌شوند و در هر پست سازگاری آن‌ها توضیح داده می‌شود.',
         faq2Q: 'سفارش تبلیغ و واریز وجه چگونه انجام می‌شود؟',
         faq2A: 'ابتدا پلن و لینک‌های اضافه را در فرم سفارش محاسبه کنید، متن آماده را کپی کرده و در روبیکا به بخش تبلیغات ارسال کنید؛ پس از تایید بنر، جزئیات واریز کارت‌به‌کارت به شما داده می‌شود.',
-        faq3Q: 'هزینه لینک اضافه چطور حساب می‌شود؟',
-        faq3A: 'هر لینک اضافه بر اساس پلتفرم در محاسبه‌گر سفارش اضافه می‌شود (پیش‌فرض هر لینک اضافه ۲۰٬۰۰۰ تومان است) و جمع کل به‌صورت لحظه‌ای نمایش داده می‌شود.',
+        faq3Q: 'بخش پشتیبانی و ربات هوشمند کجا قرار دارد؟',
+        faq3A: 'ربات پاسخ‌گوی سریع و فرم ساخت پیام مستقیم به مدیریت در صفحه مستقل support.html قرار گرفته‌اند تا دسترسی به آن‌ها سریع‌تر و منظم‌تر باشد.',
         footDesc: 'کامیونیتی تخصصی مود و Add-on ماینکرفت موبایل (Bedrock). همراه ما در روبیکا باشید.',
         quickAccess: 'دسترسی سریع',
         communityLinks: 'مسیرهای ارتباطی',
@@ -2113,7 +2030,7 @@
         searchPlaceholder: 'Search mods, PvP, BedWars, or ad durations...',
         orderAdBtn: 'Order an Ad',
         joinChannel: 'Rubika Channel',
-        supportBtn: 'Support Bot',
+        supportBtn: 'Support & Bot Page',
         contentSecTitle: '<span>MOEIN</span> Content Hub',
         contentSecMeta: 'Bedrock Mobile Edition',
         filterAll: 'All',
@@ -2169,41 +2086,20 @@
         vaultDesc: 'Payment details are provided once your order and banner are approved',
         copyHandleBtn: 'Copy Ads Handle',
         openAdsSection: 'Open Rubika Ads Desk',
-        supportSecTitle: 'Support & <span>Smart Bot</span>',
-        supportSecMeta: 'Quick Bot + Admin Desk',
-        botTitle: 'MOEIN Support Bot',
-        botBadge: 'Ready',
-        qMods: 'Bedrock Mods',
-        qAds: 'Ad Pricing',
-        qPayment: 'Payment Info',
-        qChannels: 'Rubika Links',
-        botPlaceholder: 'Ask the support bot...',
-        botSendBtn: 'Ask',
-        botWelcome: 'Hi! I am MOEIN Support Bot. Ask about Bedrock mods, ad rates, or payment—or tap a quick button below.',
-        botAnsMods: 'Bedrock mobile mods & add-ons are posted on rubika.ir/Moein_x_karimi. Enable required Experimental toggles before loading your world.',
-        botAnsAds: 'Ad plans run from 3 Hours (20,000 Toman) up to VIP 7 Days (200,000 Toman). Extra links start at 20,000 Toman by platform.',
-        botAnsPayment: 'Payments are card-to-card after admin banner approval. Ads desk: rubika.ir/Moeinx_ads',
-        botAnsChannels: 'Mods & Content: rubika.ir/Moein_x_karimi\nAds & Orders: rubika.ir/Moeinx_ads',
-        botAnsFallback: 'For custom help, write your note on the right and send it to rubika.ir/Moeinx_ads.',
-        ticketTitle: 'Direct Message to Admin',
-        ticketDesc: 'Need banner approval, order help, or direct support? Prepare your message and send it in Rubika.',
-        ticketSubjectLabel: 'Topic',
-        subjAds: 'Ad Order & Banner Approval',
-        subjMods: 'Bedrock Mod / Add-on Support',
-        subjCollab: 'Collaboration / Feedback',
-        ticketBodyLabel: 'Message',
-        ticketBodyPlaceholder: 'Write a short message...',
-        copyTicketBtn: 'Copy Message',
-        sendTicketRubika: 'Send in Rubika',
-        copiedTicketMsg: 'Support message copied!',
+        supportBannerSecTitle: 'Support & <span>Bot Center</span>',
+        supportBannerMeta: 'Dedicated support.html page',
+        supportBannerChip: 'Instant Bot + Ready Rubika Message',
+        supportBannerTitle: 'Support bot and direct admin message builder moved to a dedicated page',
+        supportBannerDesc: 'Open the standalone support page for quick answers on Bedrock mods, ad rates, or a ready message for Rubika.',
+        goSupportPageBtn: 'Open Support Page',
         faqSecTitle: 'Frequently Asked <span>Questions</span>',
         faqSecMeta: 'Quick answers for creators & advertisers',
         faq1Q: 'Which Minecraft edition are the mods and add-ons for?',
         faq1A: 'All mods, packs, and add-ons focus on Minecraft Bedrock Mobile Edition, with compatibility details noted in each post.',
         faq2Q: 'How do ad booking and payment work?',
         faq2A: 'Calculate your plan and extra links in the order modal, copy the order summary, and send it to Rubika ads management. Payment details are shared once your banner is approved.',
-        faq3Q: 'How are extra links priced?',
-        faq3A: 'Extra links are calculated by platform (default 20,000 Toman per link) and added automatically to your payable total.',
+        faq3Q: 'Where did the support bot and direct message form go?',
+        faq3A: 'They now live on their own dedicated support.html page for faster access and a cleaner home page.',
         footDesc: 'Specialized Minecraft Bedrock mobile mods & add-ons community on Rubika.',
         quickAccess: 'Quick Links',
         communityLinks: 'Channels',
@@ -2230,91 +2126,6 @@
     let currentLang = 'fa';
     let currentCategory = 'all';
     let extraLinks = [];
-    let botHistory = [];
-
-    function appendBotMessage(text, sender = 'bot') {
-      const box = document.getElementById('botMessages');
-      const div = document.createElement('div');
-      div.className = `msg ${sender === 'user' ? 'msg-user' : 'msg-bot'}`;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function initBotChat() {
-      const box = document.getElementById('botMessages');
-      box.innerHTML = '';
-      if (!botHistory.length) {
-        botHistory.push({ type: 'welcome' });
-      }
-      botHistory.forEach((item) => {
-        if (item.type === 'welcome') {
-          appendBotMessage(i18n[currentLang].botWelcome, 'bot');
-        } else if (item.type === 'user') {
-          appendBotMessage(item.text, 'user');
-        } else if (item.type === 'botKey') {
-          appendBotMessage(i18n[currentLang][item.key], 'bot');
-        }
-      });
-    }
-
-    function getBotReplyKey(query) {
-      const q = query.toLowerCase();
-      if (q.includes('مود') || q.includes('بدراک') || q.includes('mod') || q.includes('bedrock') || q.includes('add-on') || q.includes('نصب')) {
-        return 'botAnsMods';
-      }
-      if (q.includes('تبلیغ') || q.includes('تعرفه') || q.includes('قیمت') || q.includes('ad') || q.includes('price') || q.includes('ساعت') || q.includes('روز')) {
-        return 'botAnsAds';
-      }
-      if (q.includes('پرداخت') || q.includes('کارت') || q.includes('واریز') || q.includes('payment') || q.includes('card')) {
-        return 'botAnsPayment';
-      }
-      if (q.includes('روبیکا') || q.includes('کانال') || q.includes('لینک') || q.includes('rubika') || q.includes('channel')) {
-        return 'botAnsChannels';
-      }
-      return 'botAnsFallback';
-    }
-
-    function sendBotPrompt(topic) {
-      const dict = i18n[currentLang];
-      const map = {
-        mods: { label: dict.qMods, ans: 'botAnsMods' },
-        ads: { label: dict.qAds, ans: 'botAnsAds' },
-        payment: { label: dict.qPayment, ans: 'botAnsPayment' },
-        channels: { label: dict.qChannels, ans: 'botAnsChannels' }
-      };
-      const entry = map[topic] || { label: topic, ans: 'botAnsFallback' };
-      botHistory.push({ type: 'user', text: entry.label });
-      botHistory.push({ type: 'botKey', key: entry.ans });
-      appendBotMessage(entry.label, 'user');
-      appendBotMessage(dict[entry.ans], 'bot');
-    }
-
-    function handleBotSubmit() {
-      const input = document.getElementById('botUserInput');
-      const val = input.value.trim();
-      if (!val) return;
-      input.value = '';
-      const replyKey = getBotReplyKey(val);
-      botHistory.push({ type: 'user', text: val });
-      botHistory.push({ type: 'botKey', key: replyKey });
-      appendBotMessage(val, 'user');
-      appendBotMessage(i18n[currentLang][replyKey], 'bot');
-    }
-
-    function updateTicketPreview() {
-      const subjSelect = document.getElementById('ticketSubject');
-      const subjText = subjSelect.options[subjSelect.selectedIndex]?.textContent || '';
-      const body = document.getElementById('ticketBodyInput').value.trim() || (currentLang === 'fa' ? 'درخواست پشتیبانی از مدیریت' : 'Requesting admin support');
-      document.getElementById('ticketPreviewBox').textContent = currentLang === 'fa'
-        ? `پیام پشتیبانی معین:\n• موضوع: ${subjText}\n• متن: ${body}\n• مقصد: rubika.ir/Moeinx_ads`
-        : `MOEIN Support Message:\n• Topic: ${subjText}\n• Message: ${body}\n• Desk: rubika.ir/Moeinx_ads`;
-    }
-
-    function copyTicketText() {
-      const text = document.getElementById('ticketPreviewBox').textContent;
-      copyTextValue(text, i18n[currentLang].copiedTicketMsg);
-    }
 
     function populateSelects(selectedPlanValue = null) {
       const planSelect = document.getElementById('planSelect');
@@ -2377,8 +2188,6 @@
       populateSelects();
       renderExtraLinks();
       updateOrderCalculation();
-      initBotChat();
-      updateTicketPreview();
     }
 
     function toggleLanguage() {
