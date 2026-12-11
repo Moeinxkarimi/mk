@@ -1448,7 +1448,10 @@
         transition: none !important;
       }
     }
-  </style>
+  
+/* MOEIN multi-page topic hub */
+.topic-hub{margin:34px 0;padding:26px;border:1px solid rgba(255,90,100,.2);border-radius:28px;background:linear-gradient(145deg,rgba(36,10,15,.82),rgba(15,8,10,.88));box-shadow:0 22px 55px -35px rgba(226,34,43,.55)}.topic-hub-head{text-align:center;margin:0 auto 20px;max-width:650px}.topic-hub-head h2{margin:0 0 6px;font-size:1.45rem}.topic-hub-head h2 span{color:var(--red-glow)}.topic-hub-head p{margin:0;color:var(--text-mid);font-size:.9rem}.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.topic-card{display:block;padding:18px;border-radius:18px;border:1px solid rgba(255,90,100,.17);background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s,background .2s}.topic-card:hover{transform:translateY(-4px);border-color:rgba(255,59,69,.6);background:rgba(255,59,69,.08)}.topic-card strong{display:block;margin-bottom:5px;color:#fff}.topic-card span{display:block;color:var(--text-mid);font-size:.82rem;line-height:1.8}.topic-card i{display:block;margin-top:10px;color:var(--red-glow);font-style:normal;font-size:.8rem;font-weight:700}
+</style>
 </head>
 <body>
   <div class="scroll-progress-wrap" aria-hidden="true">
@@ -1485,6 +1488,8 @@
         <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
         <a class="nav-btn" href="#support" data-i18n="navSupport">پشتیبانی</a>
         <a class="nav-btn" href="#faq" data-i18n="navFaq">سوالات متداول</a>
+      <a class="nav-btn" href="#topicPages">صفحات تخصصی</a>
+        <a class="nav-btn" href="#topicPages">صفحات تخصصی</a>
       </div>
       <div class="nav-actions">
         <button class="lang-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="تغییر زبان">
@@ -1901,6 +1906,18 @@
           هر لینک اضافه بر اساس پلتفرم در محاسبه‌گر سفارش اضافه می‌شود (پیش‌فرض هر لینک اضافه ۲۰٬۰۰۰ تومان است) و جمع کل به‌صورت لحظه‌ای نمایش داده می‌شود.
         </div>
       </article>
+    </section>
+
+
+    <section class="topic-hub" id="topicPages" aria-labelledby="topicPagesTitle">
+      <div class="topic-hub-head"><h2 id="topicPagesTitle">بخش‌های تخصصی <span>MOEIN</span></h2><p>برای پیدا کردن آموزش‌ها و مطالب ماینکرفت، وارد صفحه تخصصی هر موضوع شو.</p></div>
+      <div class="topic-grid">
+      <a class="topic-card" href="/mods/"><strong>مودهای ماینکرفت</strong><span>معرفی مودها، کاربردها و نکات سازگاری با Bedrock.</span><i>مشاهده صفحه ←</i></a>
+      <a class="topic-card" href="/addons/"><strong>Add-onها</strong><span>آشنایی با Resource Pack و Behavior Pack.</span><i>مشاهده صفحه ←</i></a>
+      <a class="topic-card" href="/guides/"><strong>آموزش نصب</strong><span>مراحل واردکردن و فعال‌کردن بسته‌ها در موبایل.</span><i>مشاهده صفحه ←</i></a>
+      <a class="topic-card" href="/fps/"><strong>بهینه‌سازی FPS</strong><span>تنظیمات سبک‌تر و راهکارهای روان‌تر شدن بازی.</span><i>مشاهده صفحه ←</i></a>
+      <a class="topic-card" href="/pvp/"><strong>PvP و BedWars</strong><span>مطالب گیمینگ، نکات بازی رقابتی و کلیپ‌ها.</span><i>مشاهده صفحه ←</i></a>
+      </div>
     </section>
 
     <!-- Footer -->
