@@ -62,10 +62,12 @@
 
     .scroll-progress-bar {
       height: 100%;
-      width: 0%;
+      width: 100%;
       background: linear-gradient(90deg, var(--red-2), var(--red-glow));
       box-shadow: 0 0 12px var(--red-glow);
-      transition: width .12s linear;
+      transform: scaleX(0);
+      transform-origin: right center;
+      will-change: transform;
     }
 
     /* Grid Background */
@@ -646,20 +648,11 @@
       background: linear-gradient(180deg, rgba(30, 14, 16, .92), rgba(14, 8, 9, .96));
       border: 1px solid var(--panel-border);
       box-shadow: var(--panel-shadow);
-      transition: transform .35s ease, border-color .3s ease;
+      transition: transform .22s ease, border-color .22s ease;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      animation: cardGentleFloat 6.5s ease-in-out infinite;
-    }
-
-    .card:nth-child(2n) { animation-delay: -2s; }
-    .card:nth-child(3n) { animation-delay: -4s; }
-
-    @keyframes cardGentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
     }
 
     .card:hover {
@@ -1004,8 +997,7 @@
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid rgba(255, 85, 95, .32);
-      background: rgba(26, 11, 14, .85);
-      color: var(--text-mid);
+      background: rgba(26, 11, 14, .85);      color: var(--text-mid);
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
@@ -1157,6 +1149,7 @@
     }
 
     .modal-overlay.active { display: flex; }
+    body.modal-open { overflow: hidden; }
 
     .modal-box {
       width: 100%;
@@ -1428,10 +1421,23 @@
       footer { padding: 26px 20px 0; border-radius: 28px; }
     }
 
+    @media (max-width: 860px) {
+      /* Keep mobile scrolling smooth on devices with limited graphics power. */
+      .navbar, .glass, .btn-ghost, footer, .modal-overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .floating-layer { display: none; }
+      .bgc i { animation: none !important; }
+      .scroll-progress-bar { box-shadow: none; }
+    }
+
     @media (max-width: 480px) {
       .grid { grid-template-columns: 1fr; }
       .foot-top { grid-template-columns: 1fr; }
       .bot-input-row { flex-direction: column; }
+      .hero { box-shadow: 0 18px 42px -28px rgba(226, 34, 43, .55); }
+      .card, .payment-panel, .support-panel, .faq-item { box-shadow: 0 10px 28px -18px rgba(180, 15, 25, .55); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1482,7 +1488,7 @@
         <button class="lang-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="تغییر زبان">
           🌐 <span id="langBtnLabel">EN</span>
         </button>
-        <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="منو">☰</button>
+        <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="منو" aria-expanded="false" aria-controls="mobileMenu">☰</button>
         <a class="signin-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">
           کانال روبیکا
         </a>
@@ -1990,8 +1996,7 @@
       <div class="form-row">
         <label data-i18n="extraLinkLabel">افزودن لینک اضافه بر اساس پلتفرم (پیش‌فرض ۲۰٬۰۰۰ تومان)</label>
         <div class="link-adder">
-          <select id="platformSelect" class="f-input"></select>
-          <input id="extraLinkInput" class="f-input" type="text" data-i18n-placeholder="linkPlaceholder" placeholder="لینک یا آیدی مقصد...">
+          <select id="platformSelect" class="f-input"></select>          <input id="extraLinkInput" class="f-input" type="text" data-i18n-placeholder="linkPlaceholder" placeholder="لینک یا آیدی مقصد...">
           <button class="signin-btn" type="button" onclick="addExtraLink()" data-i18n="addLinkBtn">+ افزودن لینک</button>
         </div>
         <div class="added-pills" id="addedLinksList"></div>
@@ -2467,9 +2472,16 @@
     // Mobile Menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
-    if (mobileMenuBtn) {
+    if (mobileMenuBtn && mobileMenu) {
       mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('open');
+        const isOpen = mobileMenu.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      mobileMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
       });
     }
 
@@ -2481,11 +2493,12 @@
     function filterCards() {
       const q = (searchInput.value || '').trim().toLowerCase();
       searchableCards.forEach((card) => {
+        const isContentCard = Boolean(card.dataset.category);
         const cardCat = card.dataset.category;
-        const matchesCat = !cardCat || currentCategory === 'all' || cardCat === currentCategory;
+        const matchesCat = !isContentCard || currentCategory === 'all' || cardCat === currentCategory;
         const text = ((card.dataset.search || '') + ' ' + card.textContent).toLowerCase();
         const matchesSearch = !q || text.includes(q);
-        card.style.display = matchesCat && matchesSearch ? '' : 'none';
+        card.hidden = !(matchesCat && matchesSearch);
       });
     }
 
@@ -2510,14 +2523,23 @@
     const scrollProgressBar = document.getElementById('scrollProgressBar');
     const backToTopBtn = document.getElementById('backToTopBtn');
 
+    let scrollFramePending = false;
+    function updateScrollUI() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      if (scrollProgressBar) scrollProgressBar.style.transform = `scaleX(${pct})`;
+      if (backToTopBtn) backToTopBtn.classList.toggle('visible', scrollTop > 360);
+      scrollFramePending = false;
+    }
+
     window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      if (scrollProgressBar) scrollProgressBar.style.width = `${pct}%`;
-      if (backToTopBtn) {
-        backToTopBtn.classList.toggle('visible', window.scrollY > 360);
-      }
+      if (scrollFramePending) return;
+      scrollFramePending = true;
+      window.requestAnimationFrame(updateScrollUI);
     }, { passive: true });
+    window.addEventListener('resize', updateScrollUI, { passive: true });
+    updateScrollUI();
 
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2532,11 +2554,26 @@
       window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    function copyTextValue(val, message) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => showToast(message));
-      } else {
+    async function copyTextValue(val, message) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(val);
+        } else {
+          const helper = document.createElement('textarea');
+          helper.value = val;
+          helper.setAttribute('readonly', '');
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          helper.style.pointerEvents = 'none';
+          document.body.appendChild(helper);
+          helper.select();
+          const copied = document.execCommand('copy');
+          helper.remove();
+          if (!copied) throw new Error('Clipboard copy was not available');
+        }
         showToast(message);
+      } catch (error) {
+        showToast(currentLang === 'fa' ? 'کپی انجام نشد؛ متن را دستی انتخاب کنید.' : 'Copy failed. Please select and copy the text manually.');
       }
     }
 
@@ -2544,12 +2581,21 @@
     function openOrderModal(planPrice) {
       populateSelects(Number(planPrice));
       document.getElementById('orderModal').classList.add('active');
+      document.body.classList.add('modal-open');
       updateOrderCalculation();
+      document.getElementById('modalTitle')?.focus?.();
     }
 
     function closeOrderModal() {
       document.getElementById('orderModal').classList.remove('active');
+      document.body.classList.remove('modal-open');
     }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.getElementById('orderModal').classList.contains('active')) {
+        closeOrderModal();
+      }
+    });
 
     document.getElementById('orderModal').addEventListener('click', (e) => {
       if (e.target.id === 'orderModal') closeOrderModal();
@@ -2561,10 +2607,20 @@
       const url = urlInput.value.trim();
       if (!url) {
         showToast(currentLang === 'fa' ? 'لطفاً لینک یا آیدی را وارد کنید.' : 'Please enter a link or handle.');
+        urlInput.focus();
+        return;
+      }
+      if (url.length > 500 || !platformVal.includes('|')) {
+        showToast(currentLang === 'fa' ? 'لینک بیش از حد طولانی یا پلتفرم نامعتبر است.' : 'The link is too long or the platform is invalid.');
         return;
       }
       const [platformId, priceStr] = platformVal.split('|');
-      extraLinks.push({ platformId, price: Number(priceStr), url });
+      const linkPrice = Number(priceStr);
+      if (!platformData.some((platform) => platform.id === platformId) || !Number.isFinite(linkPrice)) {
+        showToast(currentLang === 'fa' ? 'پلتفرم انتخاب‌شده معتبر نیست.' : 'The selected platform is invalid.');
+        return;
+      }
+      extraLinks.push({ platformId, price: linkPrice, url });
       urlInput.value = '';
       renderExtraLinks();
       updateOrderCalculation();
@@ -2584,7 +2640,17 @@
         const label = getPlatformLabel(item.platformId);
         const pill = document.createElement('span');
         pill.className = 'added-pill';
-        pill.innerHTML = `<span>${label}: ${item.url} (+${Number(item.price).toLocaleString(locale)})</span><button type="button" onclick="removeExtraLink(${idx})" aria-label="Remove">×</button>`;
+
+        const description = document.createElement('span');
+        description.textContent = `${label}: ${item.url} (+${Number(item.price).toLocaleString(locale)})`;
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.textContent = '×';
+        removeButton.setAttribute('aria-label', currentLang === 'fa' ? 'حذف لینک' : 'Remove link');
+        removeButton.addEventListener('click', () => removeExtraLink(idx));
+
+        pill.append(description, removeButton);
         container.appendChild(pill);
       });
     }
