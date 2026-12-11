@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://moeinxkarimi.github.io/mk/</loc>
-  </url>
+  <url><loc>https://moeinxkarimi.github.io/mk/</loc></url>
+  <url><loc>https://moeinxkarimi.github.io/mk/mods/</loc></url>
+  <url><loc>https://moeinxkarimi.github.io/mk/addons/</loc></url>
+  <url><loc>https://moeinxkarimi.github.io/mk/guides/</loc></url>
+  <url><loc>https://moeinxkarimi.github.io/mk/fps/</loc></url>
+  <url><loc>https://moeinxkarimi.github.io/mk/pvp/</loc></url>
 </urlset>
