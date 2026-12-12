@@ -767,6 +767,7 @@
       position: absolute;
       inset: 0;
       background-image:
+        linear-gradient(0deg, rgba(4, 4, 7, .94) 0%, rgba(4, 4, 7, .10) 78%),
         linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
       background-size: 16px 16px;
@@ -792,6 +793,35 @@
     .card:hover .card-media::before {
       transform: rotate(35deg) translateX(65%);
       background: linear-gradient(90deg, transparent, rgba(255, 90, 100, .25), transparent);
+    }
+
+    .card-media .plan-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform .45s ease;
+    }
+
+    .card:hover .card-media .plan-photo {
+      transform: scale(1.06);
+    }
+
+    .card-media .media-kicker {
+      position: absolute;
+      bottom: 43px;
+      z-index: 3;
+      color: #ffd5d8;
+      text-shadow: 0 2px 10px #000;
+    }
+
+    .card-media .media-main {
+      position: absolute;
+      bottom: 13px;
+      z-index: 3;
+      text-shadow: 0 2px 12px #000;
     }
 
     .media-svg {
@@ -1876,7 +1906,7 @@
       <article class="card searchable-card" data-search="۳ ساعت ۲۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
-            <img class="media-svg" src="data:image/svg+xml,%3Csvg%20class%3D%22media-svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2234%22%20r%3D%2218%22%20fill%3D%22%23290a0e%22%20stroke%3D%22%23ff5c66%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M32%2023V34L39%2038%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="تصویر گرافیکی محتوای ماینکرفت" width="64" height="64" loading="lazy" decoding="async">
+            <img class="plan-photo" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85" alt="فضای رقابتی بازی و تبلیغات سه ساعته" loading="lazy" decoding="async">
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p1Duration">۳ ساعت</span>
           </div>
@@ -1892,7 +1922,7 @@
       <article class="card searchable-card" data-search="۶ ساعت ۳۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
-            <img class="media-svg" src="data:image/svg+xml,%3Csvg%20class%3D%22media-svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2234%22%20r%3D%2218%22%20fill%3D%22%23290a0e%22%20stroke%3D%22%23ff5c66%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M32%2022V34L41%2034%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2234%22%20r%3D%222.8%22%20fill%3D%22%23ff3b45%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="تصویر گرافیکی محتوای ماینکرفت" width="64" height="64" loading="lazy" decoding="async">
+            <img class="plan-photo" src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=85" alt="تصویر تجهیزات بازی برای تبلیغات شش ساعته" loading="lazy" decoding="async">
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p2Duration">۶ ساعت</span>
           </div>
@@ -1908,7 +1938,7 @@
       <article class="card searchable-card" data-search="۱۰ ساعت ۶۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
-            <img class="media-svg" src="data:image/svg+xml,%3Csvg%20class%3D%22media-svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%2235%2C10%2018%2C35%2031%2C35%2028%2C54%2046%2C28%2033%2C28%22%20fill%3D%22%23ff3b45%22%20stroke%3D%22%23ffe0e2%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="تصویر گرافیکی محتوای ماینکرفت" width="64" height="64" loading="lazy" decoding="async">
+            <img class="plan-photo" src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1200&q=85" alt="فضای گیمینگ برای تبلیغات ده ساعته" loading="lazy" decoding="async">
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p3Duration">۱۰ ساعت</span>
           </div>
@@ -1924,7 +1954,7 @@
       <article class="card searchable-card" data-search="۲۴ ساعت ۱۰۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
-            <img class="media-svg" src="data:image/svg+xml,%3Csvg%20class%3D%22media-svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M32%2011L38%2024L52%2026L42%2036L44%2050L32%2043L20%2050L22%2036L12%2026L26%2024L32%2011Z%22%20fill%3D%22%23ff3b45%22%20fill-opacity%3D%220.88%22%20stroke%3D%22%23ffe0e2%22%20stroke-width%3D%221.7%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="تصویر گرافیکی محتوای ماینکرفت" width="64" height="64" loading="lazy" decoding="async">
+            <img class="plan-photo" src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85" alt="ستاپ گیمینگ برای تبلیغات بیست و چهار ساعته" loading="lazy" decoding="async">
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p4Duration">۲۴ ساعت</span>
           </div>
@@ -1940,7 +1970,7 @@
       <article class="card searchable-card" data-search="۴۸ ساعت ۱۵۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
-            <img class="media-svg" src="data:image/svg+xml,%3Csvg%20class%3D%22media-svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%2232%2C10%2052%2C30%2032%2C54%2012%2C30%22%20fill%3D%22%23ff3b45%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpolygon%20points%3D%2232%2C18%2044%2C30%2032%2C45%2020%2C30%22%20fill%3D%22%238c0f18%22%20stroke%3D%22%23ffb3b8%22%20stroke-width%3D%221.3%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="تصویر گرافیکی محتوای ماینکرفت" width="64" height="64" loading="lazy" decoding="async">
+            <img class="plan-photo" src="https://images.unsplash.com/photo-1580327344181-c1163234e5a0?auto=format&fit=crop&w=1200&q=85" alt="فضای بازی برای تبلیغات چهل و هشت ساعته" loading="lazy" decoding="async">
             <span class="media-kicker">DURATION</span>
             <span class="media-main" data-i18n="p5Duration">۴۸ ساعت</span>
           </div>
@@ -1956,7 +1986,7 @@
       <article class="card vip-card searchable-card" data-search="ویژه ۷ روز ۲۰۰ هزار تومان تبلیغات">
         <div>
           <div class="card-media">
-            <img class="media-svg" src="data:image/svg+xml,%3Csvg%20class%3D%22media-svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M12%2044L16%2021L27%2031L32%2015L37%2031L48%2021L52%2044H12Z%22%20fill%3D%22%23ff3b45%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Crect%20x%3D%2212%22%20y%3D%2247%22%20width%3D%2240%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23ffb3b8%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E" alt="تصویر گرافیکی محتوای ماینکرفت" width="64" height="64" loading="lazy" decoding="async">
+            <img class="plan-photo" src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=1200&q=85" alt="تصویر ویژه برای تبلیغات هفت روزه" loading="lazy" decoding="async">
             <span class="media-kicker" data-i18n="vipBadge">ویژه 👇🏻</span>
             <span class="media-main" data-i18n="p6Duration">۷ روز</span>
           </div>
