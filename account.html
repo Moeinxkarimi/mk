@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0708">
+  <title>حساب کاربری و کیف پول | MOEIN</title>
+  <meta name="description" content="ورود، ثبت‌نام و مدیریت کیف پول حساب MOEIN.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0708;--panel:rgba(24,12,13,.9);--border:rgba(255,90,90,.22);--red:#ff3b45;--text:#f7ecec;--muted:#cfa9ab;font-family:Vazirmatn,sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 850px 460px at 50% -10%,rgba(196,20,31,.28),transparent 65%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif;line-height:1.8}
+    a{color:inherit;text-decoration:none}.shell{width:min(980px,calc(100% - 28px));margin:28px auto 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.brand{font-weight:900;font-size:1.25rem;letter-spacing:.5px}.brand span{color:var(--red)}.back{border:1px solid var(--border);border-radius:999px;padding:8px 14px;color:var(--muted);font-size:.85rem}
+    .hero{padding:26px;border:1px solid var(--border);border-radius:26px;background:linear-gradient(145deg,rgba(45,12,17,.88),rgba(15,8,10,.94));box-shadow:0 24px 70px -38px rgba(226,34,43,.7);margin-bottom:18px}.eyebrow{color:var(--red);font-size:.78rem;font-weight:800;letter-spacing:1px}.hero h1{margin:4px 0;font-size:clamp(1.5rem,4vw,2.1rem)}.hero p{margin:0;color:var(--muted);font-size:.92rem}
+    .panel{border:1px solid var(--border);border-radius:22px;background:var(--panel);padding:22px;box-shadow:0 18px 48px -34px rgba(226,34,43,.6);margin-bottom:16px}.panel h2{margin:0 0 14px;font-size:1.15rem}.tabs{display:flex;gap:8px;margin-bottom:18px}.tab,.btn{border:1px solid var(--border);border-radius:12px;padding:10px 15px;background:rgba(255,255,255,.035);color:var(--text);font:700 .88rem Vazirmatn,sans-serif;cursor:pointer}.tab.active,.btn.primary{background:linear-gradient(180deg,#e2222b,#a90e18);border-color:#ff5962;color:white}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:.85rem;font-weight:700}.field input,.field textarea{width:100%;border:1px solid var(--border);border-radius:12px;padding:12px 13px;background:rgba(5,3,4,.65);color:white;font:inherit;outline:none}.field input:focus,.field textarea:focus{border-color:var(--red)}.field textarea{min-height:82px;resize:vertical}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px}.btn:disabled{opacity:.55;cursor:not-allowed}.muted{color:var(--muted);font-size:.83rem}.notice{padding:11px 13px;border:1px solid var(--border);border-radius:12px;color:var(--muted);font-size:.84rem;margin-top:12px;white-space:pre-wrap}.notice.error{border-color:rgba(255,100,100,.55);color:#ffc1c4}.notice.success{border-color:rgba(90,200,130,.4);color:#b7efc7}.hidden{display:none!important}
+    .balance{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px;border-radius:18px;background:linear-gradient(110deg,rgba(255,59,69,.17),rgba(255,255,255,.025));border:1px solid rgba(255,90,100,.28)}.balance strong{display:block;color:var(--red);font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.5}.balance small{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.86rem}.row:last-child{border-bottom:0}.status{border-radius:999px;padding:3px 9px;font-size:.73rem;background:rgba(255,255,255,.07);color:var(--muted)}.status.approved{color:#b7efc7;background:rgba(50,170,90,.12)}.status.rejected{color:#ffc1c4;background:rgba(220,50,60,.12)}.status.pending{color:#ffe0a6;background:rgba(210,140,30,.12)}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-card{padding:13px;border:1px solid var(--border);border-radius:14px;margin:10px 0}.admin-card p{margin:4px 0;color:var(--muted);font-size:.82rem}footer{text-align:center;color:#8c6668;font-size:.78rem;margin-top:28px}
+    @media(max-width:680px){.grid{grid-template-columns:1fr}.panel{padding:17px}.hero{padding:21px}.shell{margin-top:16px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><a class="brand" href="./index.html">MOEIN<span>.</span></a><a class="back" href="./index.html">← بازگشت به سایت</a></header>
+    <section class="hero"><div class="eyebrow">MOEIN ACCOUNT CENTER</div><h1>حساب کاربری و کیف پول</h1><p>یک حساب برای همه خدمات فعلی و آینده MOEIN؛ موجودی فقط پس از بررسی مدیریت ثبت می‌شود.</p></section>
+
+    <section id="authPanel" class="panel">
+      <div class="tabs"><button class="tab active" id="loginTab" type="button">ورود</button><button class="tab" id="signupTab" type="button">ثبت‌نام</button></div>
+      <form id="authForm">
+        <div class="field" id="nameField"><label for="displayName">نام نمایشی</label><input id="displayName" autocomplete="name" maxlength="60" placeholder="نام شما"></div>
+        <div class="field"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></div>
+        <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="حداقل ۸ نویسه"></div>
+        <button class="btn primary" id="authSubmit" type="submit">ورود به حساب</button>
+        <button class="btn hidden" id="resetPassword" type="button">فراموشی رمز عبور</button>
+      </form>
+      <div id="authNotice" class="notice hidden" role="status" aria-live="polite"></div>
+      <p class="muted">برای امنیت حساب، رمز عبور فقط توسط سرویس احراز هویت Supabase مدیریت می‌شود؛ آن را در اختیار هیچ‌کس قرار نده.</p>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="panel">
+        <div class="balance"><div><small>موجودی قابل استفاده</small><strong id="balanceValue">— تومان</strong><small id="userEmail"></small></div><button class="btn" id="signOut" type="button">خروج از حساب</button></div>
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <h2>افزایش موجودی</h2>
+          <p class="muted">مبلغ را انتخاب کن، سپس مبلغ را کارت‌به‌کارت و رسید را در روبیکا برای مدیریت ارسال کن. موجودی پس از تأیید ثبت می‌شود.</p>
+          <form id="topupForm">
+            <div class="field"><label for="amount">مبلغ (تومان)</label><input id="amount" type="number" min="10000" max="100000000" step="1000" required placeholder="مثلاً ۵۰۰۰۰"></div>
+            <div class="field"><label for="topupNote">توضیح (اختیاری)</label><textarea id="topupNote" maxlength="500" placeholder="نام واریزکننده یا توضیح کوتاه؛ اطلاعات حساس کارت را وارد نکن."></textarea></div>
+            <button class="btn primary" id="topupSubmit" type="submit">ثبت درخواست شارژ</button>
+          </form>
+          <div id="topupNotice" class="notice hidden" role="status" aria-live="polite"></div>
+          <a id="rubikaReceiptLink" class="btn hidden" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener noreferrer">ارسال شناسه درخواست و رسید در روبیکا</a>
+        </section>
+        <section class="panel">
+          <h2>تاریخچه تراکنش‌ها</h2>
+          <div id="ledgerList" class="muted">برای مشاهده تراکنش‌ها وارد حساب شو.</div>
+        </section>
+      </div>
+      <section class="panel"><h2>درخواست‌های شارژ</h2><div id="topupList" class="muted">در حال بارگذاری…</div></section>
+      <section id="adminPanel" class="panel hidden"><h2>پنل مدیریت کیف پول</h2><p class="muted">فقط حساب‌هایی که در فهرست مدیران ثبت شده‌اند می‌توانند درخواست‌ها را بررسی کنند.</p><div id="adminList">در حال بارگذاری…</div></section>
+    </section>
+    <footer>MOEIN © — کیف پول واحد برای خدمات MOEIN</footer>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://vhltcmdutueedsbcqiqt.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_RBOxYUI-JYrgxGjDQBwQKw_LxFgdSaG';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    const $ = (id) => document.getElementById(id);
+    let mode = 'login';
+    let latestTopupId = null;
+
+    function notice(id, message, type = '') {
+      const el = $(id);
+      el.textContent = message;
+      el.className = 'notice' + (type ? ' ' + type : '');
+      el.classList.remove('hidden');
+    }
+    function clearNotice(id) { $(id).classList.add('hidden'); }
+    function money(value) { return Number(value || 0).toLocaleString('fa-IR') + ' تومان'; }
+    function setMode(next) {
+      mode = next;
+      $('loginTab').classList.toggle('active', mode === 'login');
+      $('signupTab').classList.toggle('active', mode === 'signup');
+      $('nameField').classList.toggle('hidden', mode !== 'signup');
+      $('authSubmit').textContent = mode === 'login' ? 'ورود به حساب' : 'ساخت حساب کاربری';
+      $('resetPassword').classList.toggle('hidden', mode !== 'login');
+      $('password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+      clearNotice('authNotice');
+    }
+    $('loginTab').addEventListener('click', () => setMode('login'));
+    $('signupTab').addEventListener('click', () => setMode('signup'));
+
+    $('authForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = $('email').value.trim();
+      const password = $('password').value;
+      const button = $('authSubmit');
+      button.disabled = true;
+      try {
+        if (mode === 'signup') {
+          const displayName = $('displayName').value.trim();
+          const { data, error } = await supabase.auth.signUp({
+            email, password,
+            options: { data: { display_name: displayName }, emailRedirectTo: location.href.split('#')[0] }
+          });
+          if (error) throw error;
+          if (!data.session) {
+            notice('authNotice', 'ثبت‌نام انجام شد. برای فعال‌سازی حساب، ایمیل تأیید را بررسی کن.', 'success');
+          } else {
+            notice('authNotice', 'حساب ساخته شد.', 'success');
+          }
+        } else {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        }
+      } catch (error) {
+        notice('authNotice', error.message || 'خطا در احراز هویت.', 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $('resetPassword').addEventListener('click', async () => {
+      const email = $('email').value.trim();
+      if (!email) return notice('authNotice', 'ابتدا ایمیل خود را وارد کن.', 'error');
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.href.split('#')[0] });
+      if (error) notice('authNotice', error.message, 'error');
+      else notice('authNotice', 'اگر این ایمیل حساب داشته باشد، لینک بازیابی برایش ارسال می‌شود.', 'success');
+    });
+
+    $('signOut').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      showSignedOut();
+    });
+
+    function showSignedOut() {
+      $('authPanel').classList.remove('hidden');
+      $('dashboard').classList.add('hidden');
+    }
+
+    async function loadWallet(session) {
+      $('authPanel').classList.add('hidden');
+      $('dashboard').classList.remove('hidden');
+      $('userEmail').textContent = session.user.email || '';
+      $('balanceValue').textContent = 'در حال بارگذاری…';
+      const [{ data: balance, error: balanceError }, { data: ledger, error: ledgerError }, { data: topups, error: topupsError }] = await Promise.all([
+        supabase.rpc('get_my_wallet_balance'),
+        supabase.from('wallet_ledger').select('id,amount_toman,entry_type,description,created_at').order('created_at', { ascending: false }).limit(25),
+        supabase.from('wallet_topups').select('id,amount_toman,status,note,admin_note,created_at').order('created_at', { ascending: false }).limit(25)
+      ]);
+      if (balanceError) $('balanceValue').textContent = 'خطا';
+      else $('balanceValue').textContent = money(balance);
+      $('ledgerList').innerHTML = '';
+      if (ledgerError || !ledger?.length) {
+        $('ledgerList').textContent = ledgerError ? 'تاریخچه فعلاً در دسترس نیست.' : 'هنوز تراکنشی ثبت نشده است.';
+      } else {
+        ledger.forEach((item) => {
+          const row = document.createElement('div'); row.className = 'row';
+          const label = document.createElement('span'); label.textContent = item.description + ' · ' + new Date(item.created_at).toLocaleDateString('fa-IR');
+          const amount = document.createElement('strong'); amount.textContent = (item.amount_toman > 0 ? '+' : '') + money(item.amount_toman);
+          row.append(label, amount); $('ledgerList').append(row);
+        });
+      }
+      $('topupList').innerHTML = '';
+      if (topupsError || !topups?.length) $('topupList').textContent = topupsError ? 'درخواست‌ها فعلاً در دسترس نیستند.' : 'هنوز درخواستی ثبت نکرده‌ای.';
+      else topups.forEach((item) => {
+        const row = document.createElement('div'); row.className = 'row';
+        const left = document.createElement('span'); left.textContent = money(item.amount_toman) + ' · ' + new Date(item.created_at).toLocaleDateString('fa-IR');
+        const right = document.createElement('span'); right.className = 'status ' + item.status;
+        right.textContent = item.status === 'pending' ? 'در انتظار بررسی' : item.status === 'approved' ? 'تأیید شده' : 'رد شده';
+        row.append(left, right); $('topupList').append(row);
+      });
+      await loadAdminPanel(session);
+    }
+
+    $('topupForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const amount = Number($('amount').value);
+      if (!Number.isSafeInteger(amount) || amount < 10000 || amount > 100000000) {
+        return notice('topupNotice', 'مبلغ باید بین ۱۰٬۰۰۰ تا ۱۰۰٬۰۰۰٬۰۰۰ تومان باشد.', 'error');
+      }
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return notice('topupNotice', 'ابتدا وارد حساب شو.', 'error');
+      $('topupSubmit').disabled = true;
+      try {
+        const { data, error } = await supabase.from('wallet_topups').insert({
+          user_id: user.id,
+          amount_toman: amount,
+          note: $('topupNote').value.trim() || 'رسید از طریق روبیکا ارسال می‌شود.'
+        }).select('id').single();
+        if (error) throw error;
+        latestTopupId = data.id;
+        const message = 'درخواست شارژ کیف پول MOEIN\nشناسه: ' + latestTopupId + '\nمبلغ: ' + money(amount) + '\nرسید پرداخت را برای بررسی ارسال می‌کنم.';
+        $('rubikaReceiptLink').href = 'https://rubika.ir/Moein_x_karimi1';
+        $('rubikaReceiptLink').classList.remove('hidden');
+        notice('topupNotice', 'درخواست ثبت شد. شناسه را همراه رسید پرداخت برای مدیریت در روبیکا بفرست:\n' + message, 'success');
+        $('topupForm').reset();
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) await loadWallet(session);
+      } catch (error) {
+        notice('topupNotice', error.message || 'ثبت درخواست ناموفق بود.', 'error');
+      } finally {
+        $('topupSubmit').disabled = false;
+      }
+    });
+
+    async function loadAdminPanel(session) {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/wallet-admin', {
+        headers: { 'Authorization': 'Bearer ' + session.access_token, 'apikey': SUPABASE_KEY }
+      });
+      if (response.status === 403 || response.status === 404) return;
+      if (!response.ok) return;
+      const result = await response.json();
+      $('adminPanel').classList.remove('hidden');
+      $('adminList').innerHTML = '';
+      if (!result.requests?.length) { $('adminList').textContent = 'درخواست معلقی وجود ندارد.'; return; }
+      result.requests.forEach((item) => {
+        const card = document.createElement('div'); card.className = 'admin-card';
+        const title = document.createElement('strong'); title.textContent = money(item.amount_toman) + ' · ' + item.user_id;
+        const note = document.createElement('p'); note.textContent = item.note || 'بدون توضیح';
+        const id = document.createElement('p'); id.textContent = 'شناسه: ' + item.id;
+        const actions = document.createElement('div'); actions.className = 'admin-actions';
+        const approve = document.createElement('button'); approve.className = 'btn primary'; approve.textContent = 'تأیید و شارژ';
+        const reject = document.createElement('button'); reject.className = 'btn'; reject.textContent = 'رد درخواست';
+        approve.addEventListener('click', () => reviewTopup(session, item.id, true));
+        reject.addEventListener('click', () => reviewTopup(session, item.id, false));
+        actions.append(approve, reject); card.append(title, note, id, actions); $('adminList').append(card);
+      });
+    }
+
+    async function reviewTopup(session, id, approve) {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/wallet-admin', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + session.access_token, 'apikey': SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topup_id: id, approve })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) return alert(result.error || 'بررسی درخواست انجام نشد.');
+      alert(approve ? 'درخواست تأیید و موجودی شارژ شد.' : 'درخواست رد شد.');
+      await loadWallet(session);
+    }
+
+    const { data: { session: initialSession } } = await supabase.auth.getSession();
+    if (initialSession) await loadWallet(initialSession);
+    supabase.auth.onAuthStateChange(async (event, session) => {
+      if (session && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED')) await loadWallet(session);
+      if (!session) showSignedOut();
+    });
+    setMode('login');
+  </script>
+</body>
+</html>
