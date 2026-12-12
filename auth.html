@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none}.shell{width:min(100%,470px)}.top{display:f
 <div class="field"><label for="password">رمز عبور</label><input id="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="حداقل ۸ نویسه"></div>
 <button class="submit" id="authSubmit" type="submit">ورود به حساب</button>
 </form>
-<div class="links"><button id="resetPassword" type="button">فراموشی رمز عبور</button><a href="./account.html#dashboard">رفتن به کیف پول</a></div>
+<div class="links"><button id="resetPassword" type="button">فراموشی رمز عبور</button><a href="./">بازگشت به سایت</a></div>
 <div id="authNotice" class="notice hidden" role="status" aria-live="polite"></div>
 <p class="muted">رمز عبور در این سایت ذخیره نمی‌شود؛ احراز هویت توسط Supabase انجام می‌شود. پس از ورود، کیف پول را جداگانه از بخش مربوطه باز کن.</p>
 </section>
@@ -50,7 +50,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const supabase=createClient('https://vhltcmdutueedsbcqiqt.supabase.co','sb_publishable_RBOxYUI-JYrgxGjDQBwQKw_LxFgdSaG');
 const $=id=>document.getElementById(id);
 const SITE='https://moeinxkarimi.github.io/mk/';
-const AUTH_REDIRECT=SITE+'account.html';
+const AUTH_REDIRECT=SITE;
 let mode=new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login';
 function notice(message,type=''){const el=$('authNotice');el.textContent=message;el.className='notice'+(type?' '+type:'');}
 function setMode(next){mode=next;const signup=mode==='signup';$('loginTab').classList.toggle('active',!signup);$('signupTab').classList.toggle('active',signup);$('nameField').classList.toggle('hidden',!signup);$('authSubmit').textContent=signup?'ساخت حساب کاربری':'ورود به حساب';$('resetPassword').classList.toggle('hidden',signup);$('password').autocomplete=signup?'new-password':'current-password';$('authNotice').classList.add('hidden');}
