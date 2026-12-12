@@ -297,6 +297,20 @@
       flex-shrink: 0;
     }
 
+    .token-balance {
+      display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;
+      padding:0 12px;border:1px solid rgba(255,90,100,.45);border-radius:999px;
+      background:rgba(255,59,69,.12);color:#ffd9dc;font:700 12px 'Vazirmatn',sans-serif;
+      white-space:nowrap;text-decoration:none;
+    }
+    .token-balance span { color:#ff6670; }
+    .auth-nav-btn {
+      display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;
+      border:1px solid rgba(255,90,100,.36);border-radius:999px;background:rgba(255,255,255,.035);
+      color:#fff;font:600 12px 'Vazirmatn',sans-serif;white-space:nowrap;text-decoration:none;
+    }
+    .auth-nav-primary { background:linear-gradient(180deg,var(--red-3),var(--red-2));border-color:transparent; }
+    .mobile-token { padding:9px 11px;color:#ffd9dc;font-weight:700;font-size:13px; }
     .signin-btn {
       display: inline-flex;
       align-items: center;
@@ -1511,13 +1525,16 @@
         <a class="nav-btn" href="#support" data-i18n="navSupport">پشتیبانی</a>
         <a class="nav-btn" href="#faq" data-i18n="navFaq">سوالات متداول</a>
         <a class="nav-btn" href="#topicPages">صفحات تخصصی</a>
-        <a class="nav-btn" href="./account.html">حساب کاربری</a>
+        <a class="nav-btn" href="./auth.html">ورود / ثبت‌نام</a>
       </div>
       <div class="nav-actions">
         <button class="lang-btn" id="langToggleBtn" type="button" onclick="toggleLanguage()" aria-label="تغییر زبان">
           🌐 <span id="langBtnLabel">EN</span>
         </button>
         <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="منو" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+        <a class="token-balance" href="./account.html#dashboard" aria-label="موجودی توکن: صفر"><span aria-hidden="true">◆</span> ۰ توکن</a>
+        <a class="auth-nav-btn" href="./auth.html?mode=login">ورود</a>
+        <a class="auth-nav-btn auth-nav-primary" href="./auth.html?mode=signup">ثبت‌نام</a>
         <a class="signin-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">
           کانال روبیکا
         </a>
@@ -1530,7 +1547,10 @@
       <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
       <a class="nav-btn" href="#support" data-i18n="navSupport">پشتیبانی</a>
       <a class="nav-btn" href="#faq" data-i18n="navFaq">سوالات متداول</a>
-      <a class="nav-btn" href="./account.html">حساب کاربری و کیف پول</a>
+      <a class="nav-btn" href="./auth.html?mode=login">ورود به حساب</a>
+      <a class="nav-btn" href="./auth.html?mode=signup">ثبت‌نام</a>
+      <a class="nav-btn" href="./account.html#dashboard">کیف پول و شارژ</a>
+      <div class="mobile-token">◆ موجودی توکن: ۰</div>
     </div>
   </header>
 
