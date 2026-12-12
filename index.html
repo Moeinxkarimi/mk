@@ -54,6 +54,8 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
+    [hidden] { display: none !important; }
+
     html, body {
       margin: 0;
       min-height: 100%;
@@ -191,6 +193,7 @@
       justify-content: space-between;
       gap: 10px;
       width: 100%;
+      max-width: 100%;
       min-width: 0;
       padding: 8px 14px;
       background: var(--panel-bg);
@@ -259,6 +262,7 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .lang-btn {
@@ -277,6 +281,7 @@
       white-space: nowrap;
       cursor: pointer;
       transition: .22s ease;
+      flex-shrink: 0;
     }
 
     .lang-btn:hover {
@@ -298,19 +303,52 @@
     }
 
     .token-balance {
-      display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;
-      padding:0 12px;border:1px solid rgba(255,90,100,.45);border-radius:999px;
-      background:rgba(255,59,69,.12);color:#ffd9dc;font:700 12px 'Vazirmatn',sans-serif;
-      white-space:nowrap;text-decoration:none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 90, 100, .45);
+      border-radius: 999px;
+      background: rgba(255, 59, 69, .12);
+      color: #ffd9dc;
+      font: 700 12px 'Vazirmatn', sans-serif;
+      white-space: nowrap;
+      text-decoration: none;
+      flex-shrink: 0;
     }
-    .token-balance span { color:#ff6670; }
+
+    .token-balance span { color: #ff6670; }
+
     .auth-nav-btn {
-      display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 11px;
-      border:1px solid rgba(255,90,100,.36);border-radius:999px;background:rgba(255,255,255,.035);
-      color:#fff;font:600 12px 'Vazirmatn',sans-serif;white-space:nowrap;text-decoration:none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 11px;
+      border: 1px solid rgba(255, 90, 100, .36);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .035);
+      color: #fff;
+      font: 600 12px 'Vazirmatn', sans-serif;
+      white-space: nowrap;
+      text-decoration: none;
+      flex-shrink: 0;
     }
-    .auth-nav-primary { background:linear-gradient(180deg,var(--red-3),var(--red-2));border-color:transparent; }
-    .mobile-token { padding:9px 11px;color:#ffd9dc;font-weight:700;font-size:13px; }
+
+    .auth-nav-primary {
+      background: linear-gradient(180deg, var(--red-3), var(--red-2));
+      border-color: transparent;
+    }
+
+    .mobile-token {
+      padding: 9px 11px;
+      color: #ffd9dc;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
     .signin-btn {
       display: inline-flex;
       align-items: center;
@@ -327,6 +365,7 @@
       white-space: nowrap;
       cursor: pointer;
       transition: .22s ease;
+      flex-shrink: 0;
     }
 
     .signin-btn:hover {
@@ -452,6 +491,7 @@
       justify-content: center;
       gap: 8px;
       margin-bottom: 6px;
+      flex-wrap: wrap;
     }
 
     .floating-crest {
@@ -654,6 +694,7 @@
     .rate-chip {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       padding: 7px 15px;
       border-radius: 999px;
@@ -691,6 +732,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .card:hover {
@@ -757,6 +799,8 @@
       z-index: 2;
       width: 54px;
       height: 54px;
+      max-width: 100%;
+      display: block;
       filter: drop-shadow(0 6px 14px rgba(255, 59, 69, .45));
       transition: transform .35s ease;
     }
@@ -815,6 +859,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-top: auto;
+      flex-wrap: wrap;
     }
 
     .chip {
@@ -825,6 +870,7 @@
       background: rgba(255, 59, 69, .15);
       border: 1px solid rgba(255, 59, 69, .28);
       color: #ffc2c6;
+      white-space: nowrap;
     }
 
     .card-link-btn {
@@ -965,6 +1011,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .bot-header {
@@ -974,6 +1021,7 @@
       gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--divider);
+      flex-wrap: wrap;
     }
 
     .bot-status {
@@ -1009,6 +1057,7 @@
       line-height: 1.7;
       max-width: 92%;
       white-space: pre-line;
+      overflow-wrap: anywhere;
     }
 
     .msg-bot {
@@ -1035,7 +1084,8 @@
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid rgba(255, 85, 95, .32);
-      background: rgba(26, 11, 14, .85);      color: var(--text-mid);
+      background: rgba(26, 11, 14, .85);
+      color: var(--text-mid);
       font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
@@ -1053,11 +1103,17 @@
       gap: 8px;
     }
 
+    .bot-input-row .f-input {
+      min-width: 0;
+      flex: 1;
+    }
+
     .ticket-box {
       border-radius: 20px;
       padding: 18px;
       background: rgba(12, 5, 7, .75);
       border: 1px solid var(--panel-border);
+      min-width: 0;
     }
 
     .ticket-box h3 {
@@ -1127,11 +1183,10 @@
 
     .faq-panel {
       display: none;
-      padding: 0 20px 16px;
+      padding: 12px 20px 16px;
       color: var(--text-mid);
       font-size: 0.88rem;
       border-top: 1px solid rgba(255, 255, 255, .05);
-      padding-top: 12px;
     }
 
     .faq-item.open .faq-panel {
@@ -1259,6 +1314,8 @@
       background: rgba(255, 59, 69, .14);
       border: 1px solid rgba(255, 59, 69, .32);
       font-size: 0.8rem;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .added-pill button {
@@ -1270,6 +1327,7 @@
       border-radius: 50%;
       cursor: pointer;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .summary-card {
@@ -1284,12 +1342,14 @@
     .summary-line {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 6px;
     }
 
     .summary-total {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
       font-weight: 800;
       font-size: 1.05rem;
       padding-top: 8px;
@@ -1305,6 +1365,7 @@
       font-size: 0.82rem;
       color: var(--text-mid);
       white-space: pre-line;
+      overflow-wrap: anywhere;
       margin-bottom: 14px;
     }
 
@@ -1380,6 +1441,7 @@
       font-size: 0.9rem;
     }
 
+    .foot-col h2,
     .foot-col h4 {
       margin: 4px 0 14px;
       font-size: 1rem;
@@ -1445,21 +1507,17 @@
 
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1024px) {
+      .navwrap { padding: 0 10px; }
+      .navbar { gap: 6px; padding: 7px 10px; }
       .nav-center { display: none; }
-      .signin-btn { display: none; }
-      .token-balance { height: 32px; padding: 0 8px; font-size: 11px; }
-      .auth-nav-btn { height: 32px; padding: 0 9px; font-size: 11px; }
-      .icon-btn { display: grid; }
-      .signin-btn { padding: 0 11px; font-size: 0.78rem; }
-      .hero { padding: 34px 12px 32px; border-radius: 30px; }
-      .glass { padding: 22px 16px 22px; border-radius: 26px; }
-      .payment-panel, .support-panel { grid-template-columns: 1fr; }
-      .link-adder { grid-template-columns: 1fr; }
-      .modal-btns { grid-template-columns: 1fr; }
-      .foot-top { grid-template-columns: 1fr 1fr; }
-      .foot-brand-box { grid-column: 1 / -1; }
-      footer { padding: 26px 20px 0; border-radius: 28px; }
+      .nav-actions { gap: 4px; }
+      .brand { font-size: 0.96rem; gap: 6px; }
+      .brand-mark { width: 25px; height: 25px; font-size: 0.82rem; }
+      .token-balance { height: 30px; padding: 0 7px; font-size: 10.5px; gap: 3px; }
+      .auth-nav-btn { height: 30px; padding: 0 7px; font-size: 10.5px; }
+      .lang-btn { height: 30px; padding: 0 7px; font-size: 0.7rem; gap: 2px; }
+      .icon-btn { display: grid; width: 30px; height: 30px; font-size: 0.92rem; }
     }
 
     @media (max-width: 860px) {
@@ -1471,9 +1529,26 @@
       .floating-layer { display: none; }
       .bgc i { animation: none !important; }
       .scroll-progress-bar { box-shadow: none; }
+      .hero { padding: 34px 12px 32px; border-radius: 30px; }
+      .glass { padding: 22px 16px 22px; border-radius: 26px; }
+      .payment-panel, .support-panel { grid-template-columns: 1fr; }
+      .link-adder { grid-template-columns: 1fr; }
+      .modal-btns { grid-template-columns: 1fr; }
+      .foot-top { grid-template-columns: 1fr 1fr; }
+      .foot-brand-box { grid-column: 1 / -1; }
+      footer { padding: 26px 20px 0; border-radius: 28px; }
     }
 
     @media (max-width: 480px) {
+      .navwrap { padding: 0 8px; margin-top: 10px; top: 8px; }
+      .navbar { gap: 4px; padding: 6px 8px; }
+      .brand { font-size: 0.88rem; gap: 5px; }
+      .brand-mark { width: 23px; height: 23px; border-radius: 7px; font-size: 0.78rem; }
+      .nav-actions { gap: 3px; }
+      .token-balance { height: 28px; padding: 0 6px; font-size: 10px; gap: 2px; }
+      .auth-nav-btn { height: 28px; padding: 0 6px; font-size: 10px; }
+      .lang-btn { height: 28px; padding: 0 6px; font-size: 0.68rem; }
+      .icon-btn { width: 28px; height: 28px; font-size: 0.85rem; }
       .grid { grid-template-columns: 1fr; }
       .foot-top { grid-template-columns: 1fr; }
       .bot-input-row { flex-direction: column; }
@@ -1487,10 +1562,81 @@
         transition: none !important;
       }
     }
-  
-/* MOEIN multi-page topic hub */
-.topic-hub{margin:34px 0;padding:26px;border:1px solid rgba(255,90,100,.2);border-radius:28px;background:linear-gradient(145deg,rgba(36,10,15,.82),rgba(15,8,10,.88));box-shadow:0 22px 55px -35px rgba(226,34,43,.55)}.topic-hub-head{text-align:center;margin:0 auto 20px;max-width:650px}.topic-hub-head h2{margin:0 0 6px;font-size:1.45rem}.topic-hub-head h2 span{color:var(--red-glow)}.topic-hub-head p{margin:0;color:var(--text-mid);font-size:.9rem}.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.topic-card{display:block;padding:18px;border-radius:18px;border:1px solid rgba(255,90,100,.17);background:rgba(255,255,255,.025);transition:transform .2s,border-color .2s,background .2s}.topic-card:hover{transform:translateY(-4px);border-color:rgba(255,59,69,.6);background:rgba(255,59,69,.08)}.topic-card strong{display:block;margin-bottom:5px;color:#fff}.topic-card span{display:block;color:var(--text-mid);font-size:.82rem;line-height:1.8}.topic-card i{display:block;margin-top:10px;color:var(--red-glow);font-style:normal;font-size:.8rem;font-weight:700}
-</style>
+
+    /* MOEIN multi-page topic hub */
+    .topic-hub {
+      margin: 34px 0;
+      padding: 26px;
+      border: 1px solid rgba(255, 90, 100, .2);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(36, 10, 15, .82), rgba(15, 8, 10, .88));
+      box-shadow: 0 22px 55px -35px rgba(226, 34, 43, .55);
+    }
+
+    .topic-hub-head {
+      text-align: center;
+      margin: 0 auto 20px;
+      max-width: 650px;
+    }
+
+    .topic-hub-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+    }
+
+    .topic-hub-head h2 span {
+      color: var(--red-glow);
+    }
+
+    .topic-hub-head p {
+      margin: 0;
+      color: var(--text-mid);
+      font-size: .9rem;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .topic-card {
+      display: block;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 90, 100, .17);
+      background: rgba(255, 255, 255, .025);
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 59, 69, .6);
+      background: rgba(255, 59, 69, .08);
+    }
+
+    .topic-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .topic-card span {
+      display: block;
+      color: var(--text-mid);
+      font-size: .82rem;
+      line-height: 1.8;
+    }
+
+    .topic-card i {
+      display: block;
+      margin-top: 10px;
+      color: var(--red-glow);
+      font-style: normal;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+  </style>
 </head>
 <body>
   <div class="scroll-progress-wrap" aria-hidden="true">
@@ -1550,6 +1696,7 @@
       <a class="nav-btn" href="#payment" data-i18n="navPayment">راهنمای پرداخت</a>
       <a class="nav-btn" href="#support" data-i18n="navSupport">پشتیبانی</a>
       <a class="nav-btn" href="#faq" data-i18n="navFaq">سوالات متداول</a>
+      <a class="nav-btn" href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">کانال روبیکا</a>
       <a class="nav-btn" href="./auth.html?mode=login">ورود به حساب</a>
       <a class="nav-btn" href="./auth.html?mode=signup">ثبت‌نام</a>
       <span class="nav-btn" aria-disabled="true" title="به‌زودی">کیف پول و شارژ</span>
@@ -1848,10 +1995,10 @@
         <div class="vault-num" data-i18n="vaultTitle">تایید و هماهنگی با مدیریت</div>
         <div class="vault-owner" data-i18n="vaultDesc">پس از ثبت سفارش و تایید بنر، اطلاعات واریز به شما اعلام می‌شود</div>
         <div class="vault-actions">
-          <button class="btn-ghost" type="button" onclick="copyTextValue('rubika.ir/Moein_x_karimi1', i18n[currentLang].copiedHandleMsg)" data-i18n="copyHandleBtn">
+          <button class="btn-ghost" type="button" onclick="copyTextValue('rubika.ir/Moeinx_ads', i18n[currentLang].copiedHandleMsg)" data-i18n="copyHandleBtn">
             کپی آیدی تبلیغات
           </button>
-          <a class="card-btn" style="display:inline-block;width:auto" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">
+          <a class="card-btn" style="display:inline-block;width:auto" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">
             ورود به بخش تبلیغات روبیکا
           </a>
         </div>
@@ -1910,7 +2057,7 @@
 
         <div class="ticket-actions">
           <button class="btn-ghost" type="button" onclick="copyTicketText()" data-i18n="copyTicketBtn">کپی پیام</button>
-          <a class="signin-btn" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener noreferrer" onclick="copyTicketText()" data-i18n="sendTicketRubika">
+          <a class="signin-btn" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" onclick="copyTicketText()" data-i18n="sendTicketRubika">
             ارسال در روبیکا
           </a>
         </div>
@@ -1954,15 +2101,17 @@
       </article>
     </section>
 
-
     <section class="topic-hub" id="topicPages" aria-labelledby="topicPagesTitle">
-      <div class="topic-hub-head"><h2 id="topicPagesTitle">بخش‌های تخصصی <span>MOEIN</span></h2><p>برای پیدا کردن آموزش‌ها و مطالب ماینکرفت، وارد صفحه تخصصی هر موضوع شو.</p></div>
+      <div class="topic-hub-head">
+        <h2 id="topicPagesTitle">بخش‌های تخصصی <span>MOEIN</span></h2>
+        <p>برای پیدا کردن آموزش‌ها و مطالب ماینکرفت، وارد صفحه تخصصی هر موضوع شو.</p>
+      </div>
       <div class="topic-grid">
-      <a class="topic-card" href="/mk/mods/"><strong>مودهای ماینکرفت</strong><span>معرفی مودها، کاربردها و نکات سازگاری با Bedrock.</span><i>مشاهده صفحه ←</i></a>
-      <a class="topic-card" href="/mk/addons/"><strong>Add-onها</strong><span>آشنایی با Resource Pack و Behavior Pack.</span><i>مشاهده صفحه ←</i></a>
-      <a class="topic-card" href="/mk/guides/"><strong>آموزش نصب</strong><span>مراحل واردکردن و فعال‌کردن بسته‌ها در موبایل.</span><i>مشاهده صفحه ←</i></a>
-      <a class="topic-card" href="/mk/fps/"><strong>بهینه‌سازی FPS</strong><span>تنظیمات سبک‌تر و راهکارهای روان‌تر شدن بازی.</span><i>مشاهده صفحه ←</i></a>
-      <a class="topic-card" href="/mk/pvp/"><strong>PvP و BedWars</strong><span>مطالب گیمینگ، نکات بازی رقابتی و کلیپ‌ها.</span><i>مشاهده صفحه ←</i></a>
+        <a class="topic-card" href="/mk/mods/"><strong>مودهای ماینکرفت</strong><span>معرفی مودها، کاربردها و نکات سازگاری با Bedrock.</span><i>مشاهده صفحه ←</i></a>
+        <a class="topic-card" href="/mk/addons/"><strong>Add-onها</strong><span>آشنایی با Resource Pack و Behavior Pack.</span><i>مشاهده صفحه ←</i></a>
+        <a class="topic-card" href="/mk/guides/"><strong>آموزش نصب</strong><span>مراحل واردکردن و فعال‌کردن بسته‌ها در موبایل.</span><i>مشاهده صفحه ←</i></a>
+        <a class="topic-card" href="/mk/fps/"><strong>بهینه‌سازی FPS</strong><span>تنظیمات سبک‌تر و راهکارهای روان‌تر شدن بازی.</span><i>مشاهده صفحه ←</i></a>
+        <a class="topic-card" href="/mk/pvp/"><strong>PvP و BedWars</strong><span>مطالب گیمینگ، نکات بازی رقابتی و کلیپ‌ها.</span><i>مشاهده صفحه ←</i></a>
       </div>
     </section>
 
@@ -1991,7 +2140,7 @@
           <h2 data-i18n="communityLinks">مسیرهای ارتباطی</h2>
           <ul>
             <li><a href="https://rubika.ir/Moein_x_karimi" target="_blank" rel="noopener noreferrer" data-i18n="navChannel">کانال روبیکا</a></li>
-            <li><a href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">ورود به بخش تبلیغات روبیکا</a></li>
+            <li><a href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" data-i18n="openAdsSection">ورود به بخش تبلیغات روبیکا</a></li>
           </ul>
         </div>
       </div>
@@ -2009,7 +2158,7 @@
   <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <button class="modal-close" type="button" onclick="closeOrderModal()" aria-label="Close">✕</button>
-      <h2 id="modalTitle" style="margin:0 0 4px;font-size:1.3rem" data-i18n="modalTitle">ثبت سفارش تبلیغات</h2>
+      <h2 id="modalTitle" tabindex="-1" style="margin:0 0 4px;font-size:1.3rem" data-i18n="modalTitle">ثبت سفارش تبلیغات</h2>
       <p style="margin:0 0 16px;font-size:0.86rem;color:var(--text-mid)" data-i18n="modalSub">مدت تبلیغ و لینک‌های اضافه بر اساس پلتفرم را انتخاب کنید.</p>
 
       <div class="form-row">
@@ -2023,9 +2172,10 @@
       </div>
 
       <div class="form-row">
-        <label data-i18n="extraLinkLabel">افزودن لینک اضافه بر اساس پلتفرم (پیش‌فرض ۲۰٬۰۰۰ تومان)</label>
+        <label for="extraLinkInput" data-i18n="extraLinkLabel">افزودن لینک اضافه بر اساس پلتفرم (پیش‌فرض ۲۰٬۰۰۰ تومان)</label>
         <div class="link-adder">
-          <select id="platformSelect" class="f-input"></select>          <input id="extraLinkInput" class="f-input" type="text" data-i18n-placeholder="linkPlaceholder" placeholder="لینک یا آیدی مقصد...">
+          <select id="platformSelect" class="f-input" aria-label="پلتفرم"></select>
+          <input id="extraLinkInput" class="f-input" type="text" data-i18n-placeholder="linkPlaceholder" placeholder="لینک یا آیدی مقصد...">
           <button class="signin-btn" type="button" onclick="addExtraLink()" data-i18n="addLinkBtn">+ افزودن لینک</button>
         </div>
         <div class="added-pills" id="addedLinksList"></div>
@@ -2050,7 +2200,7 @@
 
       <div class="modal-btns">
         <button class="btn-ghost" style="justify-content:center" type="button" onclick="copyOrderText()" data-i18n="copyOrderBtn">کپی متن سفارش</button>
-        <a class="signin-btn" style="justify-content:center" href="https://rubika.ir/Moein_x_karimi1" target="_blank" rel="noopener noreferrer" onclick="copyOrderText()" data-i18n="sendOrderBtn">
+        <a class="signin-btn" style="justify-content:center" href="https://rubika.ir/Moeinx_ads" target="_blank" rel="noopener noreferrer" onclick="copyOrderText()" data-i18n="sendOrderBtn">
           ارسال به مدیریت روبیکا
         </a>
       </div>
@@ -2165,9 +2315,9 @@
         botWelcome: 'سلام! من ربات پشتیبانی معین هستم. درباره مودهای بدراک، تعرفه تبلیغات یا پرداخت بپرس یا روی دکمه‌های پایین بزن.',
         botAnsMods: 'مودها و Add-onهای ماینکرفت موبایل (Bedrock) در کانال rubika.ir/Moein_x_karimi منتشر می‌شوند؛ پیش از ورود به دنیا، تنظیمات Experimental لازم را فعال کن.',
         botAnsAds: 'پلن‌های تبلیغات از ۳ ساعت (۲۰٬۰۰۰ تومان) تا ویژه ۷ روز (۲۰۰٬۰۰۰ تومان) هستند و هر لینک اضافه بر اساس پلتفرم با پیش‌فرض ۲۰٬۰۰۰ تومان محاسبه می‌شود.',
-        botAnsPayment: 'پرداخت پس از تایید بنر توسط مدیریت و به‌صورت کارت‌به‌کارت انجام می‌شود. بخش تبلیغات: rubika.ir/Moein_x_karimi1',
-        botAnsChannels: 'کانال مود و محتوا: rubika.ir/Moein_x_karimi\nبخش تبلیغات و سفارش: rubika.ir/Moein_x_karimi1',
-        botAnsFallback: 'برای پاسخ مستقیم در این مورد، پیامتان را در کادر کناری بنویسید و در روبیکا به rubika.ir/Moein_x_karimi1 بفرستید.',
+        botAnsPayment: 'پرداخت پس از تایید بنر توسط مدیریت و به‌صورت کارت‌به‌کارت انجام می‌شود. بخش تبلیغات: rubika.ir/Moeinx_ads',
+        botAnsChannels: 'کانال مود و محتوا: rubika.ir/Moein_x_karimi\nبخش تبلیغات و سفارش: rubika.ir/Moeinx_ads',
+        botAnsFallback: 'برای پاسخ مستقیم در این مورد، پیامتان را در کادر کناری بنویسید و در روبیکا به rubika.ir/Moeinx_ads بفرستید.',
         ticketTitle: 'ارسال پیام مستقیم به مدیریت',
         ticketDesc: 'برای تایید بنر، پیگیری سفارش یا سوال اختصاصی، پیام خود را آماده کنید و در روبیکا ارسال نمایید.',
         ticketSubjectLabel: 'موضوع پیام',
@@ -2295,9 +2445,9 @@
         botWelcome: 'Hi! I am MOEIN Support Bot. Ask about Bedrock mods, ad rates, or payment—or tap a quick button below.',
         botAnsMods: 'Bedrock mobile mods & add-ons are posted on rubika.ir/Moein_x_karimi. Enable required Experimental toggles before loading your world.',
         botAnsAds: 'Ad plans run from 3 Hours (20,000 Toman) up to VIP 7 Days (200,000 Toman). Extra links start at 20,000 Toman by platform.',
-        botAnsPayment: 'Payments are card-to-card after admin banner approval. Ads desk: rubika.ir/Moein_x_karimi1',
-        botAnsChannels: 'Mods & Content: rubika.ir/Moein_x_karimi\nAds & Orders: rubika.ir/Moein_x_karimi1',
-        botAnsFallback: 'For custom help, write your note on the right and send it to rubika.ir/Moein_x_karimi1.',
+        botAnsPayment: 'Payments are card-to-card after admin banner approval. Ads desk: rubika.ir/Moeinx_ads',
+        botAnsChannels: 'Mods & Content: rubika.ir/Moein_x_karimi\nAds & Orders: rubika.ir/Moeinx_ads',
+        botAnsFallback: 'For custom help, write your note on the right and send it to rubika.ir/Moeinx_ads.',
         ticketTitle: 'Direct Message to Admin',
         ticketDesc: 'Need banner approval, order help, or direct support? Prepare your message and send it in Rubika.',
         ticketSubjectLabel: 'Topic',
@@ -2420,8 +2570,8 @@
       const subjText = subjSelect.options[subjSelect.selectedIndex]?.textContent || '';
       const body = document.getElementById('ticketBodyInput').value.trim() || (currentLang === 'fa' ? 'درخواست پشتیبانی از مدیریت' : 'Requesting admin support');
       document.getElementById('ticketPreviewBox').textContent = currentLang === 'fa'
-        ? `پیام پشتیبانی معین:\n• موضوع: ${subjText}\n• متن: ${body}\n• مقصد: rubika.ir/Moein_x_karimi1`
-        : `MOEIN Support Message:\n• Topic: ${subjText}\n• Message: ${body}\n• Desk: rubika.ir/Moein_x_karimi1`;
+        ? `پیام پشتیبانی معین:\n• موضوع: ${subjText}\n• متن: ${body}\n• مقصد: rubika.ir/Moeinx_ads`
+        : `MOEIN Support Message:\n• Topic: ${subjText}\n• Message: ${body}\n• Desk: rubika.ir/Moeinx_ads`;
     }
 
     function copyTicketText() {
