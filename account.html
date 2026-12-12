@@ -545,49 +545,13 @@
       <p>یک حساب برای همه خدمات MOEIN؛ با ایمیل یا گوگل وارد شو و موجودی کیف پولت را پس از تأیید رسید مدیریت کن.</p>
     </section>
 
-    <!-- Auth Panel -->
+    <!-- Wallet access is separate from the public account sign-in page. -->
     <section id="authPanel" class="panel auth-container">
-      <div class="tabs" role="tablist">
-        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">ورود</button>
-        <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">ثبت‌نام</button>
-      </div>
-
-      <button class="google-btn" id="googleSignIn" type="button">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.6 2.8C6.1 7.2 8.8 5 12 5z"/>
-          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
-          <path fill="#FBBC05" d="M5.2 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.6-2.8z"/>
-          <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.2 0-5.9-2.2-6.8-5.2l-3.6 2.8C3.5 20.4 7.4 24 12 24z"/>
-        </svg>
-        <span>ادامه با حساب گوگل</span>
-      </button>
-
-      <div class="divider">یا با ایمیل و رمز عبور</div>
-
-      <form id="authForm" novalidate>
-        <div class="field hidden" id="nameField">
-          <label for="displayName">نام نمایشی</label>
-          <input id="displayName" type="text" autocomplete="name" maxlength="60" placeholder="مثلاً معین">
-        </div>
-
-        <div class="field">
-          <label for="email">ایمیل</label>
-          <input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
-        </div>
-
-        <div class="field">
-          <label for="password">رمز عبور</label>
-          <input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="حداقل ۸ نویسه">
-        </div>
-
-        <div class="form-actions">
-          <button class="btn primary" id="authSubmit" type="submit">ورود به حساب</button>
-          <button class="btn ghost-link" id="resetPassword" type="button">رمز عبور را فراموش کرده‌ام</button>
-        </div>
-      </form>
-
-      <div id="authNotice" class="notice hidden" role="status" aria-live="polite"></div>
-      <p class="muted">احراز هویت به‌صورت امن توسط Supabase انجام می‌شود و رمز عبور شما در سایت ذخیره نمی‌شود.</p>
+      <div class="eyebrow">MOEIN WALLET</div>
+      <h2>کیف پول و شارژ حساب</h2>
+      <p class="muted">ورود و ثبت‌نام عمومی در بخش حساب کاربری انجام می‌شود. پس از ورود، برای مشاهده موجودی و تراکنش‌ها به این صفحه برگرد.</p>
+      <a class="btn primary" href="./auth.html?mode=login&next=wallet">ورود برای مشاهده کیف پول</a>
+      <a class="btn ghost-link" href="./auth.html?mode=signup">ساخت حساب کاربری</a>
     </section>
 
     <!-- Authenticated Dashboard -->
@@ -654,7 +618,7 @@
       </section>
     </section>
 
-    <footer>MOEIN © — کیف پول واحد برای خدمات MOEIN</footer>
+    <footer>MOEIN © — بخش مالی و کیف پول، جدا از حساب کاربری عمومی</footer>
   </main>
 
   <script type="module">
@@ -688,119 +652,6 @@
     function money(value) {
       return Number(value || 0).toLocaleString('fa-IR') + ' تومان';
     }
-
-    function setMode(next) {
-      mode = next;
-      const isSignup = mode === 'signup';
-      $('loginTab').classList.toggle('active', !isSignup);
-      $('signupTab').classList.toggle('active', isSignup);
-      $('loginTab').setAttribute('aria-selected', String(!isSignup));
-      $('signupTab').setAttribute('aria-selected', String(isSignup));
-      $('nameField').classList.toggle('hidden', !isSignup);
-      $('authSubmit').textContent = isSignup ? 'ساخت حساب و ورود' : 'ورود به حساب';
-      $('resetPassword').classList.toggle('hidden', isSignup);
-      $('password').autocomplete = isSignup ? 'new-password' : 'current-password';
-      clearNotice('authNotice');
-    }
-
-    $('loginTab').addEventListener('click', () => setMode('login'));
-    $('signupTab').addEventListener('click', () => setMode('signup'));
-
-    document.querySelectorAll('.preset-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        document.querySelectorAll('.preset-pill').forEach((p) => p.classList.remove('selected'));
-        pill.classList.add('selected');
-        $('amount').value = pill.dataset.amount;
-      });
-    });
-
-    $('googleSignIn').addEventListener('click', async () => {
-      clearNotice('authNotice');
-      const btn = $('googleSignIn');
-      btn.disabled = true;
-      try {
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: window.location.origin + window.location.pathname }
-        });
-        if (error) throw error;
-      } catch (error) {
-        notice('authNotice', error.message || 'خطا در ورود با گوگل.', 'error');
-        btn.disabled = false;
-      }
-    });
-
-    $('authForm').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      clearNotice('authNotice');
-
-      const email = $('email').value.trim();
-      const password = $('password').value;
-      const displayName = $('displayName').value.trim();
-
-      if (!email || !email.includes('@')) {
-        return notice('authNotice', 'لطفاً یک ایمیل معتبر وارد کن.', 'error');
-      }
-      if (password.length < 8) {
-        return notice('authNotice', 'رمز عبور باید حداقل ۸ نویسه باشد.', 'error');
-      }
-
-      const button = $('authSubmit');
-      button.disabled = true;
-
-      try {
-        if (mode === 'signup') {
-          const { data, error } = await supabase.auth.signUp({
-            email,
-            password,
-            options: {
-              data: displayName ? { display_name: displayName } : {},
-              emailRedirectTo: window.location.origin + window.location.pathname
-            }
-          });
-          if (error) throw error;
-
-          if (data.session) {
-            notice('authNotice', 'حساب شما ساخته شد و وارد شدید.', 'success');
-            await loadWallet(data.session, true);
-          } else {
-            notice('authNotice', 'حساب ساخته شد. برای فعال‌سازی و ورود، ایمیل تأیید را بررسی کن.', 'success');
-          }
-        } else {
-          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          if (data.session) {
-            await loadWallet(data.session, true);
-          }
-        }
-      } catch (error) {
-        notice('authNotice', error.message || 'خطا در احراز هویت.', 'error');
-      } finally {
-        button.disabled = false;
-      }
-    });
-
-    $('resetPassword').addEventListener('click', async () => {
-      clearNotice('authNotice');
-      const email = $('email').value.trim();
-      if (!email) {
-        return notice('authNotice', 'ابتدا ایمیل حساب خود را وارد کن.', 'error');
-      }
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + window.location.pathname
-      });
-      if (error) {
-        notice('authNotice', error.message || 'ارسال لینک بازیابی ناموفق بود.', 'error');
-      } else {
-        notice('authNotice', 'اگر این ایمیل در سیستم ثبت شده باشد، لینک بازیابی رمز عبور ارسال شد.', 'success');
-      }
-    });
-
-    $('signOut').addEventListener('click', async () => {
-      await supabase.auth.signOut();
-      lastLoadedUserId = null;
-      showSignedOut();
-    });
 
     function showSignedOut() {
       $('authPanel').classList.remove('hidden');
