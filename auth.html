@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--red:#ff304f;--bg:#09090d;--panel:#141116;--muted:#a9a2aa}
+:root{color-scheme:dark;--red:#ff304f;--bg:#09090d;--muted:#a9a2aa}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,rgba(255,48,79,.18),transparent 45%),var(--bg);color:#fff;font-family:Vazirmatn,sans-serif;display:grid;place-items:center;padding:22px}
 a{color:inherit;text-decoration:none}.shell{width:min(100%,470px)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{font-size:24px;font-weight:800;letter-spacing:1px}.brand span{color:var(--red)}.back{color:#c8c0c8;font-size:13px}
 .panel{padding:28px;border:1px solid rgba(255,90,100,.22);border-radius:24px;background:linear-gradient(145deg,rgba(28,17,23,.96),rgba(13,12,16,.98));box-shadow:0 24px 70px rgba(0,0,0,.35)}
@@ -28,7 +28,7 @@ a{color:inherit;text-decoration:none}.shell{width:min(100%,470px)}.top{display:f
 <section class="panel">
 <div class="eyebrow">MOEIN ACCOUNT</div>
 <h1>حساب کاربری</h1>
-<p class="desc">برای ورود یا ساخت حساب MOEIN یکی از دو روش زیر را انتخاب کن.</p>
+<p class="desc">برای ورود یا ساخت حساب MOEIN از ایمیل یا حساب Google استفاده کن.</p>
 <div class="tabs" role="tablist" aria-label="نوع عملیات">
 <button id="loginTab" class="tab active" type="button" role="tab" aria-selected="true">ورود</button>
 <button id="signupTab" class="tab" type="button" role="tab" aria-selected="false">ثبت‌نام</button>
@@ -36,15 +36,15 @@ a{color:inherit;text-decoration:none}.shell{width:min(100%,470px)}.top{display:f
 <button id="googleSignIn" class="google" type="button">
 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.2c0-.7-.1-1.4-.2-2.1H12v4.1h6.2a5.3 5.3 0 0 1-2.3 3.5l3.6 2.8c2.1-1.9 3.5-4.8 3.5-8.3z"/><path fill="#34A853" d="M12 23c3.1 0 5.7-1 7.6-2.5L16 17.7c-1 .7-2.3 1.1-4 1.1-3 0-5.6-2-6.5-4.8l-3.7 2.9C3.7 20.4 7.5 23 12 23z"/><path fill="#FBBC05" d="M5.5 14a6.8 6.8 0 0 1 0-4l-3.7-2.9a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.2c1.7 0 3.2.6 4.3 1.7l3.2-3.2A10.7 10.7 0 0 0 12 1 11 11 0 0 0 1.8 7.1L5.5 10c.9-2.8 3.5-4.8 6.5-4.8z"/></svg>
 ادامه با Google</button>
-<div class="divider">یا با شماره موبایل</div>
-<form id="phoneForm">
-<div class="field" id="phoneField"><label for="phone">شماره موبایل با کد کشور</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="+989121234567" required></div>
-<div class="field hidden" id="otpField"><label for="otp">کد تأیید پیامک‌شده</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="کد ۶ رقمی" dir="ltr"></div>
-<button class="submit" id="phoneSubmit" type="submit">ارسال کد تأیید</button>
+<div class="divider">یا با ایمیل</div>
+<form id="emailForm">
+<div class="field" id="emailField"><label for="email">آدرس ایمیل</label><input id="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@gmail.com" required></div>
+<div class="field hidden" id="otpField"><label for="otp">کد تأیید ارسال‌شده به ایمیل</label><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="کد ۶ رقمی" dir="ltr"></div>
+<button class="submit" id="emailSubmit" type="submit">ارسال کد به ایمیل</button>
 </form>
-<div class="links"><button id="changePhone" class="hidden" type="button">تغییر شماره</button><a href="./">بازگشت به سایت</a></div>
+<div class="links"><button id="changeEmail" class="hidden" type="button">تغییر ایمیل</button><a href="./index.html">بازگشت به سایت</a></div>
 <div id="authNotice" class="notice hidden" role="status" aria-live="polite"></div>
-<p class="muted">کد تأیید فقط برای ورود به حساب MOEIN است. هرگز کد پیامکی یا اطلاعات ورودت را در اختیار دیگران قرار نده.</p>
+<p class="muted">کد تأیید فقط برای ورود به حساب MOEIN است. کد ورود را در اختیار هیچ‌کس قرار نده.</p>
 </section>
 </main>
 <script type="module">
@@ -53,16 +53,15 @@ const supabase=createClient('https://vhltcmdutueedsbcqiqt.supabase.co','sb_publi
 const $=id=>document.getElementById(id);
 const SITE='https://moeinxkarimi.github.io/mk/';
 let mode=new URLSearchParams(location.search).get('mode')==='signup'?'signup':'login';
-let otpSent=false,activePhone='';
+let otpSent=false,activeEmail='';
 function notice(message,type=''){const el=$('authNotice');el.textContent=message;el.className='notice'+(type?' '+type:'');}
-function setMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').setAttribute('aria-selected',String(mode==='login'));$('signupTab').setAttribute('aria-selected',String(mode==='signup'));notice(mode==='signup'?'برای ساخت حساب، شماره موبایلت را تأیید کن.':'برای ورود، شماره موبایلت را تأیید کن.');}
-function resetPhone(){otpSent=false;activePhone='';$('phoneField').classList.remove('hidden');$('otpField').classList.add('hidden');$('changePhone').classList.add('hidden');$('phoneSubmit').textContent='ارسال کد تأیید';$('otp').value='';}
-function normalizePhone(raw){let p=raw.replace(/[\s()-]/g,'');if(/^09\d{9}$/.test(p))p='+98'+p.slice(1);return /^\+[1-9]\d{7,14}$/.test(p)?p:null;}
-$('loginTab').addEventListener('click',()=>{setMode('login');resetPhone();});
-$('signupTab').addEventListener('click',()=>{setMode('signup');resetPhone();});
-$('googleSignIn').addEventListener('click',async()=>{const btn=$('googleSignIn');btn.disabled=true;notice('در حال انتقال به Google…');try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE,queryParams:{prompt:'select_account'}}});if(error)throw error;}catch(error){notice(error.message||'ورود با Google انجام نشد. ابتدا باید Google Provider در تنظیمات Supabase فعال شود.','error');btn.disabled=false;}});
-$('phoneForm').addEventListener('submit',async event=>{event.preventDefault();const btn=$('phoneSubmit');btn.disabled=true;try{if(!otpSent){const phone=normalizePhone($('phone').value.trim());if(!phone)throw new Error('شماره را با کد کشور وارد کن؛ برای ایران مانند +989121234567.');const {error}=await supabase.auth.signInWithOtp({phone,options:{shouldCreateUser:mode==='signup'}});if(error)throw error;activePhone=phone;otpSent=true;$('phoneField').classList.add('hidden');$('otpField').classList.remove('hidden');$('changePhone').classList.remove('hidden');$('phoneSubmit').textContent='تأیید کد و ورود';$('otp').focus();notice('کد تأیید ارسال شد. پیامک را بررسی کن.','success');}else{const token=$('otp').value.trim();if(!/^\d{6}$/.test(token))throw new Error('کد ۶ رقمی را درست وارد کن.');const {data,error}=await supabase.auth.verifyOtp({phone:activePhone,token,type:'sms'});if(error)throw error;if(!data.session)throw new Error('کد تأیید شد اما نشست ورود ساخته نشد. دوباره تلاش کن.');notice('ورود موفق بود؛ در حال انتقال…','success');location.href=SITE;}}catch(error){notice(error.message||'عملیات انجام نشد. تنظیمات پیامک Supabase را بررسی کن.','error');}finally{btn.disabled=false;}});
-$('changePhone').addEventListener('click',()=>{resetPhone();notice('شماره موبایل را دوباره وارد کن.');});
+function setMode(next){mode=next;$('loginTab').classList.toggle('active',mode==='login');$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').setAttribute('aria-selected',String(mode==='login'));$('signupTab').setAttribute('aria-selected',String(mode==='signup'));notice(mode==='signup'?'ایمیلت را وارد کن تا کد تأیید برایت ارسال شود.':'برای ورود، ایمیلت را وارد کن تا کد تأیید دریافت کنی.');}
+function resetEmail(){otpSent=false;activeEmail='';$('emailField').classList.remove('hidden');$('otpField').classList.add('hidden');$('changeEmail').classList.add('hidden');$('emailSubmit').textContent='ارسال کد به ایمیل';$('otp').value='';}
+$('loginTab').addEventListener('click',()=>{setMode('login');resetEmail();});
+$('signupTab').addEventListener('click',()=>{setMode('signup');resetEmail();});
+$('googleSignIn').addEventListener('click',async()=>{const btn=$('googleSignIn');btn.disabled=true;notice('در حال انتقال به Google…');try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE,queryParams:{prompt:'select_account'}}});if(error)throw error;}catch(error){notice(error.message||'ورود با Google انجام نشد. تنظیمات Google Provider در Supabase را بررسی کن.','error');btn.disabled=false;}});
+$('emailForm').addEventListener('submit',async event=>{event.preventDefault();const btn=$('emailSubmit');btn.disabled=true;try{if(!otpSent){const email=$('email').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('یک آدرس ایمیل معتبر وارد کن.');const {error}=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:mode==='signup',emailRedirectTo:SITE}});if(error)throw error;activeEmail=email;otpSent=true;$('emailField').classList.add('hidden');$('otpField').classList.remove('hidden');$('changeEmail').classList.remove('hidden');$('emailSubmit').textContent='تأیید کد و ورود';$('otp').focus();notice('درخواست ارسال شد. صندوق ورودی و پوشه Spam ایمیلت را بررسی کن.','success');}else{const token=$('otp').value.trim();if(!/^\d{6}$/.test(token))throw new Error('کد ۶ رقمی را درست وارد کن.');const {data,error}=await supabase.auth.verifyOtp({email:activeEmail,token,type:'email'});if(error)throw error;if(!data.session)throw new Error('کد تأیید شد اما نشست ورود ساخته نشد. دوباره تلاش کن.');notice('ورود موفق بود؛ در حال انتقال…','success');location.href=SITE;}}catch(error){notice(error.message||'عملیات انجام نشد. تنظیمات ایمیل Supabase را بررسی کن.','error');}finally{btn.disabled=false;}});
+$('changeEmail').addEventListener('click',()=>{resetEmail();notice('آدرس ایمیل را دوباره وارد کن.');});
 setMode(mode);
 const {data:{session}}=await supabase.auth.getSession();if(session){notice('در حال حاضر وارد حساب هستی.','success');}
 </script>
